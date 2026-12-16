@@ -1,0 +1,148 @@
+## Browser selected
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| CreditAtlas · HMDA Browser-selected releases 2018–2025 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Official nationwide API action counts by activity year. Denied share is an application-disposition measure, not repayment/default PD. One row per annual release; do not sum years as unique applications. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Activity year | Browser release | Freeze date | Action 1 | Action 2 | Action 3 | Action 4 | Action 5 | Action 6 | Action 7 | Action 8 | Total actions 1–8 | Decisions 1+2+3 | Denied · 3 | Denied share |  |  |  |  |  |  |  |  |  |  |
+| 2018 | Three-Year | 2021-12-31 | 7732289 | 338822 | 2552640 | 1771582 | 554481 | 2012221 | 101772 | 74703 | 15138510 | 10623751 | 2552640 | 0.2402767158228765 |  |  |  |  |  |  |  |  |  |  |
+| 2019 | Three-Year | 2022-12-31 | 9344813 | 401762 | 2536776 | 2146690 | 720712 | 2272958 | 76609 | 73643 | 17573963 | 12283351 | 2536776 | 0.20652149401250522 |  |  |  |  |  |  |  |  |  |  |
+| 2020 | Three-Year | 2023-12-31 | 14637334 | 660757 | 2886263 | 3360047 | 1248380 | 2778730 | 57561 | 69971 | 25699043 | 18184354 | 2886263 | 0.15872232799691427 |  |  |  |  |  |  |  |  |  |  |
+| 2021 | Three-Year | 2024-12-31 | 15091528 | 633595 | 2950191 | 3341816 | 1404858 | 2700264 | 52773 | 94955 | 26269980 | 18675314 | 2950191 | 0.15797276554493273 |  |  |  |  |  |  |  |  |  |  |
+| 2022 | Three-Year | 2025-12-31 | 8416071 | 420518 | 2525024 | 2233245 | 747635 | 1572452 | 74275 | 136755 | 16125975 | 11361613 | 2525024 | 0.22224168346519108 |  |  |  |  |  |  |  |  |  |  |
+| 2023 | One-Year | 2025-05-19 | 5710399 | 310898 | 2037094 | 1468108 | 536137 | 1263097 | 62622 | 175823 | 11564178 | 8058391 | 2037094 | 0.25279165530687203 |  |  |  |  |  |  |  |  |  |  |
+| 2024 | One-Year | 2026-06-02 | 6197085 | 361232 | 2103462 | 1538273 | 581940 | 1276504 | 47312 | 153391 | 12259199 | 8661779 | 2103462 | 0.24284410858323677 |  |  |  |  |  |  |  |  |  |  |
+| 2025 | Snapshot | 2026-06-02 | 6827891 | 417961 | 2115090 | 1710723 | 695006 | 1578064 | 50499 | 148372 | 13543606 | 9360942 | 2115090 | 0.22594841416601022 |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Observed time series across years still mixes Three-Year, One-Year and Snapshot release windows, with changing coverage and product/geography mix. Use release labels and freeze dates in every comparison; do not treat rate movement as causal or as borrower performance. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## App One-Year
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| CreditAtlas · Stored One-Year archives 2019–2024 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Counts are read from verified private acquisition receipt profiles. Raw LAR files remain on D:. 2019 has the publisher caveat that its One-Year vintage includes more than 12 months of updates. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Activity year | App archive | Freeze date | Action 1 | Action 2 | Action 3 | Action 4 | Action 5 | Action 6 | Action 7 | Action 8 | Total actions 1–8 | Decisions 1+2+3 | Denied · 3 | Denied share |  |  |  |  |  |  |  |  |  |  |
+| 2019 | One-Year | 2022-04-05 | 9340568 | 404421 | 2535710 | 2146140 | 718782 | 2267336 | 76605 | 73638 | 17563200 | 12280699 | 2535710 | 0.20647928916749772 |  |  |  |  |  |  |  |  |  |  |
+| 2020 | One-Year | 2022-04-30 | 14629575 | 624446 | 2880243 | 3403483 | 1243387 | 2758274 | 57569 | 69768 | 25666745 | 18134264 | 2880243 | 0.15882877849357438 |  |  |  |  |  |  |  |  |  |  |
+| 2021 | One-Year | 2023-05-01 | 15062966 | 634932 | 2922414 | 3313356 | 1452022 | 2691964 | 53506 | 96204 | 26227364 | 18620312 | 2922414 | 0.15694763868618314 |  |  |  |  |  |  |  |  |  |  |
+| 2022 | One-Year | 2024-05-01 | 8406350 | 417122 | 2500211 | 2224475 | 791864 | 1559011 | 71850 | 128424 | 16099307 | 11323683 | 2500211 | 0.22079485976426574 |  |  |  |  |  |  |  |  |  |  |
+| 2023 | One-Year | 2025-05-19 | 5710399 | 310898 | 2037094 | 1468108 | 536137 | 1263097 | 62622 | 175823 | 11564178 | 8058391 | 2037094 | 0.25279165530687203 |  |  |  |  |  |  |  |  |  |  |
+| 2024 | One-Year | 2026-06-02 | 6197085 | 361232 | 2103462 | 1538273 | 581940 | 1276504 | 47312 | 153391 | 12259199 | 8661779 | 2103462 | 0.24284410858323677 |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2019–2022 app archives are intentionally not substituted for the current Browser-selected Three-Year releases. 2023–2024 One-Year archives match the Browser product/freeze and their action profiles reconcile exactly. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Vintage deltas
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Vintage sensitivity · Browser Three-Year minus stored One-Year |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2019–2022 only. Positive/negative deltas show changes between aggregate release-state profiles; they are not matched applications or a count of new unique rows. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | Browser release | App archive | Δ action 1 | Δ action 2 | Δ action 3 | Δ action 4 | Δ action 5 | Δ action 6 | Δ action 7 | Δ action 8 | Δ total actions | Δ decisions 1–3 | Δ denied · 3 | Δ denied share · pp |  |  |  |  |  |  |  |  |  |  |
+| 2019 | Three-Year | One-Year | 4245 | -2659 | 1066 | 550 | 1930 | 5622 | 4 | 5 | 10763 | 2652 | 1066 | 0.004220484500749855 |  |  |  |  |  |  |  |  |  |  |
+| 2020 | Three-Year | One-Year | 7759 | 36311 | 6020 | -43436 | 4993 | 20456 | -8 | 203 | 32298 | 50090 | 6020 | -0.010645049666010986 |  |  |  |  |  |  |  |  |  |  |
+| 2021 | Three-Year | One-Year | 28562 | -1337 | 27777 | 28460 | -47164 | 8300 | -733 | -1249 | 42616 | 55002 | 27777 | 0.10251268587495865 |  |  |  |  |  |  |  |  |  |  |
+| 2022 | Three-Year | One-Year | 9721 | 3396 | 24813 | 8770 | -44229 | 13441 | 2425 | 8331 | 26668 | 37930 | 24813 | 0.14468237009253315 |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Action 4–8 deltas matter: for example, 2020 has fewer action-4 rows but more action-2 rows in the Browser Three-Year vintage. The total delta is not “late rows added”; resubmissions/reclassifications can move action counts in both directions. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Dimension parity
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Filtered dimension parity · official 2025 Snapshot API vs local source |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Five spot-check scopes compared on action codes 1–8. Four app marginal buckets and the California × conventional intersection match the receipt-verified app report. Share columns are Excel formulas. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Scope | Official filter | API rows 1–8 | Local rows 1–8 | API decisions 1+2+3 | Local decisions 1+2+3 | API denied · 3 | Local denied · 3 | API denied share | Local denied share | Δ share · pp | Local raw match | API filter echo | App match | Check |  |  |  |  |  |  |  |  |  |  |
+| California state | state=CA | 1161292 | 1161292 | 791639 | 791639 | 177363 | 177363 | 0.2240453034779742 | 0.2240453034779742 | 0 | PASS | PASS | PASS | PASS |  |  |  |  |  |  |  |  |  |  |
+| Los Angeles County | county=06037 | 223914 | 223914 | 152070 | 152070 | 36720 | 36720 | 0.24146774511738014 | 0.24146774511738014 | 0 | PASS | PASS | PASS | PASS |  |  |  |  |  |  |  |  |  |  |
+| California × conventional | state=CA; loan_type=1 | 961135 | 961135 | 670649 | 670649 | 153088 | 153088 | 0.22826843848272346 | 0.22826843848272346 | 0 | PASS | PASS | PASS | PASS |  |  |  |  |  |  |  |  |  |  |
+| Largest reporting institution (LEI) | one LEI selected by largest local 2025 action-1–8 count | 663472 | 663472 | 555321 | 555321 | 110634 | 110634 | 0.19922531292711784 | 0.19922531292711784 | 0 | PASS | PASS | PASS | PASS |  |  |  |  |  |  |  |  |  |  |
+| Nationwide conventional loans | loan_type=1 | 10224134 | 10224134 | 7384608 | 7384608 | 1728114 | 1728114 | 0.23401567151567151 | 0.23401567151567151 | 0 | PASS | PASS | PASS | PASS |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Public sheet intentionally omits raw LAR rows, local paths, exact LEI and full action-level query responses. Exact query, LEI, action profiles, API payloads and receipt hashes are retained in the private D: receipt; only aggregate summaries are published. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Lineage
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Release/API lineage and receipt references |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Public release/source identifiers and SHA-256 hashes only. Private receipts, raw files and local paths remain on D:. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Activity year | Browser product | Freeze | App source ID | Local source receipt SHA-256 | Official API request | API response SHA-256 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2018 | Three-Year | 2021-12-31 | hmda-browser-three-year-2018 | 2a714c99f6b230708a933c0d4c8cc48f82c8acb57cafdb1ca2fe5fb6128e3a3a | https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/aggregations?years=2018&actions_taken=1,2,3,4,5,6,7,8 | bfa0057a4635de83c5fc4580e5c8720891102ed03ec1db706e8ec14e2caa9ff2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2019 | Three-Year | 2022-12-31 | hmda-national-one-year-2019-f13d5b3aedba | 10aba2f392e35695ef263b0a8f210a4555fddead7f6ac6f9a87e92a9e89eb30a | https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/aggregations?years=2019&actions_taken=1,2,3,4,5,6,7,8 | 99dbb0c206e9fbc822a0c4b6546a23873516853738d387ae7ee2817169b693b0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2020 | Three-Year | 2023-12-31 | hmda-national-one-year-2020-b59581b05544 | 218bf3d6eafca624fcbf5dbaa66ff096c93cfc7bd3e700cadea038e9b0a7ef34 | https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/aggregations?years=2020&actions_taken=1,2,3,4,5,6,7,8 | 8367adfdaf7f09417ad11e641844022a5453ffbe62fe5ea6d0494146e9d7ea9a |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2021 | Three-Year | 2024-12-31 | hmda-national-one-year-2021-0463a785690a | 0fe8e8b345b688f6cb1666df956f12cc6fad2cb3064553760438f2d54755f23b | https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/aggregations?years=2021&actions_taken=1,2,3,4,5,6,7,8 | f243b69d6298f798d504b4af626b388d5f5355ef623e683e7b5a2bc246786f18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2022 | Three-Year | 2025-12-31 | hmda-national-one-year-2022-364cdfa3f46c | 34ff18ae06ede77cbdff5dd70c445cbb80085c1e394decf1b140135271a151dd | https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/aggregations?years=2022&actions_taken=1,2,3,4,5,6,7,8 | bcd28f033138ff7b37bdcbb917d6994793237dcad4bffa1b4f1801318417c04f |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2023 | One-Year | 2025-05-19 | hmda-national-one-year-2023-b2fcebcc952c | 5182d410e5157c31ad0b0cccbfc5b253247ff86fd0330632c0a59b59d92cf6af | https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/aggregations?years=2023&actions_taken=1,2,3,4,5,6,7,8 | 107d2fe81488f16593f30104f350b0655d3b8ebe0e8f9884d9170b7c50820a6d |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2024 | One-Year | 2026-06-02 | hmda-national-one-year-2024-002bab12cd71 | bf0bec3475db5b51816e652e0cb4430be0fb7ee9ca02c9daf786a18a0c84a9b1 | https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/aggregations?years=2024&actions_taken=1,2,3,4,5,6,7,8 | 09eb437f9478cff2b97b8f8438a89af45c0cb19059c90e650424e68c6b7e9de4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2025 | Snapshot | 2026-06-02 | hmda-national-snapshot-2025-9a5e89600e3c | 975d492750c471f2e0bbc14fe778faab1568d277d0f1f011bca10d57ff1daa88 | https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/aggregations?years=2025&actions_taken=1,2,3,4,5,6,7,8 | e36c4105644d1592b01e80bd08f060f20955c4e8be22994519e885c1e01b9a88 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Method & sources
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Method, definitions and source limits |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Item | Definition / value | Official source / evidence | Status |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Release selection | Use the latest available static release selected by the FFIEC/CFPB Data Browser for each activity year. | https://ffiec.cfpb.gov/documentation/tools/data-browser/data-browser-faq | Official FAQ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| API function | Nationwide aggregations API powers the Data Browser; one request per year, action filter 1–8. | https://ffiec.cfpb.gov/documentation/api/data-browser/ | Official API docs |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Decision denominator | Count(action_taken in 1,2,3): originated + approved/not accepted + denied. | CreditAtlas-derived descriptive denominator | Not PD/default |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Denied numerator | Count(action_taken == 3). | Official public action code 3 | Not default |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Denied share | Denied action 3 / actions 1+2+3; Excel formula shown in Browser selected and App One-Year sheets. | Recomputed from official action counts | Descriptive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2018 source boundary | 1,961 local raw rows have action=-1 and are quarantined; API/report profile covers actions 1–8. | 2018 private acquisition and audit receipt | Excluded from KPI |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2019–2022 vintage comparison | App archives are One-Year; the current Browser selects Three-Year. Compare totals by action only; no row-level match. | See Vintage deltas and JSON audit | Cross-vintage diagnostic |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2023–2025 matching releases | 2023/2024 One-Year and 2025 Snapshot app receipts match all Browser-selected action counts. | Private receipts crosswalked in JSON output | Exact action-count match |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2025 filtered API dimension check | 5 Snapshot scopes reconciled; four app marginal buckets and the California × conventional intersection match. | See Dimension parity and sanitized API audit JSON | PASS |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2025 Dynamic | Dynamic is a separate weekly release state; not the Browser-selected static Snapshot. | 2025 Snapshot/Dynamic comparison report | Separate source ID |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Release-state limits | Release differences can include late submissions/resubmissions and reclassifications; action deltas can have either sign. | No row matching performed | Do not call new unique rows |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Trend limits | Across-year levels also reflect coverage, reporting thresholds, product mix and geography mix. | Additional harmonization needed | Not causal |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Data handling | This workbook has action-count aggregates, no raw LAR records. Raw CSV/ZIP and full source receipts remain private. | Project rights review | No row-level data |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Rights status | Reviewed pages support analysis/privacy-modified use but did not specify raw rehosting/redistribution terms. | HMDA rights review | Raw remains private |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Forecast/model | No forecast, imputation, PD, default or risk model was created by this audit. | Audit scope | None |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

@@ -1,0 +1,50 @@
+## AffordabilityControl
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| key | value |  | Guidance |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| case_ref |  |  | AFFORDABILITY — THÔNG TIN HỒ SƠ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| as_of |  |  | Điền ô vàng; giữ nguyên keys và tên sheets. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| currency |  |  | case_ref / scope_ref: mã giả danh; không nhập tên, mật khẩu. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| scope |  |  | as_of: nhập text ISO YYYY-MM-DD, ví dụ định dạng 2026-10-12. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| scope_ref |  |  | currency: một mã tiền tệ ba chữ in hoa, như VND hoặc USD. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| members |  |  | scope: individual hoặc household; individual có members = 1. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| policy_ref |  |  | policy_ref: mã policy khai báo; không có policy thì giữ trống. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| max_total_dti_fraction |  |  | max_total_dti_fraction: nhập ngưỡng phần trăm; không có ngưỡng thì để trống. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| min_monthly_residual |  |  | min_monthly_residual: số tiền còn lại tối thiểu theo cùng currency. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| coverage_gross_income | false |  | coverage false: chưa khai báo đầy đủ; không tự chuyển thành zero. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| coverage_net_income | false |  | Chỉ chọn true sau khi đã nhập đầy đủ nhóm theo phạm vi hồ sơ. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| coverage_recurring_expenses | false |  | Không có dòng và coverage true nghĩa là bạn khai báo known zero. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| coverage_debt_payments | false |  | DTI = (existing + proposed monthly payments) / gross monthly income. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| coverage_proposed_payments | false |  | Residual = net income − expenses − existing payments − proposed payments. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  | Gross và net tách riêng; expenses không gồm các payments đã nhập. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  | File input chỉ nhận values; không nhập formulas hoặc external links. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  | Chọn file trong Retail → Affordability; xem ô nguồn rồi kiểm tra kết quả. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  | Chứng từ và completeness cần được xác minh riêng. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  | Optional sensitivity: thêm đủ 3 keys ở dưới bảng khi cần. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## AffordabilityItems
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| group | ref | amount | period | evidence_ref | valid_through |  | Guidance |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gross_income |  |  |  |  |  |  | AFFORDABILITY — DÒNG THU NHẬP VÀ NGHĨA VỤ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| net_income |  |  |  |  |  |  | Mỗi dòng là một khoản; thêm dòng khi có nhiều khoản trong cùng group. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| recurring_expenses |  |  |  |  |  |  | group chọn trong danh sách; ref là mã dòng duy nhất. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| debt_payments |  |  |  |  |  |  | amount là giá trị gốc không âm, theo currency ở Control. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| proposed_payments |  |  |  |  |  |  | Ô amount trống là missing; nhập 0 chỉ khi thực sự là zero. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | period là kỳ của amount; app quy đổi về tháng theo convention. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | monthly ×1; annual ÷12; quarterly ÷3. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | weekly ×52/12; biweekly ×26/12; semimonthly ×2. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | evidence_ref là mã chứng từ; trống thì app báo thiếu reference. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | valid_through dùng text ISO YYYY-MM-DD hoặc để trống. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | Không cộng cùng một nghĩa vụ vào expenses, debt và proposed. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | Gross income trước khấu trừ; net income sau khấu trừ. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | Số lớn hơn 15 chữ số cần text decimal; không dùng dấu phẩy trong text. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | Tối đa 500 dòng/nhóm và 2.500 dòng/file. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | Giữ A1:F1; cột G là khoảng trống; cột H chỉ là hướng dẫn. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  | Các dòng hiện tại chưa có số liệu hồ sơ; điền trước khi upload. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

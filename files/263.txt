@@ -1,0 +1,67 @@
+{
+  "evidence_type": "hmda_release_and_dimension_audit_native_excel_acceptance",
+  "verified_on": "2026-10-17",
+  "status": "PASS",
+  "application": "Microsoft Excel desktop",
+  "excel_version": "16.0",
+  "open_mode": "read-only; macros/events/updates disabled; not saved",
+  "workbook_sha256": "b65c6be502a1f8ecb34f2f3d82316a85e44ce67fea2a36aa3961fd51e9b0f719",
+  "workbook_unchanged": true,
+  "sheet_count": 6,
+  "sheets": [
+    {
+      "name": "Browser selected",
+      "used_range": "A1:O20",
+      "formula_cells": 32
+    },
+    {
+      "name": "App One-Year",
+      "used_range": "A1:O20",
+      "formula_cells": 24
+    },
+    {
+      "name": "Vintage deltas",
+      "used_range": "A1:O24",
+      "formula_cells": 48
+    },
+    {
+      "name": "Dimension parity",
+      "used_range": "A1:O20",
+      "formula_cells": 20
+    },
+    {
+      "name": "Lineage",
+      "used_range": "A1:G18",
+      "formula_cells": 0
+    },
+    {
+      "name": "Method & sources",
+      "used_range": "A1:D28",
+      "formula_cells": 0
+    }
+  ],
+  "formula_cells": 124,
+  "formula_errors": [],
+  "external_link_count": 0,
+  "source_audit_json_sha256": "7b97ea39850fa8db933a49fd1ab01836200b0f48332cb0614341218386717e73",
+  "dimension_api_json_sha256": "56515b9ab69a9d572c09bcad38f40ab4be8f3902c2b567223e05a3f0240e8fbc",
+  "data_reconciliation": {
+    "app_one_year_archives": 6,
+    "app_intersection_dimension_scopes": 1,
+    "filtered_api_dimension_scopes": 5,
+    "app_marginal_dimension_scopes": 4,
+    "browser_selected_years": 8,
+    "filtered_api_exact_profiles": 5,
+    "action_counts_and_derived_kpis": "Reconciled to sanitized audit JSONs",
+    "external_links": 0,
+    "cross_vintage_years": 4
+  },
+  "limitations": [
+    "Aggregate counts only; no raw LAR records in workbook.",
+    "Dimension parity covers five selected 2025 Snapshot API scopes, not every geography, institution, year, filter combination, or app rendering/export; four marginal buckets and the California × conventional intersection match the app.",
+    "2019–2022 are release-state comparisons across different vintages without row matching.",
+    "Denied share is application disposition, not repayment/default performance or PD.",
+    "Raw rehosting rights and full coverage/schema/mix harmonization remain open.",
+    "Capability ledger remains 26/50 (52%)."
+  ]
+}

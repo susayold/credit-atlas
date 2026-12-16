@@ -1,0 +1,91 @@
+{
+  "schema_version": "creditatlas-plan-workbook-update-v1",
+  "updated_date": "2026-10-18",
+  "workbook_path": "docs/reviews/CreditAtlas-Review-Next-Plan-2026-10-16.xlsx",
+  "previous_sha256": "3f80032eb8c69a44eda8892db3a48c153e18ee3bfc9690c7059f56e283fd8a15",
+  "sha256": "033da0902af4b4cbd30b1166cf6b9fc3657d4ff28a0194064985ba2729719348",
+  "sheets": [
+    "Ke hoach",
+    "50 yeu cau",
+    "Du lieu",
+    "Phuong phap"
+  ],
+  "tables": 4,
+  "updated_task_ids": [
+    "N02",
+    "N03"
+  ],
+  "completion_formula": {
+    "completed": 26,
+    "total": 50,
+    "ratio": 0.52,
+    "formulas": [
+      "=SUM(B6:B10)",
+      "=SUM(C6:C10)",
+      "=B11/C11"
+    ]
+  },
+  "verification": {
+    "artifact_tool_recalculation": "PASS: refreshed N02/N03 progress notes in the four-sheet plan workbook with five-scope Snapshot API/app parity, 5/5 browser checks on both Snapshot and Dynamic filtered intersection paths, and native Excel acceptance; increased row height, recalculated, exported, reimported and rendered.",
+    "formula_cache_validation": "PASS: 18 formula cells across Ke hoach; 0 formula errors; B11=26, C11=50 and D11=52% remain unchanged.",
+    "visual_review": "PASS: Ke hoach rows 17–21 rendered after update; N02/N03 evidence notes are fully visible with no clipping.",
+    "status_dropdown": "Not changed; existing status validation retained.",
+    "native_excel_desktop": "PASS: Excel 16.0 read-only/full rebuild; 4 sheets, 18 formulas, 0 formula errors, 0 external links; ledger 26/50; workbook bytes unchanged."
+  },
+  "scope_note": "The plan records 17–18 Oct HMDA acceptance: four current-code browser suites previously passed 46 checks; focused 2025 Snapshot and Dynamic intersection smokes each pass 5 browser checks covering scoped KPIs, URL, JSON and filtered Excel, with zero browser errors. Both query workbooks pass Excel 16.0 read-only/full rebuild with 12 formulas, all four reconciliation checks PASS, 0 formula errors/external links and unchanged bytes. Prior annual panel receipts pass for 2018 Three-Year (4 checks), 2019 One-Year (4 checks), and the 2020–2024 national suite (21 total, 15 panel-specific); the full replay on the current revision was interrupted before browser during source verification, while code-diff review confirms annual render functions were unchanged. Dynamic LAR/TS HEAD metadata and local archive hashes match the Oct 11 receipt. Official docs indicate 2025 Browser queries use Snapshot and Dynamic is a separate weekly S3 file product, so a distinct Dynamic Browser API parity query is not applicable; independent official API/raw parity is certified for Snapshot. Nine receipt-bound HMDA audit workbooks pass Excel 16.0 with 177 formulas, 0 errors and 0 external links; 22 focused national view/Excel/application backend tests pass. Five filtered 2025 API scopes match local action profiles/app summaries. The six-sheet audit workbook has 124 formulas and passes Excel 16.0. The fixed-2023-mix independent raw-source audit passes 70/70 checks. These are local descriptive/data-integrity checks, not repayment-risk prediction, fairness, causal effect or production readiness. Raw reuse rights, broader release/UI parity and other-source KPI lineage remain open. Existing caveats remain: Apple is one descriptive accession without point-in-time/debt-service qualification; Freddie is a private sample without ownership proof; HAMP gaps remain missing. No forecast or imputation was made. Capability remains 26/50.",
+  "revision_history": [
+    {
+      "sha256": "033da0902af4b4cbd30b1166cf6b9fc3657d4ff28a0194064985ba2729719348",
+      "note": "Updated N02/N03 notes with existing annual-panel PASS receipts, 2025 Snapshot/Dynamic filtered Excel acceptance, and official Dynamic source status. Current 2025 LAR/TS S3 metadata (Last-Modified, ETag, size) matches the October 11 receipt and local archive SHA-256 rechecks pass; Browser 2025 uses Snapshot, so no separate Dynamic Browser API parity query applies. Capability remains 26/50."
+    },
+    {
+      "sha256": "3f80032eb8c69a44eda8892db3a48c153e18ee3bfc9690c7059f56e283fd8a15",
+      "note": "Updated N02/N03 notes after filtered Excel acceptance and review of existing annual-panel receipts: 2018/2019 each pass 4 checks; 2020–2024 suite passes 21 total incl. 15 panel-specific. Current broad replay stopped during source verification before browser; annual render code is unchanged in current patch. Snapshot/Dynamic filtered workbooks each pass 5 browser checks and Excel 16.0 4/4 reconciliation checks. Dynamic official API parity remains open; ledger 26/50."
+    },
+    {
+      "sha256": "c79633a2185a024474f774f56607482ef850313bca64753707358d4fd0fefd66",
+      "note": "Updated N02/N03 notes after 2025 Snapshot and Dynamic filtered Excel intersection acceptance. Each has 5 browser checks; each workbook passes Excel 16.0 read-only/full rebuild with 12 formulas, all 4 reconciliation checks, zero errors/links and unchanged bytes. Older annual panels and Dynamic API/raw parity remain open. Capability ledger unchanged at 26/50."
+    },
+    {
+      "sha256": "65b1903762323fb0469929f056539f319483c764ea98af768ea0ff1fbe0b1922",
+      "note": "Updated N02/N03 plan notes with HMDA Browser-selected releases, five filtered API/app parity scopes, focused Snapshot intersection smoke, native Excel, focused tests and fixed-2023-mix audit evidence; adjusted row height for full visibility. Excel 16.0 read-only/full rebuild passes with 18 formulas, zero errors/links, unchanged 26/50 ledger and unchanged workbook bytes."
+    },
+    {
+      "sha256": "eb72ba97a53f0548cf3ce7d6f66f9ba55cd350125c6ad2e7386e562a20e598d8",
+      "note": "Updated N02/N03 plan notes with HMDA Browser-selected releases, five filtered API/app parity scopes, focused Snapshot intersection smoke, native Excel, focused tests and fixed-2023-mix audit evidence; adjusted row height for full visibility. Excel 16.0 read-only/full rebuild passes with 18 formulas, zero errors/links, unchanged 26/50 ledger and unchanged workbook bytes."
+    },
+    {
+      "sha256": "bcf2606d0cbc355c698dd159117a9d059d4016f37399a56ed1af64d545b2aaa4",
+      "note": "Updated N02/N03 plan notes with HMDA Browser-selected releases, five filtered API/app parity scopes, native Excel, focused-test and fixed-2023-mix audit evidence; adjusted row height for full visibility. Excel 16.0 read-only/full rebuild passes with 18 formulas, zero errors/links, unchanged 26/50 ledger and unchanged workbook bytes."
+    },
+    {
+      "sha256": "f8cd5e9c9d543a37e29498c167a605fd0b7aaaab01d07818adfa59dceb2a097c",
+      "note": "Updated N02 workbook note with 2018–2025 official Browser action-count audit (8 responses), 4 exact same-vintage local receipt matches, 4 cross-vintage 2019–2022 aggregate deltas, and remaining rights/dimension/KPI gates. Rendered and reopened in Excel 16.0 read-only/full rebuild; 18 formulas, zero errors/links; 26/50 unchanged."
+    },
+    {
+      "sha256": "b361471ffa3d2cc28d07dce202874429e0942d01ebebf344541d28fb6258a4de",
+      "note": "Updated N02 plan note with official HMDA release mapping, receipt-bound 2025 Snapshot/Dynamic comparison, and pending raw redistribution rights gate. Rendered and reopened in Excel 16.0 read-only/full rebuild; 18 formulas, zero errors/links; ledger remains 26/50."
+    },
+    {
+      "sha256": "cf96831c973ba3995d39e38d839812b207c8933d49bdbcb94c494a9184b12a0d",
+      "note": "Updated N02/N03 plan notes with current HMDA browser, native Excel, focused-test and fixed-2023-mix audit evidence; adjusted row height for full visibility. Excel 16.0 read-only/full rebuild passes with 18 formulas, zero errors/links, unchanged 26/50 ledger and unchanged workbook bytes."
+    },
+    {
+      "sha256": "c1eebad4ea52cec39e7a71cd08a7efa24452968eb0ae99183fa6d9f2f9cc11b0",
+      "note": "Added source receipt/output hashes and derived artifact receipt hashes to the seven private P4 JSON report families, with source-relative upstream lineage. Added 32 focused export tests; kept capability at 26/50."
+    },
+    {
+      "sha256": "9946d6e5fbcd135807135e37983d10f19598721af6c7d9fd3061cb94acb48cae",
+      "note": "Added a private P4 Excel SourceScope sheet with verified import/output hashes, selected scope, Freddie sample-UPB warning and all 39 pinned upstream lineage hashes. Kept the 26/50 completion ledger and its formulas unchanged. JSON report exports and native Excel desktop verification remain open."
+    },
+    {
+      "sha256": "89d0186f53660e3d3d708f8d8b9f76e3b5b3b79db43ed1cb8063a2d939470d82",
+      "note": "Synced N02 to 120 source records (20 public-suite +100 supplemental), 21/27 source-object bindings and 6 remaining dispositions; added seven receipt-backed SEC auto-ABS filing-set records across four deals and one private Freddie 2012 archive bound to its local hash/receipt. The Freddie receipt declares Release 47 but is not publisher-authenticated; source URL and terms remain unresolved. Treasury HAMP current monthly URL still matches the existing archive; payload contains only 14 activity dates (2022-01–2023-02), leaving 2018–2021 unobserved and the 2009–2017 archive unavailable. N03 includes receipt-verified NMDB all-geography API/UI/filter/export: 15 focused tests and 9 Edge checks pass. Native Excel desktop and remaining KPI links remain open. Capability stays 26/50; no projection or imputation was made."
+    },
+    {
+      "sha256": "6f383db56a026ebe448a710f36adf536496133a092c2e6661f47f8aaa8601046",
+      "note": "Updated P4 N02 plan status after source-aware Freddie-sample UPB labels were implemented. Six targeted Edge UI checks passed; broad browser suite remains blocked by a frozen convergence receipt mismatch. Capability remains 26/50."
+    }
+  ],
+  "file_size_bytes": 30906
+}

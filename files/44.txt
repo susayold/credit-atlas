@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>CreditAtlas · D02 NSMO</title>
+  <link rel="stylesheet" href="/nsmo.css">
+  <script src="/nsmo.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="/" aria-label="CreditAtlas home"><span class="mark">CA</span><span>CreditAtlas<small>LOCAL · PRIVATE RESEARCH</small></span></a>
+      <nav aria-label="Research navigation"><a href="/">Tất cả workspaces</a><a href="/?view=sources">D01 · Freddie source</a></nav>
+    </div>
+  </header>
+  <main class="page">
+    <div class="eyebrow">P2 · MORTGAGE RESEARCH &nbsp; / &nbsp; D02 · SEPARATE NSMO CASE</div>
+    <div class="title-row"><div><h1>NSMO mortgage performance</h1><p class="lede">Khám phá sample mortgage và trạng thái quan sát theo quý. Nguồn này có population, cadence và quy tắc censoring riêng.</p></div><span class="status-pill">DESCRIPTIVE ONLY</span></div>
+    <div id="state" class="state" role="status" aria-live="polite">Đang xác minh receipt và PUF local…</div>
+    <div id="dashboard" hidden>
+      <section id="metrics" class="metric-grid" aria-label="NSMO sample summary"></section>
+      <section class="panel source-panel">
+        <div><div class="eyebrow">OFFICIAL SOURCE · v7.0</div><h2>National Survey of Mortgage Originations</h2><p>FHFA / CFPB · released 27 May 2026 · sample mortgages originated 2013–2024</p></div>
+        <div class="hud-links"><a class="excel-download" href="/downloads/d02-data-reference.xlsx">Tải Excel toàn bộ dữ liệu D02 · 23 sheet</a><a id="source-link" class="button secondary" target="_blank" rel="noopener noreferrer">FHFA source ↗</a></div>
+      </section>
+      <section class="panel hud-context-panel">
+        <div class="section-head"><div><div class="eyebrow">SEPARATE PROGRAM BENCHMARK · FHA · HUD</div><h2>FHA portfolio performance context</h2><p>Benchmark aggregate từ HUD, độc lập với NSMO; không gộp sample, không dùng làm target hay nhãn train.</p></div><div class="hud-links"><a class="excel-download" href="/downloads/hud-fha-performance.xlsx">Tải Excel HUD FHA · 7 bảng</a><a class="button secondary" href="https://www.hud.gov/sites/default/files/Housing/documents/FHALPT_AUG2026.pdf" target="_blank" rel="noopener noreferrer">HUD report · Aug 2026 ↗</a></div></div>
+        <div id="hud-fha-state" class="domain-state" role="status">Đang tải HUD aggregate…</div>
+        <div class="controls"><label>Điều chỉnh theo mùa<select id="hud-adjustment"><option value="NSA">Non-seasonally adjusted</option><option value="SA">Seasonally adjusted</option></select></label></div>
+        <div id="hud-fha-metrics" class="metric-grid" aria-label="HUD FHA latest portfolio metrics"></div>
+        <div id="hud-fha-monthly" class="table-wrap"></div>
+        <h3>Phân khúc danh mục FHA</h3>
+        <div class="controls"><label>Nhóm phân tích<select id="hud-subgroup-dimension">
+          <option value="credit_score">Origination credit score</option><option value="loan_purpose">Loan purpose</option>
+          <option value="refinance">Refinance detail</option><option value="fiscal_year_cohort">Fiscal-year cohort</option>
+          <option value="origination_loan_amount">Loan amount at origination</option><option value="property_type">Property type</option>
+          <option value="purchase_loan_type">Repeat / first-time buyer</option><option value="down_payment_assistance">Down payment assistance</option>
+          <option value="all">All Table 3 rows</option>
+        </select></label></div>
+        <div id="hud-fha-subgroups" class="table-wrap"></div>
+        <p class="footnote">Table 1: 90-day category excludes loans in foreclosure/bankruptcy processing; serious delinquency = 90+ + foreclosure + bankruptcy. Table 3 uses active-loan denominators. HUD warns reporting methods may not reconcile across FHA reporting areas. Subgroup rates are descriptive and unadjusted.</p>
+        <div class="hud-detail-grid">
+          <section class="hud-detail-card">
+            <h3>New 90+ delinquency · reported reason mix</h3>
+            <p>HUD Table 2 counts new entries into 90+ and reports the distribution of coded reasons. Shares add to 100%; they are not borrower-level predictors or causal attributions. The latest July/August 2026 fiscal-quarter rows are partial.</p>
+            <div id="hud-reason-metrics" class="metric-grid" aria-label="HUD newly 90-day delinquency reasons summary"></div>
+            <div id="hud-new-90plus-reasons" class="table-wrap"></div>
+          </section>
+          <section class="hud-detail-card">
+            <h3>Foreclosure pipeline · flow, stock and claims</h3>
+            <p>HUD Table 4 separates monthly starts, loans currently in foreclosure, claims paid and the annualized claims rate. The rate is not the same as the portfolio share in foreclosure.</p>
+            <div id="hud-foreclosure-metrics" class="metric-grid" aria-label="HUD foreclosure pipeline summary"></div>
+            <div id="hud-foreclosure-statistics" class="table-wrap"></div>
+          </section>
+          <section class="hud-detail-card">
+            <h3>REO recovery by state or territory</h3>
+            <p>HUD Table 5 compares recovery against unpaid principal balance at default. Rates can exceed 100%; small disposition counts make local values volatile. Changes are percentage points.</p>
+            <div id="hud-recovery-metrics" class="metric-grid" aria-label="HUD REO recovery summary"></div>
+            <div id="hud-reo-recovery" class="table-wrap"></div>
+          </section>
+          <section class="hud-detail-card">
+            <h3>REO loss and disposition detail</h3>
+            <p>HUD Table 6 reports cost/loss components, average dollar amounts, disposition counts and time in each stage. The listed components are incomplete and do not sum to the net loss rate.</p>
+            <div id="hud-loss-metrics" class="metric-grid" aria-label="HUD REO loss summary"></div>
+            <div id="hud-reo-loss-components" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+      <section class="panel hud-flow-panel">
+        <div class="section-head"><div><div class="eyebrow">SEPARATE FHA TRANSITION SERIES · HUD PRODUCTION REPORT</div><h2>Serious-delinquency inventory transitions</h2><p>HUD Production Report Table 2 · Aug 2025–Aug 2026. Đây là bảng flow/stock cấp chương trình FHA, không ghép với HUD Trends, NSMO hay Freddie Mac.</p></div><div class="hud-links"><a class="button secondary" href="https://www.hud.gov/sites/default/files/Housing/documents/FHAProd_AUG2026.pdf" target="_blank" rel="noopener noreferrer">HUD Production Report · Aug 2026 ↗</a></div></div>
+        <div id="hud-transitions-state" class="domain-state" role="status">Đang tải HUD transition aggregate…</div>
+        <div id="hud-transitions-metrics" class="metric-grid" aria-label="HUD FHA serious delinquency transition KPIs"></div>
+        <div id="hud-transitions-table" class="table-wrap"></div>
+        <p class="footnote">Inventory = 90+ ngày quá hạn + foreclosure + bankruptcy; không gồm HECM. Cured là khoản rời trạng thái serious delinquency xuống dưới 90 ngày. Cure ratio = cured trong tháng / số vào serious delinquency trong tháng, không theo dõi cùng một cohort nên không phải xác suất và có thể vượt 100%. Adjustment là late posting của kỳ trước. HUD cảnh báo loạt này có thể không khớp hoàn toàn với FHA Loan Performance Trends do khác thời điểm và nguồn dữ liệu. PDF tải trực tiếp trả 403; không có bản PDF local hoặc SHA-256.</p>
+      </section>
+      <section class="panel nmdb-context-panel">
+        <div class="section-head"><div><div class="eyebrow">SEPARATE NATIONAL BENCHMARK · FHFA NMDB</div><h2>Residential mortgage performance, 2002Q1–2026Q2</h2><p>Chuỗi aggregate cấp quốc gia theo quý, lấy từ mẫu NMDB 5%; dùng để đọc bối cảnh chu kỳ và khác biệt market, không ghép vào NSMO loan rows.</p></div><div class="hud-links"><a class="excel-download" href="/downloads/nmdb-performance.xlsx">Tải workbook Excel · 1.568 dòng</a><a class="button secondary" href="https://www.fhfa.gov/data/nmdb" target="_blank" rel="noopener noreferrer">FHFA NMDB source ↗</a></div></div>
+        <div id="nmdb-state" class="domain-state" role="status">Đang xác minh aggregate NMDB…</div>
+        <div class="controls">
+          <label>Chỉ số<select id="nmdb-series"><option value="P3089DL">30–89 days delinquent</option><option value="P90DL">90+ days past due</option><option value="PFORECL">Foreclosure / bankruptcy / deed-in-lieu</option><option value="PFORB">In forbearance</option></select></label>
+          <label>Market cho bảng chi tiết<select id="nmdb-market"></select></label>
+        </div>
+        <div id="nmdb-latest" class="metric-grid" aria-label="NMDB latest quarter KPIs"></div>
+        <figure class="chart-frame"><svg id="nmdb-trend" viewBox="0 0 980 340" role="img" aria-label="FHFA NMDB mortgage performance rates by market"></svg><figcaption id="nmdb-caption"></figcaption></figure>
+        <div id="nmdb-legend" class="nmdb-legend" aria-label="Mortgage market legend"></div>
+        <h3>Quarterly history · selected market</h3>
+        <div id="nmdb-quarterly" class="table-wrap"></div>
+        <p class="footnote">Mẫu số là active mortgages cuối quý, không phải cohort cố định hay xác suất default trong một horizon. FHFA cảnh báo hai quý mới nhất có thể được hiệu chỉnh; dữ liệu 2006–2012 có khả năng thiếu serious-delinquency do credit-history purge. Forbearance trước 2019Q4 là blank theo nguồn, không phải 0. Đây là benchmark tổng hợp, không làm tăng số outcome NSMO hay đủ điều kiện để train PD.</p>
+      </section>
+      <section class="panel nmdb-context-panel">
+        <div class="section-head"><div><div class="eyebrow">STATE BENCHMARK · FHFA NMDB</div><h2>Mortgage performance by state, 2002Q1–2026Q2</h2><p>So sánh xu hướng aggregate theo bang và nhóm thị trường. Các tỷ lệ dùng mẫu số mortgage còn active cuối quý; không phải PD cá nhân.</p></div><div class="hud-links"><a class="excel-download" href="/downloads/d02-data-reference.xlsx">Tải Excel D02 · bảng bang 79.968 dòng</a><a class="button secondary" href="https://www.fhfa.gov/data/nmdb" target="_blank" rel="noopener noreferrer">FHFA NMDB source ↗</a></div></div>
+        <div id="nmdb-state-panel-status" class="domain-state" role="status">Đang xác minh NMDB theo bang…</div>
+        <div class="controls">
+          <label>Bang / DC<select id="nmdb-state-choice"></select></label>
+          <label>Chỉ số<select id="nmdb-state-series"><option value="P3089DL">30–89 days delinquent</option><option value="P90DL">90+ days past due</option><option value="PFORECL">Foreclosure / bankruptcy / deed-in-lieu</option><option value="PFORB">In forbearance</option></select></label>
+          <label>Market cho bảng chi tiết<select id="nmdb-state-market"></select></label>
+        </div>
+        <div id="nmdb-state-latest" class="metric-grid" aria-label="NMDB state latest-quarter rates"></div>
+        <figure class="chart-frame"><svg id="nmdb-state-trend" viewBox="0 0 980 340" role="img" aria-label="FHFA NMDB mortgage performance rates by market and selected state"></svg><figcaption id="nmdb-state-caption"></figcaption></figure>
+        <div id="nmdb-state-legend" class="nmdb-legend" aria-label="Mortgage market legend"></div>
+        <h3>Quarterly history · selected market</h3>
+        <div id="nmdb-state-quarterly" class="table-wrap"></div>
+        <p class="footnote">FHFA suppresses small cells with fewer than three loan records; blanks are not zero. PFORB begins in 2019Q4. The two newest quarters are preliminary. This separate 5% NMDB aggregate is descriptive context only; it is not joined to Freddie or NSMO records and is not used to train the D01 risk target.</p>
+      </section>
+      <section class="panel nmdb-context-panel" id="nmdb-all-geographies">
+        <div class="section-head"><div><div class="eyebrow">ALL-PUBLISHED GEOGRAPHIES · FHFA NMDB</div><h2>Explore national, regional, state and metro performance</h2><p>Receipt-verified FHFA all-geography ZIP · 261,856 published observations · filter before export. The selection remains source aggregate context and is never pooled into borrower-level outcomes.</p></div><div class="hud-links"><a id="nmdb-all-geo-excel" class="excel-download" download="FHFA-NMDB-geography-selection.xlsx" hidden>Tải Excel theo bộ lọc</a><a class="button secondary" href="https://www.fhfa.gov/document/d/nmdb/nmdb-aggregate-statistics-data-dictionary-technical-notes" target="_blank" rel="noopener noreferrer">FHFA definitions ↗</a></div></div>
+        <div id="nmdb-all-geo-status" class="domain-state" role="status">Đang xác minh full-geography package…</div>
+        <div class="controls">
+          <label>Geographic level<select id="nmdb-all-geo-level"></select></label>
+          <label>Geography<select id="nmdb-all-geo-id"></select></label>
+          <label>Mortgage market<select id="nmdb-all-geo-market"></select></label>
+          <label>Performance series<select id="nmdb-all-geo-series"></select></label>
+          <label>Quarter<select id="nmdb-all-geo-period"></select></label>
+        </div>
+        <div id="nmdb-all-geo-metrics" class="metric-grid" aria-label="Selected NMDB geography data quality"></div>
+        <figure class="chart-frame"><svg id="nmdb-all-geo-trend" viewBox="0 0 980 340" role="img" aria-label="FHFA NMDB filtered geography performance rate"></svg><figcaption id="nmdb-all-geo-caption"></figcaption></figure>
+        <div id="nmdb-all-geo-legend" class="nmdb-legend" aria-label="Selected series legend"></div>
+        <div id="nmdb-all-geo-table" class="table-wrap"></div>
+        <p class="footnote">Denominator = FHFA active-mortgage estimate at quarter-end. Suppressed cells and pre-2019Q4 forbearance blanks stay unavailable, not zero. The two latest quarters are preliminary/revisable. Do not sum overlapping geographies or markets; this dataset does not provide borrower PD or loan-level outcomes. Excel includes every row matching the filter (up to 5,000 rows) plus definitions and lineage.</p>
+      </section>
+      <section class="panel">
+        <div class="section-head"><div><div class="eyebrow">QUARTERLY STATUS SNAPSHOT</div><h2>Performance code theo thời gian</h2><p>Đếm trạng thái được báo cáo tại từng quý cuối kỳ.</p></div></div>
+        <div class="controls">
+          <label>Trạng thái cần xem<select id="status-choice" aria-label="Chọn trạng thái hiệu suất"></select></label>
+          <label>Quý chi tiết<select id="quarter-choice" aria-label="Chọn quý để xem chi tiết"></select></label>
+        </div>
+        <figure class="chart-frame"><svg id="trend" viewBox="0 0 980 340" role="img" aria-label="Số mortgage theo trạng thái qua các quý"></svg><figcaption id="trend-caption"></figcaption></figure>
+        <div id="quarter-table" class="table-wrap"></div>
+        <p class="footnote">“Share of full PUF sample” chia cho toàn bộ 62.359 dòng cố định; đây không phải share trong risk set, incidence hay PD. Analysis-weight total là tổng trọng số của các dòng theo trạng thái, không phải loan count hoặc event rate.</p>
+      </section>
+      <section class="panel two-col">
+        <div><div class="eyebrow">SAMPLE DESIGN</div><h2>Origination year & survey wave</h2><div id="vintages" class="table-wrap"></div><div id="survey-waves" class="table-wrap"></div></div>
+        <div><div class="eyebrow">FIELD QUALITY</div><h2>Analysis weight</h2><div id="weight-summary"></div><p class="footnote">FHFA mô tả Analysis_Weight là sampling weight × non-response adjustment. Việc phân tích dưới đây chưa chọn estimator hay variance treatment.</p></div>
+      </section>
+      <section class="panel response-mode-panel">
+        <div class="section-head"><div><div class="eyebrow">SURVEY DESIGN · AGGREGATE RESPONSE COUNTS</div><h2>Kênh phản hồi thay đổi theo wave</h2><p>Đếm khảo sát hoàn tất theo thư, online tiếng Anh và online tiếng Tây Ban Nha trong FHFA Technical Report Table 3.</p></div></div>
+        <div id="survey-returns-state" class="domain-state" role="status">Đang kiểm tra bảng response theo wave…</div>
+        <div id="survey-returns-metrics" class="metric-grid" aria-label="NSMO survey response mode metrics"></div>
+        <div id="survey-returns-table" class="table-wrap"></div>
+        <h3>From returned surveys to PUF v7.0</h3>
+        <div id="usable-responses-metrics" class="metric-grid" aria-label="NSMO usable response reconciliation"></div>
+        <div id="usable-responses-table" class="table-wrap"></div>
+        <p class="footnote">Tổng hợp PUF giới hạn wave 1–46; report có thêm wave 47–48. PUF không có trường response-mode ở cấp mortgage, nên thay đổi tỷ lệ online qua wave không cho biết khác biệt đầu ra tín dụng theo mode, cũng không phải điều chỉnh non-response. FHFA cho biết online questionnaire có skip logic khác với bản giấy ở một số wave; thiếu biến mode khiến chưa thể tách hiệu ứng này khỏi khác biệt wave/population.</p>
+        <p class="footnote">Table 4 phân loại usability sau khi nhận survey: 63.151 usable trên 74.193 returns. Tables 5–6 chỉ trình bày origination 2013–2024 và loại special remote-rural sample; tổng 62.359 khớp kích thước PUF. Chênh lệch 792 là scope reconciliation cấp aggregate (295 ở wave 7; 497 ở wave 45–46), không phải hồ sơ bị mất có thể nối ID hoặc kết luận rủi ro.</p>
+      </section>
+      <section class="panel domain-analysis">
+        <div class="section-head"><div><div class="eyebrow">MORTGAGE LIFECYCLE · AGGREGATE ONLY</div><h2>Termination, credit score và forbearance</h2><p>Các trường ở từng phần có thời điểm, nhóm trả lời và mẫu số khác nhau.</p></div></div>
+        <div id="domain-state" class="domain-state" role="status">Đang tải domain aggregates…</div>
+        <div class="two-col domain-top">
+          <div><h3>Termination status</h3><div id="termination-summary" class="weight-summary"></div><div id="termination-table" class="table-wrap"></div><p class="footnote">Termination là trạng thái kết thúc mortgage trong PUF; không phân loại riêng payoff/prepayment và không tự coi là credit default.</p></div>
+          <div><h3>VantageScore 3.0 lúc origination</h3><label class="compact-control">Borrower role<select id="orig-score-choice"></select></label><div id="orig-score-summary"></div><div id="orig-score-table" class="table-wrap"></div><p class="footnote">Score là bin theo codebook; đơn vị quan sát vẫn là mortgage. Các borrower role không được cộng thành borrower-level denominator.</p></div>
+        </div>
+        <div class="domain-attributes"><h3>Origination mortgage/borrower attributes</h3><p class="footnote">Mỗi trường có category, missingness và mã hóa riêng. Mẫu số dưới đây là toàn bộ mortgage; các bin/nhãn giữ nguyên theo SAS format.</p><label class="compact-control">Field<select id="orig-attribute-choice"></select></label><div id="orig-attribute-summary"></div><div id="orig-attribute-table" class="table-wrap"></div></div>
+        <div class="two-col domain-bottom">
+          <div><h3>Respondent score theo quý</h3><div class="controls"><label>Score bin<select id="quarter-score-band"></select></label></div><figure class="chart-frame"><svg id="score-trend" viewBox="0 0 980 340" role="img" aria-label="VantageScore bin counts by quarter"></svg><figcaption id="score-trend-caption"></figcaption></figure></div>
+          <div><h3>Forbearance theo quý</h3><p class="footnote">Tỷ lệ chính chia số “In forbearance” cho các câu trả lời 1/2; Not applicable, Missing và blank không nằm trong mẫu số.</p><div id="forbearance-table" class="table-wrap"></div></div>
+        </div>
+      </section>
+      <section class="panel target-feasibility-panel">
+        <div class="section-head"><div><div class="eyebrow">TARGET PROTOCOL LAB · EXPLORATORY ONLY</div><h2>Endpoint support, landmark và censoring</h2><p>So sánh một mốc cho mỗi mortgage với các mốc C lặp theo quý; mọi bảng giữ nguyên mã 90+, adverse, termination và mất quan sát.</p></div></div>
+        <div id="target-feasibility-state" class="domain-state" role="status">Đang xác minh target-feasibility receipt…</div>
+        <div class="controls">
+          <label>Thiết kế landmark<select id="target-anchor-choice"><option value="single">Một C landmark / mortgage</option><option value="repeated">Mọi C landmark theo quý</option></select></label>
+          <label>Vintage origination<select id="target-vintage-band"><option value="all">Tất cả vintage</option><option value="2013-2016">2013–2016</option><option value="2017-2019">2017–2019</option><option value="2020-2021">2020–2021</option><option value="2022-2024">2022–2024</option></select></label>
+        </div>
+        <div id="target-feasibility-metrics" class="metric-grid" aria-label="Target feasibility metrics"></div>
+        <div id="target-feasibility-note" class="target-note"></div>
+        <h3>Outcome / censoring theo vintage</h3><div id="target-vintage-table" class="table-wrap"></div>
+        <h3>Support theo quý landmark</h3><div id="target-quarter-table" class="table-wrap"></div>
+        <p class="footnote">Mã 3–6 chỉ cho biết 90+ ngày trễ được quan sát tại một snapshot quý. “No 90+” yêu cầu đủ bốn snapshot quan sát được. Landmark lặp không độc lập; support theo outcome ở chế độ lặp không loại trừ nhau ở cấp khoản vay. Snapshot/loan counts là mô tả, không phải PD, incidence hoặc tỷ lệ default; trọng số và sai số lấy mẫu chưa được dùng.</p>
+        <div class="origination-feasibility">
+          <div class="section-head"><div><div class="eyebrow">SAME-MONTH TERMINATION · CODE CHECK</div><h3>Mã performance tại quý trùng tháng đóng</h3><p>Kiểm tra status code được lưu ở snapshot quý có tháng kết thúc trùng Close_Year/Close_Month.</p></div></div>
+          <div id="same-month-ambiguity-metrics" class="metric-grid" aria-label="Same-month termination status counts"></div>
+          <div id="same-month-ambiguity-table" class="table-wrap"></div>
+          <p class="footnote">Code A nghĩa là performance history không còn được báo cáo, thường sau khi khoản vay đóng. A không cho biết ngày đóng trong tháng, không phân xử thứ tự giữa snapshot và termination, và không phải mã performing hoặc credit event. Giữ các quan sát này ở nhóm ambiguous/censor.</p>
+        </div>
+        <div class="origination-feasibility">
+          <div class="section-head"><div><div class="eyebrow">ORIGINATION-ALIGNED · FEASIBILITY ONLY</div><h3>Snapshot 90+ trong 12 tháng sau quý mở khoản vay</h3><p>Loại quý mở khoản vay (mã Q); chỉ tổng hợp các quý quan sát kế tiếp trong cửa sổ tháng mở +12.</p></div></div>
+          <div id="origination-feasibility-state" class="domain-state" role="status">Đang xác minh receipt origination…</div>
+          <div id="origination-feasibility-metrics" class="metric-grid" aria-label="Origination feasibility metrics"></div>
+          <div id="origination-feasibility-note" class="target-note"></div>
+          <h3>Outcome và censoring theo vintage mở khoản vay</h3>
+          <div id="origination-feasibility-table" class="table-wrap"></div>
+        </div>
+        <div class="origination-feasibility">
+          <div class="section-head"><div><div class="eyebrow">FIRST OBSERVED TRANSITION · SUPPORT ONLY</div><h3>Chuyển trạng thái kề quý vào 90+</h3><p>Đối chiếu chuyển C/30–59/60–89 → 90+ lặp theo snapshot với số mortgage duy nhất và lần đầu quan sát 90+ trong lịch sử.</p></div></div>
+          <div id="transition-support-state" class="domain-state" role="status">Đang xác minh transition-support receipt…</div>
+          <div id="transition-support-metrics" class="metric-grid" aria-label="First observed transition support"></div>
+          <div id="transition-support-note" class="target-note"></div>
+          <h3>Repeated transitions và mortgage duy nhất theo vintage/state gốc</h3>
+          <div id="transition-support-table" class="table-wrap"></div>
+          <p class="footnote">Đây là support đếm từ snapshot quý, không phải event incidence hay target đã freeze. Một mortgage có thể tạo nhiều chuyển tiếp; first observed 90+ không đảm bảo là lần đầu quá hạn thật vì PUF không ghi nhận diễn biến giữa các quý.</p>
+        </div>
+        <div class="origination-feasibility">
+          <div class="section-head"><div><div class="eyebrow">DYNAMIC FIRST ENTRY · FEASIBILITY ONLY</div><h3>Risk-set một lần vào đầu tiên C/1/2</h3><p>Mỗi mortgage chỉ vào một lần tại snapshot C/1/2 đầu tiên sau quý mở khoản vay; tiếp tục theo các quý liền kề cho đến event snapshot, competing state, censor hoặc kết thúc dữ liệu.</p></div></div>
+          <div id="first-entry-risk-set-state" class="domain-state" role="status">Đang xác minh first-entry risk-set receipt…</div>
+          <div class="controls"><label>Trạng thái tại entry<select id="risk-entry-state"><option value="all">C/1/2 — tất cả</option><option value="C">C — current</option><option value="1">1 — 30–59 ngày</option><option value="2">2 — 60–89 ngày</option></select></label></div>
+          <div id="first-entry-risk-set-metrics" class="metric-grid" aria-label="First-entry risk set feasibility"></div>
+          <div id="first-entry-risk-set-note" class="target-note"></div>
+          <h3>Entry selection by origination vintage</h3>
+          <p class="footnote">Entry share chia số mortgage vào được risk set cho toàn bộ PUF mortgages cùng vintage; đây là mô tả selection vào mẫu, không phải event rate.</p>
+          <div id="first-entry-population-table" class="table-wrap"></div>
+          <h3>Pre-entry non-observation by codebook class</h3>
+          <div id="first-entry-missing-table" class="table-wrap"></div>
+          <h3>Entry, exposure intervals và first exit theo vintage/state gốc</h3>
+          <div id="first-entry-risk-set-table" class="table-wrap"></div>
+          <p class="footnote">Đây là một chẩn đoán dynamic-monitoring có delayed entry, không phải origination PD. Các khoản có event 90+ hoặc missing trước entry bị loại; việc sống tới entry có thể tạo selection. Snapshot 3–6 là trạng thái quan sát, không có ngày event; close cùng tháng vẫn ambiguous. Không có weights, rate, target label hoặc model matrix.</p>
+        </div>
+        <div class="origination-feasibility horizon-sensitivity">
+          <div class="section-head"><div><div class="eyebrow">HORIZON SENSITIVITY · SUPPORT ONLY</div><h3>Độ dài cửa sổ và support quan sát được</h3><p>Đối chiếu baseline C có đủ follow-up 6, 12 và 24 tháng; termination, cùng-tháng ambiguous, missing và adverse 7–9 được giữ riêng.</p></div></div>
+          <div id="horizon-sensitivity-state" class="domain-state" role="status">Đang xác minh horizon-sensitivity receipt…</div>
+          <div id="horizon-sensitivity-metrics" class="metric-grid" aria-label="Horizon sensitivity metrics"></div>
+          <div id="horizon-sensitivity-note" class="target-note"></div>
+          <div id="horizon-sensitivity-table" class="table-wrap"></div>
+          <h4>Repeated quarterly C landmarks theo năm giải ngân</h4>
+          <p class="target-note">Dùng bộ lọc “Vintage origination” phía trên để xem từng nhóm năm. Mỗi hàng giữ nguyên số snapshot và số mortgage riêng; các hàng giữa horizon không phải cohort so sánh lồng nhau.</p>
+          <div id="horizon-sensitivity-vintage-table" class="table-wrap"></div>
+          <h4>Một earliest eligible C landmark cho mỗi mortgage</h4>
+          <p class="target-note">Mỗi mortgage đóng góp tối đa một landmark C đủ horizon. Đây là lựa chọn anchor khác với repeated snapshots; số 90+ cũng chỉ là support quan sát được, không phải PD.</p>
+          <div id="horizon-sensitivity-single-table" class="table-wrap"></div>
+          <h4>Single-landmark outcomes theo năm giải ngân</h4>
+          <div id="horizon-sensitivity-single-vintage-table" class="table-wrap"></div>
+          <p class="footnote">Cohort baseline của từng horizon không lồng nhau vì cửa sổ dài cần thêm các quý theo dõi ở cuối PUF. Vì vậy số unique có 90+ không phải risk rate và có thể không tăng đơn điệu. Mỗi mortgage có thể xuất hiện ở nhiều baseline quý. Chưa tạo target, PD hoặc model.</p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="section-head"><div><div class="eyebrow">QUARTER-TO-QUARTER · DESCRIPTIVE</div><h2>Ma trận chuyển trạng thái quan sát</h2><p>Mỗi ô là số chuyển tiếp loan-quarter giữa hai snapshot kề nhau, chỉ trong cặp có cả trạng thái nguồn và đích thuộc C/1–9.</p></div></div>
+        <div class="controls"><label>Cặp quý<select id="transition-pair-choice"></select></label><label>Measure<select id="transition-basis"><option value="count">Mortgage transitions</option><option value="weight">Analysis-weight total</option></select></label></div>
+        <div id="transition-meta" class="transition-meta"></div><div id="transition-matrix" class="table-wrap matrix-wrap"></div>
+        <p class="footnote">Phần trăm theo hàng chia cho các observed→observed transitions cùng trạng thái nguồn, theo measure đã chọn. Weighted sums chỉ mô tả, không phải incidence hay PD. Ma trận không bao gồm chuyển sang mã hành chính/gap.</p>
+      </section>
+      <section class="warning"><strong>Không đọc các phần này thành forecast hoặc PD.</strong><p>VantageScore theo quý, forbearance và tình trạng mortgage là biến sau origination; chỉ được xem tại hoặc trước index quarter trong một thiết kế động. Weighted shares ở đây chỉ mô tả composition và chưa có variance estimator. Quarterly snapshots không cung cấp ngày chính xác của delinquency/termination.</p></section>
+      <section class="warning"><strong>Không đọc đây là tỷ lệ vỡ nợ.</strong><p>Quý quan sát chứa các khoản chưa mở, mới mở, history-ended, gap và suppressed. Dashboard giữ các mã này riêng, dùng số đếm theo toàn bộ sample và không dựng mẫu số at-risk. Quan sát theo quý không cho biết chính xác ngày bắt đầu sự kiện, có thể bỏ sót diễn biến giữa hai mốc, và không tự tạo target 12 tháng.</p></section>
+      <section class="panel limitations"><div class="eyebrow">SCOPE & LIMITATIONS</div><ul id="limits"></ul><p class="disclaimer" id="disclaimer"></p></section>
+    </div>
+    <section class="panel dictionary-panel">
+      <div class="section-head"><div><div class="eyebrow">FIELD MAP · OFFICIAL v7.0</div><h2>Tra từ điển 587 trường dữ liệu</h2><p>Tra nhãn SAS, câu hỏi/wave trong codebook, wave có giá trị không thiếu trong PUF, giá trị “not asked/not applicable” và giới hạn sử dụng. Lưu ý: FHFA có thể impute câu trả lời thiếu vào biến X; PUF không có cờ J theo item để xác định giá trị nào đã impute. Vì vậy coverage này không phải response rate hay bằng chứng borrower trực tiếp trả lời. Biến Z chỉ ghi nhận câu trả lời ở một số item được chọn.</p></div><span class="dictionary-count" id="dictionary-count">Đang tải…</span></div>
+      <a class="excel-download" href="/downloads/nsmo-reference.xlsx">Tải Excel tra cứu nhanh · codebook, category, coverage & wording</a>
+      <label class="dictionary-search">Tìm field<input id="field-search" type="search" placeholder="Ví dụ: score_orig, forbearance, borrower…" autocomplete="off"></label>
+      <div class="dictionary-layout"><div id="field-results" class="field-results" role="listbox" aria-label="Trường NSMO"></div><article id="field-detail" class="field-detail" aria-live="polite"><p>Chọn một trường để xem định nghĩa và quy tắc sử dụng.</p></article></div>
+      <p class="footnote">“Candidate” trong use gate chỉ là khả năng nghiên cứu sau review point-in-time, missingness và vai trò người vay; không có nghĩa trường đã được duyệt vào mô hình.</p>
+    </section>
+  </main>
+  <footer>CreditAtlas · local private research · NSMO stays separate from Freddie D01</footer>
+</body>
+</html>

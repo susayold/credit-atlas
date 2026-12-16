@@ -1,0 +1,132 @@
+## Summary
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Bondora · 12-MOB label and cohort support audit |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Aggregate-only qualification of the private 789,144-row public dataset snapshot · no loan IDs or loan-level rows |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Source / label control | Recalculated result |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Source rows | 789144 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 12-MOB label = true | 86618 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 12-MOB label = false | 520246 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 12-MOB label = NULL / not measurable | 182280 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Snapshot maturity diagnostic | Loans | 12-MOB NULL | Interpretation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Mature by file-date proxy | 617724 | 10860 | Issue date + 12 calendar months ≤ 2026-08-10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Not mature by file-date proxy | 171420 | 171420 | NULL is expected under this proxy; do not treat as a negative |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Proxy-mature NULL with no later action evidence |  | 10860 | 7996 have no last-action date; 2864 have action before 12-month anniversary |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Critical limitation: file Last-Modified is only a cutoff proxy, not proof of per-loan observation through 12 months. Do not replace the 10,860 proxy-mature NULLs with false. They have no recorded action on or after the assumed 12-month anniversary. The source does not establish why these labels remain NULL. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## By year
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Origination year | Loans | Label true | Label false | Label NULL | Known-label coverage |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2009 | 667 | 225 | 442 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2010 | 1163 | 311 | 852 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2011 | 451 | 68 | 383 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2012 | 457 | 42 | 415 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2013 | 2519 | 336 | 2183 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2014 | 8713 | 2168 | 6545 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2015 | 14338 | 2620 | 11718 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2016 | 10539 | 3669 | 6870 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2017 | 17990 | 6572 | 11418 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2018 | 25359 | 6806 | 18553 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2019 | 56506 | 16698 | 39808 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2020 | 27874 | 4816 | 23058 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2021 | 51742 | 5327 | 46415 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2022 | 63594 | 8502 | 55092 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2023 | 81556 | 8863 | 72693 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2024 | 147255 | 12096 | 135159 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2025 | 182056 | 7499 | 88642 | 85915 | 0.5280847651272136 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2026 | 96365 | 0 | 0 | 96365 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## By country
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Country | Loans | Label true | Label false | Label NULL | Known-label coverage | Issue date span | Small-cell suppressed |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Denmark | 8888 | 427 | 669 | 7792 | 0.12331233123312331 | 2025-01-23 to 2026-06-29 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 240987 | 28035 | 183364 | 29588 | 0.8772215928660052 | 2009-02-28 to 2026-06-30 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Finland | 427133 | 37486 | 276349 | 113298 | 0.7347477249474987 | 2013-07-23 to 2026-06-30 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Latvia | 11557 | 1696 | 4086 | 5775 | 0.5003028467595396 | 2023-12-08 to 2026-06-29 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Lithuania |  |  |  |  |  | 2025-03-28 to 2026-06-25 | Yes |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Netherlands | 66005 | 2094 | 38090 | 25821 | 0.6088023634573139 | 2022-09-23 to 2026-06-30 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Slovakia | 346 | 209 | 137 | 0 | 1 | 2014-03-13 to 2015-01-05 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Spain | 34221 | 16671 | 17550 | 0 | 1 | 2013-10-18 to 2023-10-11 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Country x year
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Country | Origination year | Loans | Label true | Label false | Label NULL | Small-cell suppressed |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Denmark | 2025 | 3465 | 427 | 669 | 2369 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Denmark | 2026 | 5423 | 0 | 0 | 5423 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2009 | 667 | 225 | 442 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2010 | 1163 | 311 | 852 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2011 | 451 | 68 | 383 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2012 | 457 | 42 | 415 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2013 | 2293 | 274 | 2019 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2014 | 4601 | 573 | 4028 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2015 | 5886 | 503 | 5383 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2016 | 6030 | 1305 | 4725 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2017 | 11142 | 2462 | 8680 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2018 | 17152 | 2865 | 14287 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2019 | 28908 | 4871 | 24037 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2020 | 20264 | 2292 | 17972 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2021 | 30570 | 3701 | 26869 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2022 | 24547 | 3556 | 20991 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2023 | 16624 | 1386 | 15238 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2024 | 25521 | 2350 | 23171 | 0 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Estonia | 2025 | 29737 | 1251 | 13872 | 14614 | No |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Maturity diagnostic
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Support grain | Country / year | File-date maturity proxy | Loans | Label true | Label false | Label NULL | Suppression |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Year | 2009 | mature_by_file_date_proxy | 667 | 225 | 442 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2010 | mature_by_file_date_proxy | 1163 | 311 | 852 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2011 | mature_by_file_date_proxy | 451 | 68 | 383 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2012 | mature_by_file_date_proxy | 457 | 42 | 415 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2013 | mature_by_file_date_proxy | 2519 | 336 | 2183 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2014 | mature_by_file_date_proxy | 8713 | 2168 | 6545 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2015 | mature_by_file_date_proxy | 14338 | 2620 | 11718 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2016 | mature_by_file_date_proxy | 10539 | 3669 | 6870 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2017 | mature_by_file_date_proxy | 17990 | 6572 | 11418 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2018 | mature_by_file_date_proxy | 25359 | 6806 | 18553 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2019 | mature_by_file_date_proxy | 56506 | 16698 | 39808 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2020 | mature_by_file_date_proxy | 27874 | 4816 | 23058 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2021 | mature_by_file_date_proxy | 51742 | 5327 | 46415 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2022 | mature_by_file_date_proxy | 63594 | 8502 | 55092 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2023 | mature_by_file_date_proxy | 81556 | 8863 | 72693 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2024 | mature_by_file_date_proxy | 147255 | 12096 | 135159 | 0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2025 | mature_by_file_date_proxy | 107001 | 7499 | 88642 | 10860 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2025 | not_mature_by_proxy | 75055 | 0 | 0 | 75055 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Year | 2026 | not_mature_by_proxy | 96365 | 0 | 0 | 96365 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Methods and limits
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Item | Definition / result |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Publisher public dataset page | https://goandgrow.eu/en/public-statistics/ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2026 transparency report | https://goandgrow.eu/en/blog/bondora-loan-portfolio-statistics-2026-a-transparency-report/ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Local source snapshot | SHA-256 a75db03e24747aa8462f6f429b6cbdd2f7010be03da020a4bbd3536c4e1a07bf; 162618206 bytes; 789,144 rows × 31 fields; two sheets. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Publisher Last-Modified proxy | 2026-08-10 (verified by HTTP HEAD on 2026-10-17); not a verified per-loan observation cutoff. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Publisher 12-month label wording | Boolean: default observed in 12 months on book; NULL when not measurable yet. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Maturity calculation | Proxy only: loan issue date + 12 calendar months, clamping leap-day anniversaries to Feb 28, compared with 2026-08-10. No outcome values are changed. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Publisher PD12 observation requirement | The 2026 transparency report says PD12 is the share defaulting within 12 months of issuance and notes a full 12-month observation period is required before cohort reporting. It does not establish this dataset export’s per-loan cutoff or historical label build. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Publisher default definition | The 2026 transparency report describes default as more than 90 days overdue and the customer contract terminated due to arrears. Do not assume this definition is proven identical for every historical row in this export. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Feature availability | No feature set selected. Dictionary says customer risk rating is at issue, but requested amount, application decision timestamps, and verified point-in-time income source/availability are absent. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Excluded post-booking fields | Current status/default, repayment and fee totals, outstanding principal, DPD/default months, last action, next payment, early repayment, projected NPV and other servicing fields are outcomes/after-booking. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Unresolved maturity evidence | 10,860 labels are NULL although issue+12 months precedes the file-date proxy. Of these, 7,996 have no last-action date and 2,864 have a last action before the 12-month anniversary; 0 have a recorded action on/after that anniversary. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Use limits | No model fit, probability estimate, forecast, imputation, calibration, country ranking or country-level PD was produced. Aggregates are descriptive support counts only. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Rights / visibility | Aggregate output only. The public download does not itself establish row-level redistribution or commercial reuse rights; keep source workbook and detailed output private pending review. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

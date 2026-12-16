@@ -1,0 +1,19 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CreditAtlas · Sổ đăng ký</title>
+<style>body{margin:0;background:#f5f8fa;color:#102c41;font:16px/1.55 system-ui}main{margin:32px auto;width:min(1100px,92%)}input,select{max-width:100%;padding:12px;font:inherit;border:1px solid #bbcad6;border-radius:8px;margin-bottom:12px}details{background:white;border-bottom:1px solid #e0e8ee;padding:17px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}dt{color:#00705c;font-weight:600}dd{margin:5px 0 16px;white-space:pre-wrap}h1{letter-spacing:-.04em;font-size:clamp(30px,4vw,52px)}</style><div style="display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;background:#0e2034;padding:13px 3%;font:600 14px/1.5 system-ui;color:white"><a style="color:#65e6ce;text-decoration:none" href="index.html">CreditAtlas</a><a style="color:#f2f6ff;text-decoration:none" href="library.html">Thư viện · 1333</a><a style="color:#f2f6ff;text-decoration:none" href="registry.html">Nguồn & phương pháp</a><a style="color:#f2f6ff;text-decoration:none" href="library.html#docs/WORKBENCH_USER_GUIDE_VI.md">Sổ tay</a><a style="color:#f2f6ff;text-decoration:none" href="library.html#docs/data/nmdb-performance-national-quarterly-2026q2.csv">NMDB</a><a style="color:#f2f6ff;text-decoration:none" href="library.html#apps/excel/templates">Excel</a></div>
+<main><h1>Nguồn, phương pháp và tiến độ</h1><p>Chọn danh mục rồi mở từng mục để xem điều kiện chấp nhận, phạm vi sử dụng và giới hạn. Trạng thái lấy từ sổ đăng ký ngày 17/10/2026.</p><select id=kind aria-label="Danh mục"></select> <input id=search placeholder="Tìm trong mọi trường…"><p id=total></p><div id=rows></div></main>
+<script>
+const el=id=>document.getElementById(id),kind=el('kind'),q=el('search'),names={capabilities:'Yêu cầu',datasets:'Nhóm dữ liệu',method_cards:'Cách tính chỉ số',source_records:'Hồ sơ nguồn',methods:'Loại phương pháp',source_group_dispositions:'Tình trạng nguồn',current_plan_implementation:'Tiến độ triển khai'}
+fetch('register.json').then(r=>r.json()).then(db=>{
+for(let k in names)kind.add(new Option(names[k]+' · '+db[k].length,k))
+function draw(){
+let items=db[kind.value].filter(r=>JSON.stringify(r).toLowerCase().includes(q.value.toLowerCase()))
+el('total').textContent=items.length+' kết quả';el('rows').replaceChildren()
+for(let r of items){
+let d=document.createElement('details'),t=document.createElement('summary')
+t.textContent=[r.id||r.source_id||r.group_id,r.title||r.name||r.publisher||r.label||Object.values(r)[0],r.checkpoint_status].filter(Boolean).join(' · ');d.append(t)
+d.ontoggle=()=>{if(!d.open||d.children.length>1)return
+let dl=document.createElement('dl')
+for(let [k,v] of Object.entries(r)){let dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k.replaceAll('_',' ');dd.textContent=typeof v==='object'?JSON.stringify(v,null,2):String(v);if(/^https:\/\//.test(v)){let a=document.createElement('a');a.href=v;a.textContent=v;dd.replaceChildren(a)}dl.append(dt,dd)}d.append(dl)}
+el('rows').append(d)}}
+kind.onchange=draw;q.oninput=draw;draw()})
+</script></html>

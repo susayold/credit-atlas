@@ -1,0 +1,65 @@
+## Bat dau
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| CreditAtlas · FHFA NMDB performance |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Phạm vi | Thống kê mortgage performance cấp quốc gia, theo quý, từ 2002Q1 đến 2026Q2; 4 market × 4 series. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Grain | Mỗi dòng là một market × performance series × quarter. Đây là dữ liệu aggregate, không phải từng mortgage. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Nguồn | FHFA NMDB Residential Mortgage Performance Statistics; phát hành 30/09/2026. Nguồn ZIP và hash được ghi trong receipt/docs. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Sử dụng | Lọc ở hàng tiêu đề trong sheet Quarterly data; Latest KPIs cho quý mới nhất; Definitions ghi định nghĩa và giới hạn. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Giá trị | Rate được giữ theo đơn vị điểm phần trăm của FHFA (ví dụ 1.7 nghĩa là 1.7%), không phải tỷ lệ 0.017. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Ô trống | PFORB chỉ được công bố từ 2019Q4; các quý trước để trống theo nguồn, không thay bằng 0. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Thận trọng | Hai quý mới nhất là sơ bộ; P3089DL gộp nhóm 30–59 và 60–89 ngày quá hạn; xem Definitions về mẫu số, stale-account rule, reporting lag và giới hạn 2006–2012. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| D02 | Benchmark bối cảnh thị trường riêng. Không ghép vào NSMO PUF, không tạo nhãn khoản vay/PD và không dùng làm tập train. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Latest KPIs
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Quarter | Mortgage market | Publisher market definition | 30–89 DPD (%) | 90+ DPD (%) | Foreclosure / bankruptcy / DIL (%) | Forbearance (%) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026Q2 | All Mortgages | All first-lien, closed-end single-family mortgages in the NMDB sample. | 1.7 | 1 | 0.2 | 0.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2026Q2 | Enterprise Acquisitions | Non-government loans acquired by Fannie Mae or Freddie Mac. | 0.7 | 0.3 | 0.1 | 0.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2026Q2 | Government / Non-Conventional | Government insured, guaranteed or direct mortgages. | 4.2 | 2.8 | 0.4 | 1.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2026Q2 | Other Conventional Market | Non-government, non-enterprise conventional loans; includes jumbo, FHLB AMA, credit-union, private-label and other portfolio loans. | 1.4 | 0.8 | 0.4 | 0.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Quarterly data
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Source | Frequency | Geography level | Geography ID | Geography name | Mortgage market | Quarter | Year | Quarter no. | Quarter-end month | Suppressed | Series ID | Rate (%) |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q1 | 2002 | 1 | 03 | False | P3089DL | 2.3 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q1 | 2002 | 1 | 03 | False | P90DL | 0.6 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q1 | 2002 | 1 | 03 | False | PFORB |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q1 | 2002 | 1 | 03 | False | PFORECL | 1.5 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 03 | False | P3089DL | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 03 | False | P90DL | 0.2 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 03 | False | PFORB |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 03 | False | PFORECL | 0.4 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 03 | False | P3089DL | 4.7 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 03 | False | P90DL | 1.4 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 03 | False | PFORB |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 03 | False | PFORECL | 2.6 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Other Conventional Market | 2002Q1 | 2002 | 1 | 03 | False | P3089DL | 3 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Other Conventional Market | 2002Q1 | 2002 | 1 | 03 | False | P90DL | 0.9 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Other Conventional Market | 2002Q1 | 2002 | 1 | 03 | False | PFORB |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | Other Conventional Market | 2002Q1 | 2002 | 1 | 03 | False | PFORECL | 2.4 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q2 | 2002 | 2 | 06 | False | P3089DL | 2.4 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q2 | 2002 | 2 | 06 | False | P90DL | 0.6 |  |  |  |  |  |  |  |  |  |  |  |  |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q2 | 2002 | 2 | 06 | False | PFORB |  |  |  |  |  |  |  |  |  |  |  |  |  |
+## Definitions
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Series ID | Label | Definition / use | Source note |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P3089DL | 30–89 days delinquent | Active loans in either FHFA 30–59 or 60–89 days-past-due category divided by all active loans at quarter end. FHFA combines the source categories in P3089DL. | Quarter-end performance category; use the readable label 30–89 DPD. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| P90DL | 90+ days past due | Active loans at least 90, 120, 150 or 180 days past due divided by all active loans at quarter end. | Serious delinquency category, excluding foreclosure/bankruptcy series. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| PFORECL | Foreclosure / bankruptcy / deed-in-lieu | Active loans in foreclosure, bankruptcy or deed-in-lieu divided by all active loans at quarter end. | Separate mutually exclusive publisher category. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| PFORB | In forbearance | Active loans reported in forbearance divided by all active loans at quarter end. | Published from 2019Q4; earlier source cells are blank. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Denominator | Active mortgages | Loans not closed or terminated for which performance data exist; recent originations are included as current until a valid performance code appears. | Not a fixed-horizon cohort denominator. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Reporting | Credit bureau status | The series use bureau-reported performance and a stale-account rule; 3 months from 2012, 6 months before 2012, and a 24-month lookback for 180+ past due/foreclosure-related statuses. | Definitions are in FHFA Data Dictionary and Technical Notes, pp. 5–7, 15–17. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Revisions | Preliminary latest periods | FHFA states the latest two quarters may be revised as reporting lags close. | Treat 2026Q1 and 2026Q2 as preliminary. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| History | Credit purge | FHFA warns that seriously past-due loans may be undercounted between 2006 and 2012 because credit histories are purged seven years after default. | Avoid attributing this period solely to changing borrower risk. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Scope | Aggregate only | A 5% sample summarized nationally; no borrower or mortgage records, linked targets, or model-ready outcomes are present. | Do not pool with NSMO or HUD FHA. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Source | FHFA NMDB | Quarterly data released 2026-09-30; coverage 2002Q1–2026Q2. | https://www.fhfa.gov/data/nmdb |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

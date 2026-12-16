@@ -1,0 +1,531 @@
+## Start here
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| CreditAtlas · D02 data reference workbook |  |
+|---|---|
+| Purpose | Excel copy of the D02 reference tables and public aggregate datasets, arranged by source for filtering and review. |
+| NSMO | Field dictionary, feature timing gates, a 319-field routing review, category labels, wave coverage, item wording, response mode and usable-response disposition by wave. Values -2 and -3 remain distinct source codes. |
+| Model gates | The feature-gates sheet classifies all 587 fields by timing and scope. It is a review inventory, not an approved feature allowlist; no model feature is currently approved. |
+| Item routing | The routing sheet crosswalks all 319 survey-response fields to question references and codebook conditions. Seven previously missing references are reconciled to questionnaire question numbers; a historical wording variant remains flagged. |
+| Question references | The reconciliation sheet preserves original references beside the questionnaire number and evidence; it does not claim full wave/mode routing is resolved. |
+| Response mode | Tables 3–6 show aggregate returns, usability exclusions and 2013–2024 origination scope. The v7.0 PUF has 62,359 mortgages from waves 1–46; no row-level mode link is published. |
+| X-variable imputation | FHFA may impute missing survey responses into X variables. The public PUF has no item-level J flags to identify each imputed value; selected Z fields mark actual answers only for certain items. Wave coverage is nonmissing PUF-value availability, not a borrower response rate. |
+| NMDB | National quarterly aggregate mortgage performance through 2026Q2. One row is a market × series × quarter, not a loan. |
+| FHFA HPI | Quarterly state/DC All-Transactions HPI through 2026Q2. Index, not dollar value; current history is retrospective and not point-in-time. |
+| HUD FHA trends | Monthly trend, subgroups, new-90+ reason shares, foreclosure pipeline, REO recovery by geography and REO loss components through August 2026. These are not NSMO loan records. |
+| HUD FHA production transitions | A separate FHA Production Report table reports monthly serious-delinquency inventory, entries, cures, claims and prepayments. It is not the same series as HUD Loan Performance Trends. |
+| HUD interpretation | New-90+ reason shares sum to 100% and describe reported reasons, not predictive drivers. Foreclosure starts/claims/rates are separate measures. REO recovery percentages may exceed 100%; negative changes are percentage-point changes. Loss components are not exhaustive or additive. |
+| Use | Each data sheet has an Excel Table with filters. The top row and first identifier column remain fixed while scrolling. |
+| Interpretation | Keep the source population, denominator and metric definition with each dataset. Do not join these separate programs into NSMO mortgage rows. |
+| Refresh | The CSV files in docs/data remain the canonical app inputs. Rebuild this workbook after updating those source tables. |
+| Source files | See docs/data and the source review pages for source URLs, versions, receipts and detailed limitations. |
+| NMDB states | State/DC quarterly aggregate panel through 2026Q2; filter by state, market, series and quarter. P3089DL means 30–89 DPD; suppressed or unavailable values remain blank. |
+## NSMO fields
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Codebook order | CSV field name | Codebook variable name | Codebook section | Waves in codebook | Question reference | Routing / condition | Wave variation flags | Quarter | PDF page | Printed page | Field group | Timing | Predictor-use gate | SAS length | SAS format | SAS label / description |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | nsmoid | NSMOID | A |  |  |  |  |  | 5 | C-3 | sample_identifier | identifier | NEVER_FEATURE | 8 | PIDFM | NSMO Identification Number |
+| 2 | survey_wave | Survey_Wave | A |  |  |  |  |  | 5 | C-3 | survey_wave | survey_design_metadata | SAMPLE_METADATA_ONLY | 3 | PWVFM | NSMO Survey Wave (Quarterly) |
+| 3 | analysis_weight | Analysis_Weight | A |  |  |  |  |  | 6 | C-4 | analysis_weight | survey_design_metadata | ESTIMATION_ONLY_AFTER_DESIGN_REVIEW | 8 | PWGTFM | NSMO Analysis Weight (Sampling Weight x Non-response Adjustment) |
+| 4 | x05a | X05A | A | 1-6;7-14;15-46 | Q04;Q05 |  | MULTI_QUESTION_ID |  | 6 | C-4 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PVERYFM | X05A: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The mortgage interest rates available at that time |
+| 5 | x05b | X05B | A | 7-14;15-46 | Q04;Q05 |  | MULTI_QUESTION_ID |  | 6 | C-4 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PVERYFM | X05B: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The different types of mortgages available |
+| 6 | x05c | X05C | A | 1-6;7-14;15-46 | Q04;Q05 |  | MULTI_QUESTION_ID |  | 7 | C-5 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PVERYFM | X05C: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The mortgage process |
+| 7 | x05d | X05D | A | 1-6;7-14;15-46 | Q04;Q05 |  | MULTI_QUESTION_ID |  | 7 | C-5 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PVERYFM | X05D: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The down payment needed to qualify for a mortgage |
+| 8 | x05e | X05E | A | 15-46 | Q05 |  |  |  | 7 | C-5 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PVERYFM | X05E: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The income needed to qualify for a mortgage |
+| 9 | x05f | X05F | A | 1-6;7-14;15-46 | Q04;Q05 |  | MULTI_QUESTION_ID |  | 8 | C-6 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PVERYFM | X05F: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / Your credit history or credit score |
+| 10 | x05g | X05G | A | 1-6;7-14;15-46 | Q04;Q05 |  | MULTI_QUESTION_ID |  | 8 | C-6 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PVERYFM | X05G: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The money needed at closing |
+| 11 | x06 | X06 | A | 1-6;7-14;15-46 | Q05;Q06 |  | MULTI_QUESTION_ID |  | 9 | C-7 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PVERYFM | X06: When you began the process of getting this mortgage, how concerned were you about qualifying for a mortgage? |
+| 12 | x07 | X07 | A | 1-14;15-46 | Q06;Q07 |  | MULTI_QUESTION_ID |  | 9 | C-7 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PIDEAFM | X07: How firm an idea did you have about the mortgage you wanted? |
+| 13 | x08a | X08A | A | 1-10;11-14;15-18;19-46 | Q07;Q08 |  | MULTI_QUESTION_ID |  | 9 | C-7 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PLOTFM | X08A: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Your mortgage lender/broker |
+| 14 | x08b | X08B | A | 19-46 | Q08 |  |  |  | 9 | C-7 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PLOTFM | X08B: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Other mortgage lenders/brokers |
+| 15 | x08c | X08C | A | 1-14;15-46 | Q07;Q08 |  | MULTI_QUESTION_ID |  | 10 | C-8 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PLOTFM | X08C: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Real estate agents or builders |
+| 16 | x08d | X08D | A | 1-14;15-46 | Q07;Q08 |  | MULTI_QUESTION_ID |  | 10 | C-8 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PLOTFM | X08D: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Material in the mail |
+| 17 | x08e | X08E | A | 1-14;15-46 | Q07;Q08 |  | MULTI_QUESTION_ID |  | 10 | C-8 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PLOTFM | X08E: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Websites that provide information on getting a mortgage |
+| 18 | x08f | X08F | A | 1-3;4-14;15-46 | Q07;Q08 |  | MULTI_QUESTION_ID;NOT_ASKED_IN_SOME_WAVES |  | 11 | C-9 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PLOTFM | X08F: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Newspaper/TV/Radio (Waves 4-46) |
+| 19 | x08g | X08G | A | 1-14;15-46 | Q07;Q08 |  | MULTI_QUESTION_ID |  | 11 | C-9 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | 3 | PLOTFM | X08G: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Friends/relatives/co-workers |
+## NSMO feature gates
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Codebook order | CSV field name | Codebook name | Field family | Measurement timing | Publisher gate | CreditAtlas use boundary | Intended scope | Current approval status | Open review before use | Variable label |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | nsmoid | NSMOID | sample_identifier | identifier | NEVER_FEATURE | IDENTIFIER_EXCLUDE | Never a model feature | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Use only for controlled joins/deduplication; remove before modeling or display. | NSMO Identification Number |
+| 2 | survey_wave | Survey_Wave | survey_wave | survey_design_metadata | SAMPLE_METADATA_ONLY | COHORT_AND_STRATIFICATION_ONLY | Cohort, trend, or temporal split | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Do not interpret wave as borrower risk; report wave-level selection and mode limitations. | NSMO Survey Wave (Quarterly) |
+| 3 | analysis_weight | Analysis_Weight | analysis_weight | survey_design_metadata | ESTIMATION_ONLY_AFTER_DESIGN_REVIEW | ESTIMATION_WEIGHT_ONLY | Survey estimation after design review | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Never a predictor; confirm estimand, weight construction, and variance method before inference. | NSMO Analysis Weight (Sampling Weight x Non-response Adjustment) |
+| 4 | x05a | X05A | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X05A: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The mortgage interest rates available at that time |
+| 5 | x05b | X05B | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X05B: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The different types of mortgages available |
+| 6 | x05c | X05C | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X05C: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The mortgage process |
+| 7 | x05d | X05D | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X05D: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The down payment needed to qualify for a mortgage |
+| 8 | x05e | X05E | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X05E: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The income needed to qualify for a mortgage |
+| 9 | x05f | X05F | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X05F: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / Your credit history or credit score |
+| 10 | x05g | X05G | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X05G: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The money needed at closing |
+| 11 | x06 | X06 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X06: When you began the process of getting this mortgage, how concerned were you about qualifying for a mortgage? |
+| 12 | x07 | X07 | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X07: How firm an idea did you have about the mortgage you wanted? |
+| 13 | x08a | X08A | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X08A: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Your mortgage lender/broker |
+| 14 | x08b | X08B | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X08B: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Other mortgage lenders/brokers |
+| 15 | x08c | X08C | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X08C: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Real estate agents or builders |
+| 16 | x08d | X08D | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X08D: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Material in the mail |
+| 17 | x08e | X08E | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X08E: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Websites that provide information on getting a mortgage |
+| 18 | x08f | X08F | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X08F: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Newspaper/TV/Radio (Waves 4-46) |
+| 19 | x08g | X08G | survey_response | post_origination_survey_response | NOT_ORIGINATION_TIME_SAFE | POST_ORIGINATION_RESPONSE_EXCLUDE | Descriptive survey analysis only | AUXILIARY_ONLY_OR_EXCLUDED_FROM_FEATURES | Collected after mortgage origination; respondent and questionnaire/mode selection; not application-time predictors. | X08G: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Friends/relatives/co-workers |
+## NSMO routing
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Codebook order | CSV field name | Codebook name | Original codebook question reference | Reconciled question number | Question-reference reconciliation | Reference evidence | Questionnaire package wave coverage | Label phrase check | Codebook wave range | Codebook routing condition | Routing gate field(s) | Routing gate question(s) | Gateway resolution | Wave variation flags | Routing review status | Publisher predictor gate | Open routing check |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | x05a | X05A | Q04;Q05 | Q04;Q05 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-6;7-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 5 | x05b | X05B | Q04;Q05 | Q04;Q05 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 7-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 6 | x05c | X05C | Q04;Q05 | Q04;Q05 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-6;7-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 7 | x05d | X05D | Q04;Q05 | Q04;Q05 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-6;7-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 8 | x05e | X05E | Q05 | Q05 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 15-46 |  |  |  | NO_CONDITION_LISTED |  | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 9 | x05f | X05F | Q04;Q05 | Q04;Q05 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-6;7-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 10 | x05g | X05G | Q04;Q05 | Q04;Q05 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-6;7-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 11 | x06 | X06 | Q05;Q06 | Q05;Q06 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-6;7-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 12 | x07 | X07 | Q06;Q07 | Q06;Q07 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 13 | x08a | X08A | Q07;Q08 | Q07;Q08 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-10;11-14;15-18;19-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 14 | x08b | X08B | Q08 | Q08 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 19-46 |  |  |  | NO_CONDITION_LISTED |  | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 15 | x08c | X08C | Q07;Q08 | Q07;Q08 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 16 | x08d | X08D | Q07;Q08 | Q07;Q08 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 17 | x08e | X08E | Q07;Q08 | Q07;Q08 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 18 | x08f | X08F | Q07;Q08 | Q07;Q08 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-3;4-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID;NOT_ASKED_IN_SOME_WAVES | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 19 | x08g | X08G | Q07;Q08 | Q07;Q08 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 20 | x08h | X08H | Q07;Q08 | Q07;Q08 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-14;15-18;19-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 21 | x08i | X08I | Q08 | Q08 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 15-46 |  |  |  | NO_CONDITION_LISTED |  | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+| 22 | x09 | X09 | Q08;Q09 | Q08;Q09 | EXPLICIT_IN_CODEBOOK | Explicit question reference in codebook |  | NOT_APPLICABLE | 1-14;15-46 |  |  |  | NO_CONDITION_LISTED | MULTI_QUESTION_ID | NO_CONDITION_LISTED_IN_CODEBOOK | NOT_ORIGINATION_TIME_SAFE | No condition is listed in this codebook row; this is not proof the item was asked identically in every wave or mode. |
+## NSMO question refs
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| CSV field name | Question ref | Questionnaire waves | Label phrase check | Reference basis / evidence | Codebook PDF page | Printed codebook page |
+|---|---|---|---|---|---|---|
+| x14d_1 | Q14 | 1-46 | MATCHED_IN_QUESTIONNAIRE_TEXT | Variable identifier X14D_1 plus question 14 found in applicable official questionnaire packages | 18 | C-16 |
+| x17g_1 | Q17 | 1-46 | WAVE_VARIANT_REVIEW | Variable identifier X17G_1 plus question 17 found; questionnaire says “A term of 30 years” while the codebook note describes an earlier-wave variant | 27 | C-25 |
+| x20j | Q20 | 1-46 | MATCHED_IN_QUESTIONNAIRE_TEXT | Variable identifier X20J plus question 20 found in applicable official questionnaire packages | 33 | C-31 |
+| x37f_1 | Q37 | 7-46 | MATCHED_IN_QUESTIONNAIRE_TEXT | Variable identifier X37F_1 plus question 37 found in applicable official questionnaire packages | 62 | C-60 |
+| x53b_1 | Q53 | 7-46 | MATCHED_IN_QUESTIONNAIRE_TEXT | Variable identifier X53B_1 plus question 53 found in applicable official questionnaire packages | 85 | C-83 |
+| x53d1_1 | Q53 | 7-46 | MATCHED_IN_QUESTIONNAIRE_TEXT | Variable identifier X53D1_1 plus question 53 found in applicable official questionnaire packages | 87 | C-85 |
+| x80s_1 | Q80 | 1-46 | MATCHED_IN_QUESTIONNAIRE_TEXT | Variable identifier X80S_1 plus question 80 found in applicable official questionnaire packages | 112 | C-110 |
+## NSMO categories
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| SAS format | Category code (preserved) | Category label |
+|---|---|---|
+| $pstatfm | '1' | 1:  30 to  59  days past due date |
+| $pstatfm | '2' | 2:  60 to  89  days past due date |
+| $pstatfm | '3' | 3:  90 to 119  days past due date |
+| $pstatfm | '4' | 4: 120 to 149  days past due date |
+| $pstatfm | '5' | 5: 150 to 179  days past due date |
+| $pstatfm | '6' | 6: 180 or more days past due date |
+| $pstatfm | '7' | 7: Bankruptcy Chapter 13 |
+| $pstatfm | '8' | 8: Foreclosure proceeding started, deed in lieu, foreclosure, voluntary surrender, repossession |
+| $pstatfm | '9' | 9: Bankruptcy Chapter 7, 11, 12, settled, insurance claim, term benefit, government claim, paid by dealer, collection, charge off |
+| $pstatfm | 'A' | A: Performance history no longer being reported (in most cases after loan closed) |
+| $pstatfm | 'B' | B: Loan potentially closed around the quarter |
+| $pstatfm | 'C' | C: Current |
+| $pstatfm | 'K' | K: Loan opened, performance has not yet been reported by the servicer to the credit bureau |
+| $pstatfm | 'M' | M: Performance missing for month, gap between archive histories (often occurs when loans are transferred or as a result of bankruptcy) |
+| $pstatfm | 'P' | P: Performance history not yet started (before loan opened) |
+| $pstatfm | 'Q' | Q: Loan opened during this quarter |
+| $pstatfm | 'S' | S: Performance for month suppressed by the servicer |
+| pacqfm | 1 | 1: Purchased an existing home |
+| pacqfm | 2 | 2: Purchased a newly-built home from a builder |
+## NSMO wave coverage
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| CSV field name | SAS label / question | SAS format | Question reference | Codebook variation flags | PUF waves with nonmissing values (may be imputed) | Entirely not asked (-3) | Partially not asked (-3) | Not applicable (-2) | Waves with missing code | Interpretation / limitation |
+|---|---|---|---|---|---|---|---|---|---|---|
+| x05a | X05A: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The mortgage interest rates available at that time | PVERYFM | Q04;Q05 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x05b | X05B: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The different types of mortgages available | PVERYFM | Q04;Q05 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x05c | X05C: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The mortgage process | PVERYFM | Q04;Q05 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x05d | X05D: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The down payment needed to qualify for a mortgage | PVERYFM | Q04;Q05 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x05e | X05E: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The income needed to qualify for a mortgage | PVERYFM | Q05 |  | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x05f | X05F: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / Your credit history or credit score | PVERYFM | Q04;Q05 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x05g | X05G: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / The money needed at closing | PVERYFM | Q04;Q05 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x06 | X06: When you began the process of getting this mortgage, how concerned were you about qualifying for a mortgage? | PVERYFM | Q05;Q06 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x07 | X07: How firm an idea did you have about the mortgage you wanted? | PIDEAFM | Q06;Q07 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x08a | X08A: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Your mortgage lender/broker | PLOTFM | Q07;Q08 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x08b | X08B: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Other mortgage lenders/brokers | PLOTFM | Q08 |  | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x08c | X08C: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Real estate agents or builders | PLOTFM | Q07;Q08 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x08d | X08D: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Material in the mail | PLOTFM | Q07;Q08 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x08e | X08E: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Websites that provide information on getting a mortgage | PLOTFM | Q07;Q08 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x08f | X08F: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Newspaper/TV/Radio (Waves 4-46) | PLOTFM | Q07;Q08 | MULTI_QUESTION_ID;NOT_ASKED_IN_SOME_WAVES | 4-46 | 1-3 |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x08g | X08G: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Friends/relatives/co-workers | PLOTFM | Q07;Q08 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x08h | X08H: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Bankers, credit unions or financial planners | PLOTFM | Q07;Q08 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x08i | X08I: How much did you use each of the following sources to get information about mortgages or mortgage lenders? / Housing counselors | PLOTFM | Q08 |  | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+| x09 | X09: Which one of the following best describes your shopping process? | PPICKFM | Q08;Q09 | MULTI_QUESTION_ID | 1-46 |  |  |  |  | Nonmissing PUF X values may include imputed values; this is not direct-response coverage. SAS availability codes only; wording/scale invariance requires questionnaire review. |
+## NSMO item wording
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| CSV field name | SAS label / question | PUF waves with nonmissing values (may be imputed) | Waves not asked | Question reference | SAS format | Response-scale labels | Questionnaire packages with exact phrase | Comparability assessment |
+|---|---|---|---|---|---|---|---|---|
+| x05f | X05F: When you began the process of getting this mortgage, how familiar were you (and any co-signers) with each of the following? / Your credit history or credit score | 1-46 |  | Q04;Q05 | PVERYFM | 1=1: Very / 2=2: Somewhat / 3=3: Not at all / -3=-3: Not asked in wave / -2=-2: Not applicable | 22 | COMMON_ITEM_CANDIDATE; wording found in all packages; verify routing/respondent/mode and scale before trend use |
+| x88d | X88D: Do you agree or disagree with the following statements? / Late payments will lower my credit rating | 1-46 |  | Q87;Q88;Q89;Q90 | PAGREEFM | 1=1: Agree / 2=2: Disagree / -3=-3: Not asked in wave | 22 | COMMON_ITEM_CANDIDATE; wording found in all packages; verify routing/respondent/mode and scale before trend use |
+| x88e | X88E: Do you agree or disagree with the following statements? / Lenders shouldn't care about any late payments, only whether loans are fully repaid | 1-46 |  | Q87;Q88;Q89;Q90 | PAGREEFM | 1=1: Agree / 2=2: Disagree / -3=-3: Not asked in wave | 22 | COMMON_ITEM_CANDIDATE; wording found in all packages; verify routing/respondent/mode and scale before trend use |
+| x88f | X88F: Do you agree or disagree with the following statements? / It is okay to default or stop making mortgage payments if it is in the borrower's financial interest | 1-46 |  | Q87;Q88;Q89;Q90 | PAGREEFM | 1=1: Agree / 2=2: Disagree / -3=-3: Not asked in wave | 22 | COMMON_ITEM_CANDIDATE; wording found in all packages; verify routing/respondent/mode and scale before trend use |
+| x93b | X93B: How likely is it that in the next couple of years you (or your spouse/partner) will face... / Difficulties making your mortgage payments | 1-46 |  | Q92;Q93;Q94;Q95;Q99 | PVERYFM | 1=1: Very / 2=2: Somewhat / 3=3: Not at all / -3=-3: Not asked in wave / -2=-2: Not applicable | 22 | COMMON_ITEM_CANDIDATE; wording found in all packages; verify routing/respondent/mode and scale before trend use |
+| x94a | X94A: If your household faced an unexpected personal financial crisis in the next couple of years, how likely is it you could... / Pay your bills for the next 3 months without borrowing | 1-46 |  | Q100;Q93;Q94;Q95;Q96 | PVERYFM | 1=1: Very / 2=2: Somewhat / 3=3: Not at all / -3=-3: Not asked in wave / -2=-2: Not applicable | 22 | COMMON_ITEM_CANDIDATE; wording found in all packages; waves 1-10: borrow enough money from a bank or credit union; waves 11-46: borrow a significant amount from a bank or credit union; PVERYFM labels unchanged; stratify or run sensitivity before interpreting long-run trend; verify routing/respondent/mode and scale before use |
+| x14a | X14A: How important were each of the following in choosing the mortgage lender/broker you used for the mortgage you took out? / Having an established banking relationship (Waves 7-46) | 7-46 | 1-6 | Q13;Q14 | PIMPFM | 1=1: Important / 2=2: Not important / -3=-3: Not asked in wave / -2=-2: Not applicable |  | Separate from x14a_1: PIMPFM scale, nonmissing PUF values in waves 7-46; do not pool raw numeric codes. |
+| x14a_1 | X14A_1: How important were each of the following in choosing the lender/broker you used for the mortgage you took out? / Having an established banking relationship (Waves 1-6) | 1-6 | 7-46 | Q13 | PVERYFM | 1=1: Very / 2=2: Somewhat / 3=3: Not at all / -3=-3: Not asked in wave / -2=-2: Not applicable |  | Separate from x14a: PVERYFM scale, nonmissing PUF values in waves 1-6; do not pool raw numeric codes. |
+| x20j | X20J: In the process of getting this mortgage from your mortgage lender/broker, did you... / Have the lender/broker translate in your primary language, which is not English (Waves 13-24) | 13-24 | 1-12;25-46 |  | PYNFM | 1=1: Yes / 2=2: No / -1=-1: Don't know / -3=-3: Not asked in wave / -2=-2: Not applicable |  | Wave-limited item: PUF values in waves 13-24 only; not-asked in other waves. Codebook parsed wave range is not authoritative. |
+## NSMO returns
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Survey wave | Average sampling weight | Surveys mailed | Postal non-delivery | Surveys delivered | Surveys completed | Completed by mail | Online English | Online Spanish | Opt-outs | Completion (%) of mailed | Completion (%) of delivered | Mail share (%) of completed | Online share (%) of completed | Online English share (%) | Online Spanish share (%) | Included in v7.0 PUF | FHFA table note | Report page |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 464.21 | 15000 | 218 | 14782 | 5793 | 4410 | 1360 | 23 | 169 | 38.62 | 39.19 | 76.13 | 23.87 | 23.48 | 0.4 | True |  | 13 |
+| 2 | 296.14 | 3000 | 37 | 2963 | 1076 | 858 | 214 | 4 | 31 | 35.87 | 36.31 | 79.74 | 20.26 | 19.89 | 0.37 | True |  | 13 |
+| 3 | 280.96 | 5992 | 110 | 5882 | 2073 | 1534 | 524 | 15 | 40 | 34.6 | 35.24 | 74 | 26 | 25.28 | 0.72 | True |  | 13 |
+| 4 | 263.63 | 5795 | 86 | 5709 | 2020 | 1496 | 514 | 10 | 53 | 34.86 | 35.38 | 74.06 | 25.94 | 25.45 | 0.5 | True |  | 13 |
+| 5 | 247.32 | 5925 | 126 | 5799 | 2089 | 1567 | 520 | 2 | 39 | 35.26 | 36.02 | 75.01 | 24.99 | 24.89 | 0.1 | True |  | 13 |
+| 6 | 238.92 | 4428 | 38 | 4390 | 1489 | 1133 | 353 | 3 | 31 | 33.63 | 33.92 | 76.09 | 23.91 | 23.71 | 0.2 | True |  | 13 |
+| 7 | 297.14 | 7352 | 147 | 7205 | 2494 | 1744 | 744 | 6 | 39 | 33.92 | 34.61 | 69.93 | 30.07 | 29.83 | 0.24 | True |  | 13 |
+| 8 | 326.97 | 5913 | 99 | 5814 | 1899 | 1305 | 587 | 7 | 24 | 32.12 | 32.66 | 68.72 | 31.28 | 30.91 | 0.37 | True |  | 13 |
+| 9 | 292.31 | 5907 | 155 | 5752 | 1824 | 1230 | 584 | 10 | 42 | 30.88 | 31.71 | 67.43 | 32.57 | 32.02 | 0.55 | True |  | 13 |
+| 10 | 253.27 | 5885 | 98 | 5787 | 1765 | 1148 | 607 | 10 | 36 | 29.99 | 30.5 | 65.04 | 34.96 | 34.39 | 0.57 | True |  | 13 |
+| 11 | 278.27 | 5905 | 172 | 5733 | 1733 | 1097 | 627 | 9 | 21 | 29.35 | 30.23 | 63.3 | 36.7 | 36.18 | 0.52 | True |  | 13 |
+| 12 | 343.76 | 5919 | 167 | 5752 | 1778 | 1078 | 687 | 13 | 18 | 30.04 | 30.91 | 60.63 | 39.37 | 38.64 | 0.73 | True |  | 13 |
+| 13 | 363.21 | 5907 | 127 | 5780 | 1885 | 1197 | 675 | 13 | 32 | 31.91 | 32.61 | 63.5 | 36.5 | 35.81 | 0.69 | True |  | 13 |
+| 14 | 318.55 | 5801 | 107 | 5694 | 1681 | 1085 | 588 | 8 | 21 | 28.98 | 29.52 | 64.54 | 35.46 | 34.98 | 0.48 | True |  | 13 |
+| 15 | 270.61 | 5809 | 136 | 5673 | 1537 | 765 | 760 | 12 | 24 | 26.46 | 27.09 | 49.77 | 50.23 | 49.45 | 0.78 | True |  | 13 |
+| 16 | 305.24 | 5707 | 164 | 5543 | 1507 | 757 | 738 | 12 | 26 | 26.41 | 27.19 | 50.23 | 49.77 | 48.97 | 0.8 | True |  | 13 |
+| 17 | 304.31 | 5755 | 112 | 5643 | 1647 | 879 | 762 | 6 | 45 | 28.62 | 29.19 | 53.37 | 46.63 | 46.27 | 0.36 | True |  | 13 |
+| 18 | 262.93 | 5773 | 163 | 5610 | 1536 | 812 | 711 | 13 | 32 | 26.61 | 27.38 | 52.86 | 47.14 | 46.29 | 0.85 | True |  | 13 |
+| 19 | 266.84 | 5759 | 242 | 5517 | 1464 | 760 | 695 | 9 | 29 | 25.42 | 26.54 | 51.91 | 48.09 | 47.47 | 0.61 | True |  | 13 |
+## NSMO usability
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Survey wave | Completed returns · Table 4 | Duplicate / ineligible | Answered no to Q1 | Did not finish | Wrong loan | Usable returns · Table 4 | Usable · 2013–2024 origination tables | Outside Table 5/6 scope | Table 4 PDF page | Tables 5/6 PDF pages | Publisher scope note |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 5793 | 96 | 737 | 127 | 215 | 4618 | 4618 | 0 | 16 | 19 |  |
+| 2 | 1076 | 16 | 85 | 16 | 37 | 922 | 922 | 0 | 16 | 19 |  |
+| 3 | 2073 | 42 | 108 | 36 | 57 | 1830 | 1830 | 0 | 16 | 19 |  |
+| 4 | 2020 | 147 | 110 | 46 | 61 | 1656 | 1656 | 0 | 16 | 19 |  |
+| 5 | 2089 | 43 | 81 | 46 | 60 | 1859 | 1859 | 0 | 16 | 19 |  |
+| 6 | 1489 | 118 | 69 | 29 | 50 | 1223 | 1223 | 0 | 16 | 19 |  |
+| 7 | 2494 | 76 | 141 | 78 | 94 | 2105 | 1810 | 295 | 16 | 19 | Table 5 footnote excludes the special remote-rural sample; usable count is 295 above the published 2013–2024 origination table. |
+| 8 | 1899 | 46 | 72 | 28 | 59 | 1694 | 1694 | 0 | 16 | 19 |  |
+| 9 | 1824 | 42 | 68 | 27 | 37 | 1650 | 1650 | 0 | 16 | 19 |  |
+| 10 | 1765 | 65 | 84 | 40 | 57 | 1519 | 1519 | 0 | 16 | 19 |  |
+| 11 | 1733 | 47 | 90 | 38 | 36 | 1522 | 1522 | 0 | 16 | 19 |  |
+| 12 | 1778 | 63 | 100 | 49 | 50 | 1516 | 1516 | 0 | 16 | 19 |  |
+| 13 | 1885 | 52 | 101 | 52 | 54 | 1626 | 1626 | 0 | 16 | 19 |  |
+| 14 | 1681 | 57 | 65 | 52 | 43 | 1464 | 1464 | 0 | 16 | 19 |  |
+| 15 | 1537 | 37 | 136 | 78 | 32 | 1254 | 1254 | 0 | 16 | 19 |  |
+| 16 | 1507 | 34 | 115 | 70 | 25 | 1263 | 1263 | 0 | 16 | 19 |  |
+| 17 | 1647 | 35 | 124 | 61 | 33 | 1394 | 1394 | 0 | 16 | 19 |  |
+| 18 | 1536 | 29 | 113 | 60 | 34 | 1300 | 1300 | 0 | 16 | 19;20 |  |
+| 19 | 1464 | 46 | 99 | 59 | 28 | 1232 | 1232 | 0 | 16 | 19;20 |  |
+## NMDB quarterly
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Source | Frequency | Geography level | Geography ID | Geography name | Mortgage market | Quarter | Year | Quarter number | Quarter-end month | Suppressed | Series ID | Rate (%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q1 | 2002 | 1 | 03 | False | P3089DL | 2.3 |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q1 | 2002 | 1 | 03 | False | P90DL | 0.6 |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q1 | 2002 | 1 | 03 | False | PFORB |  |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q1 | 2002 | 1 | 03 | False | PFORECL | 1.5 |
+| NMDB | Quarterly | National | USA | United States | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 03 | False | P3089DL | 1 |
+| NMDB | Quarterly | National | USA | United States | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 03 | False | P90DL | 0.2 |
+| NMDB | Quarterly | National | USA | United States | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 03 | False | PFORB |  |
+| NMDB | Quarterly | National | USA | United States | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 03 | False | PFORECL | 0.4 |
+| NMDB | Quarterly | National | USA | United States | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 03 | False | P3089DL | 4.7 |
+| NMDB | Quarterly | National | USA | United States | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 03 | False | P90DL | 1.4 |
+| NMDB | Quarterly | National | USA | United States | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 03 | False | PFORB |  |
+| NMDB | Quarterly | National | USA | United States | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 03 | False | PFORECL | 2.6 |
+| NMDB | Quarterly | National | USA | United States | Other Conventional Market | 2002Q1 | 2002 | 1 | 03 | False | P3089DL | 3 |
+| NMDB | Quarterly | National | USA | United States | Other Conventional Market | 2002Q1 | 2002 | 1 | 03 | False | P90DL | 0.9 |
+| NMDB | Quarterly | National | USA | United States | Other Conventional Market | 2002Q1 | 2002 | 1 | 03 | False | PFORB |  |
+| NMDB | Quarterly | National | USA | United States | Other Conventional Market | 2002Q1 | 2002 | 1 | 03 | False | PFORECL | 2.4 |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q2 | 2002 | 2 | 06 | False | P3089DL | 2.4 |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q2 | 2002 | 2 | 06 | False | P90DL | 0.6 |
+| NMDB | Quarterly | National | USA | United States | All Mortgages | 2002Q2 | 2002 | 2 | 06 | False | PFORB |  |
+## NMDB states
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Source | Frequency | Geography level | State code | State / DC | Mortgage market | Quarter | Year | Quarter number | Quarter-end month | Suppressed | Series ID | Rate (%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NMDB | Quarterly | State | AK | Alaska | All Mortgages | 2002Q1 | 2002 | 1 | 3 | False | P3089DL | 1.5 |
+| NMDB | Quarterly | State | AK | Alaska | All Mortgages | 2002Q1 | 2002 | 1 | 3 | False | P90DL | 0.4 |
+| NMDB | Quarterly | State | AK | Alaska | All Mortgages | 2002Q1 | 2002 | 1 | 3 | False | PFORB |  |
+| NMDB | Quarterly | State | AK | Alaska | All Mortgages | 2002Q1 | 2002 | 1 | 3 | False | PFORECL | 0.5 |
+| NMDB | Quarterly | State | AK | Alaska | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 3 | False | P3089DL | 0.6 |
+| NMDB | Quarterly | State | AK | Alaska | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 3 | False | P90DL | 0.1 |
+| NMDB | Quarterly | State | AK | Alaska | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 3 | False | PFORB |  |
+| NMDB | Quarterly | State | AK | Alaska | Enterprise Acquisitions | 2002Q1 | 2002 | 1 | 3 | False | PFORECL | 0.1 |
+| NMDB | Quarterly | State | AK | Alaska | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 3 | False | P3089DL | 1.8 |
+| NMDB | Quarterly | State | AK | Alaska | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 3 | False | P90DL | 0.5 |
+| NMDB | Quarterly | State | AK | Alaska | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 3 | False | PFORB |  |
+| NMDB | Quarterly | State | AK | Alaska | Government / Non-Conventional | 2002Q1 | 2002 | 1 | 3 | False | PFORECL | 0.4 |
+| NMDB | Quarterly | State | AK | Alaska | Other Conventional Market | 2002Q1 | 2002 | 1 | 3 | False | P3089DL | 2.2 |
+| NMDB | Quarterly | State | AK | Alaska | Other Conventional Market | 2002Q1 | 2002 | 1 | 3 | False | P90DL | 0.8 |
+| NMDB | Quarterly | State | AK | Alaska | Other Conventional Market | 2002Q1 | 2002 | 1 | 3 | False | PFORB |  |
+| NMDB | Quarterly | State | AK | Alaska | Other Conventional Market | 2002Q1 | 2002 | 1 | 3 | False | PFORECL | 1 |
+| NMDB | Quarterly | State | AK | Alaska | All Mortgages | 2002Q2 | 2002 | 2 | 6 | False | P3089DL | 1.4 |
+| NMDB | Quarterly | State | AK | Alaska | All Mortgages | 2002Q2 | 2002 | 2 | 6 | False | P90DL | 0.4 |
+| NMDB | Quarterly | State | AK | Alaska | All Mortgages | 2002Q2 | 2002 | 2 | 6 | False | PFORB |  |
+## FHFA HPI state
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| State / DC | Year | Quarter | All-transactions HPI (NSA; 1980Q1=100) |
+|---|---|---|---|
+| AK | 1975 | 1 | 69.15 |
+| AK | 1975 | 2 | 69.06 |
+| AK | 1975 | 3 | 66.9 |
+| AK | 1975 | 4 | 67.58 |
+| AK | 1976 | 1 | 70.63 |
+| AK | 1976 | 2 | 70.53 |
+| AK | 1976 | 3 | 75.5 |
+| AK | 1976 | 4 | 72.56 |
+| AK | 1977 | 1 | 78.1 |
+| AK | 1977 | 2 | 60.83 |
+| AK | 1977 | 3 | 80.01 |
+| AK | 1977 | 4 | 79.38 |
+| AK | 1978 | 1 | 78.74 |
+| AK | 1978 | 2 | 86.37 |
+| AK | 1978 | 3 | 87.64 |
+| AK | 1978 | 4 | 92.15 |
+| AK | 1979 | 1 | 89.78 |
+| AK | 1979 | 2 | 97.88 |
+| AK | 1979 | 3 | 93.93 |
+## HUD monthly
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Month | Seasonal adjustment | Active FHA-insured loans | 30-day delinquency (%) | 60-day delinquency (%) | 90-day delinquency (%) | Foreclosure (%) | Bankruptcy (%) | Serious delinquency (%) | HUD source table | Report page |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2025-08 | NSA | 8120561 | 5.97 | 2.1 | 3.53 | 0.43 | 0.48 | 4.44 | 1 | 2 |
+| 2025-09 | NSA | 8150049 | 5.94 | 2.1 | 3.57 | 0.45 | 0.51 | 4.53 | 1 | 2 |
+| 2025-10 | NSA | 8176266 | 5.5 | 1.97 | 3.6 | 0.45 | 0.51 | 4.56 | 1 | 2 |
+| 2025-11 | NSA | 8194450 | 6.28 | 2.25 | 4.22 | 0.46 | 0.54 | 5.21 | 1 | 2 |
+| 2025-12 | NSA | 8218177 | 5.92 | 2.23 | 4.81 | 0.47 | 0.54 | 5.81 | 1 | 2 |
+| 2026-01 | NSA | 8247428 | 5.46 | 2.08 | 5.23 | 0.48 | 0.53 | 6.24 | 1 | 2 |
+| 2026-02 | NSA | 8264389 | 5.54 | 1.91 | 5.68 | 0.52 | 0.54 | 6.74 | 1 | 2 |
+| 2026-03 | NSA | 8277765 | 4.97 | 1.62 | 5.61 | 0.52 | 0.5 | 6.63 | 1 | 2 |
+| 2026-04 | NSA | 8296826 | 4.98 | 1.57 | 5.49 | 0.54 | 0.5 | 6.53 | 1 | 2 |
+| 2026-05 | NSA | 8323271 | 5.31 | 1.66 | 5.45 | 0.55 | 0.52 | 6.53 | 1 | 2 |
+| 2026-06 | NSA | 8355089 | 5.51 | 1.71 | 5.37 | 0.57 | 0.53 | 6.48 | 1 | 2 |
+| 2026-07 | NSA | 8387103 | 5.23 | 1.67 | 5.24 | 0.6 | 0.54 | 6.38 | 1 | 2 |
+| 2026-08 | NSA | 8416639 | 5.46 | 1.76 | 5.24 | 0.63 | 0.55 | 6.42 | 1 | 2 |
+| 2025-08 | SA | 8120561 | 5.82 | 2.04 | 3.67 | 0.43 | 0.49 | 4.58 | 1 | 2 |
+| 2025-09 | SA | 8150049 | 5.69 | 1.99 | 3.59 | 0.46 | 0.51 | 4.56 | 1 | 2 |
+| 2025-10 | SA | 8176266 | 5.18 | 1.83 | 3.55 | 0.47 | 0.51 | 4.53 | 1 | 2 |
+| 2025-11 | SA | 8194450 | 5.71 | 2 | 3.94 | 0.47 | 0.54 | 4.94 | 1 | 2 |
+| 2025-12 | SA | 8218177 | 5.26 | 1.95 | 4.39 | 0.47 | 0.54 | 5.4 | 1 | 2 |
+| 2026-01 | SA | 8247428 | 5.24 | 1.87 | 4.71 | 0.47 | 0.53 | 5.71 | 1 | 2 |
+## HUD subgroups
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Dimension | Parent category | Category | Active FHA-insured loans | Share of active loans (%) | Share denominator | Any past due (%) | 30-day delinquency (%) | 60-day delinquency (%) | 90+ delinquency (%) | Foreclosure (%) | Bankruptcy (%) | Serious delinquency (%) | HUD source table | Report page |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| loan_purpose |  | All active loans | 8416639 | 100 | All active IIF | 13.64 | 5.46 | 1.76 | 5.24 | 0.63 | 0.55 | 6.42 | 3 | 4 |
+| loan_purpose |  | Purchase |  | 72.97 | All active IIF | 15.1 | 5.94 | 1.96 | 5.92 | 0.71 | 0.57 | 7.2 | 3 | 4 |
+| loan_purpose |  | Refinance | 2275026 | 27.03 | All active IIF | 9.69 | 4.15 | 1.21 | 3.43 | 0.4 | 0.5 | 4.32 | 3 | 4 |
+| refinance |  | Refinance loans | 2275026 | 100 | Refinance loans | 9.69 | 4.15 | 1.21 | 3.43 | 0.4 | 0.5 | 4.32 | 3 | 4 |
+| refinance |  | Conventional |  | 31.94 | Refinance loans | 10.65 | 4.43 | 1.32 | 3.81 | 0.54 | 0.55 | 4.9 | 3 | 4 |
+| refinance | Conventional | No cash-out |  | 14.27 | Refinance loans | 9.52 | 4.1 | 1.21 | 3.23 | 0.49 | 0.49 | 4.22 | 3 | 4 |
+| refinance | Conventional | Cash-out |  | 17.67 | Refinance loans | 11.56 | 4.69 | 1.41 | 4.28 | 0.58 | 0.6 | 5.46 | 3 | 4 |
+| refinance |  | FHA |  | 22.53 | Refinance loans | 11.31 | 4.73 | 1.38 | 4.17 | 0.36 | 0.66 | 5.2 | 3 | 4 |
+| refinance | FHA | No cash-out |  | 8.9 | Refinance loans | 9.55 | 4.14 | 1.17 | 3.36 | 0.32 | 0.55 | 4.23 | 3 | 4 |
+| refinance | FHA | Cash-out |  | 13.64 | Refinance loans | 12.46 | 5.11 | 1.51 | 4.71 | 0.39 | 0.73 | 5.83 | 3 | 4 |
+| refinance |  | Streamline |  | 45.53 | Refinance loans | 8.21 | 3.68 | 1.05 | 2.78 | 0.31 | 0.39 | 3.48 | 3 | 4 |
+| credit_score |  | Loans with credit scores | 7278217 |  | Score-reported active loans | 14.23 | 5.62 | 1.83 | 5.55 | 0.66 | 0.57 | 6.79 | 3 | 4 |
+| credit_score |  | < 500 |  | 0.06 | Fully-underwritten loans | 23.97 | 9.37 | 3.32 | 8.59 | 1.28 | 1.4 | 11.28 | 3 | 4 |
+| credit_score |  | 500-579 |  | 1.64 | Fully-underwritten loans | 23.25 | 8.92 | 2.95 | 9.4 | 0.92 | 1.04 | 11.37 | 3 | 4 |
+| credit_score |  | 580-619 |  | 9.05 | Fully-underwritten loans | 23.95 | 8.96 | 3.12 | 9.85 | 1.12 | 0.91 | 11.87 | 3 | 4 |
+| credit_score |  | 620-659 |  | 32.16 | Fully-underwritten loans | 19.91 | 7.79 | 2.57 | 7.86 | 0.9 | 0.8 | 9.56 | 3 | 4 |
+| credit_score |  | 660-719 |  | 38.95 | Fully-underwritten loans | 11.51 | 4.67 | 1.46 | 4.36 | 0.54 | 0.47 | 5.37 | 3 | 4 |
+| credit_score |  | 720-850 |  | 18.15 | Fully-underwritten loans | 4.32 | 1.84 | 0.54 | 1.54 | 0.25 | 0.14 | 1.94 | 3 | 4 |
+| fiscal_year_cohort |  | All cohorts | 8416639 | 100 | All active IIF | 13.64 | 5.46 | 1.76 | 5.24 | 0.63 | 0.55 | 6.42 | 3 | 4 |
+## HUD 90+ reasons
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Fiscal period | New 90+ loans | Income reduction (%) | Unemployed (%) | Excessive obligations (%) | Death / illness (%) | Marital difficulties (%) | Unable to contact (%) | National emergency (%) | Other reason (%) | HUD source table | Report page | Partial period |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2021 Q4 | 85581 | 6.95 | 2.09 | 6 | 3.56 | 0.68 | 4.41 | 71.27 | 5.04 | 2 | 3 | False |
+| 2022 Q1 | 106018 | 7.42 | 2.12 | 6.69 | 4.01 | 0.72 | 4.41 | 69.19 | 5.43 | 2 | 3 | False |
+| 2022 Q2 | 109691 | 9.11 | 2.54 | 7.66 | 4.8 | 0.84 | 4.62 | 64.69 | 5.74 | 2 | 3 | False |
+| 2022 Q3 | 94959 | 11.36 | 3.12 | 9.52 | 5.92 | 1.11 | 4.94 | 57.57 | 6.47 | 2 | 3 | False |
+| 2022 Q4 | 121035 | 14.3 | 3.91 | 10.94 | 7.01 | 1.33 | 4.78 | 51.34 | 6.39 | 2 | 3 | False |
+| 2023 Q1 | 136698 | 16.71 | 4.43 | 11.85 | 7.78 | 1.57 | 4.86 | 45.05 | 7.74 | 2 | 3 | False |
+| 2023 Q2 | 120025 | 19.35 | 5.31 | 12.57 | 9.03 | 1.7 | 5.35 | 39.13 | 7.56 | 2 | 3 | False |
+| 2023 Q3 | 114675 | 23.22 | 6.35 | 14.57 | 10.61 | 1.98 | 5.45 | 30.66 | 7.18 | 2 | 3 | False |
+| 2023 Q4 | 145097 | 26.04 | 7.62 | 16.44 | 11.6 | 2.18 | 5.17 | 24.02 | 6.93 | 2 | 3 | False |
+| 2024 Q1 | 160845 | 25.93 | 8.37 | 17.34 | 13.04 | 2.34 | 5.48 | 20.22 | 7.27 | 2 | 3 | False |
+| 2024 Q2 | 151888 | 28.44 | 9.73 | 18.23 | 14.08 | 2.5 | 5.43 | 14.04 | 7.55 | 2 | 3 | False |
+| 2024 Q3 | 142877 | 26.72 | 10.33 | 18.79 | 13.76 | 2.63 | 5.75 | 13.74 | 8.28 | 2 | 3 | False |
+| 2024 Q4 | 187368 | 26.98 | 10.48 | 19.95 | 13.91 | 2.55 | 5.98 | 9.74 | 10.41 | 2 | 3 | False |
+| 2025 Q1 | 201309 | 26.38 | 10.17 | 19.6 | 13.64 | 2.49 | 6.06 | 7.91 | 13.74 | 2 | 3 | False |
+| 2025 Q2 | 178354 | 27.92 | 11.16 | 19.73 | 14 | 2.56 | 6.29 | 6.18 | 12.16 | 2 | 3 | False |
+| 2025 Q3 | 156963 | 29 | 12.05 | 20.33 | 14.92 | 2.72 | 6.81 | 3.95 | 10.21 | 2 | 3 | False |
+| 2025 Q4 | 194834 | 30.44 | 12.49 | 20.55 | 15.27 | 2.62 | 7.83 | 1.37 | 9.42 | 2 | 3 | False |
+| 2026 Q1 | 217195 | 33.12 | 13.05 | 19.9 | 15.22 | 2.56 | 7.22 | 0.18 | 8.76 | 2 | 3 | False |
+| 2026 Q2 | 195315 | 33.91 | 12.77 | 19.7 | 15.02 | 2.48 | 7.04 | 0.17 | 8.89 | 2 | 3 | False |
+## HUD foreclosure
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Fiscal year | Month | Active FHA-insured loans | Foreclosure starts | Loans in foreclosure | Foreclosure claims paid | 6-month starts average | Annualized foreclosure rate (%) | HUD source table | Report page |
+|---|---|---|---|---|---|---|---|---|---|
+| 2023 | Aug | 7483303 | 6262 | 30959 | 1438 | 6409 | 0.23 | 4 | 6 |
+| 2023 | Sep | 7509540 | 5515 | 29698 | 1172 | 5946 | 0.19 | 4 | 6 |
+| 2024 | Oct | 7534590 | 5899 | 29183 | 1328 | 5764 | 0.21 | 4 | 6 |
+| 2024 | Nov | 7562636 | 5670 | 29336 | 1218 | 5619 | 0.19 | 4 | 6 |
+| 2024 | Dec | 7586431 | 5847 | 30131 | 1240 | 5687 | 0.2 | 4 | 6 |
+| 2024 | Jan | 7613635 | 7114 | 30721 | 1301 | 6051 | 0.2 | 4 | 6 |
+| 2024 | Feb | 7630910 | 7359 | 31602 | 1256 | 6234 | 0.2 | 4 | 6 |
+| 2024 | Mar | 7654977 | 6747 | 30740 | 1269 | 6439 | 0.2 | 4 | 6 |
+| 2024 | Apr | 7677670 | 6770 | 30053 | 1311 | 6585 | 0.2 | 4 | 6 |
+| 2024 | May | 7704544 | 6479 | 28866 | 1410 | 6719 | 0.22 | 4 | 6 |
+| 2024 | Jun | 7730383 | 5229 | 28527 | 1110 | 6616 | 0.17 | 4 | 6 |
+| 2024 | Jul | 7758946 | 6096 | 27935 | 1313 | 6447 | 0.2 | 4 | 6 |
+| 2024 | Aug | 7787328 | 6452 | 28556 | 1296 | 6296 | 0.2 | 4 | 6 |
+| 2024 | Sep | 7808911 | 6191 | 26892 | 1216 | 6203 | 0.19 | 4 | 6 |
+| 2025 | Oct | 7829959 | 6935 | 26238 | 1230 | 6230 | 0.19 | 4 | 6 |
+| 2025 | Nov | 7851909 | 6002 | 27104 | 1039 | 6151 | 0.16 | 4 | 6 |
+| 2025 | Dec | 7883223 | 6340 | 28934 | 1250 | 6336 | 0.19 | 4 | 6 |
+| 2025 | Jan | 7919571 | 7372 | 30824 | 1142 | 6549 | 0.17 | 4 | 6 |
+| 2025 | Feb | 7945571 | 6679 | 31921 | 990 | 6587 | 0.15 | 4 | 6 |
+## HUD REO recovery
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| State / territory | Dispositions · Jul 2026 | Recovery · Jul 2026 (%) | Recovery · Jun 2026 (%) | Recovery · Jul 2025 (%) | Change vs Jun 2026 (pp) | Change vs Jul 2025 (pp) | HUD source table | Report page |
+|---|---|---|---|---|---|---|---|---|
+| US | 392 | 50.5 | 51.4 | 54.2 | -0.9 | -3.7 | 5 | 7 |
+| TX | 66 | 43.5 | 42.9 | 49.3 | 0.7 | -5.7 | 5 | 7 |
+| AL | 24 | 49.3 | 47.8 | 42.2 | 1.5 | 7.1 | 5 | 7 |
+| LA | 24 | 36 | 44.6 | 37.8 | -8.6 | -1.8 | 5 | 7 |
+| MS | 21 | 56.5 | 53.3 | 56 | 3.2 | 0.4 | 5 | 7 |
+| GA | 19 | 57 | 49.1 | 57.2 | 7.9 | -0.2 | 5 | 7 |
+| IA | 16 | 43.7 | 49.1 | 51.8 | -5.4 | -8.1 | 5 | 7 |
+| KY | 16 | 26.6 | 29.6 | 34.4 | -3.1 | -7.9 | 5 | 7 |
+| CO | 14 | 48.7 | 50.8 | 49.6 | -2.1 | -0.9 | 5 | 7 |
+| OH | 14 | 54.6 | 41 | 66.1 | 13.6 | -11.4 | 5 | 7 |
+| FL | 13 | 42.6 | 35.7 | 54.2 | 7 | -11.5 | 5 | 7 |
+| MI | 13 | 42.2 | 54.9 | 45.3 | -12.7 | -3.1 | 5 | 7 |
+| CA | 12 | 58 | 74.7 | 73.2 | -16.7 | -15.1 | 5 | 7 |
+| VA | 12 | 56.2 | 58.9 | 67.2 | -2.7 | -11.1 | 5 | 7 |
+| IL | 11 | 35.8 | 20.9 | 18.2 | 14.9 | 17.6 | 5 | 7 |
+| MO | 9 | 65.2 | 32.9 | 63.4 | 32.3 | 1.8 | 5 | 7 |
+| PA | 9 | 35.6 | 36.5 | 53.2 | -0.9 | -17.6 | 5 | 7 |
+| IN | 8 | 45.5 | 44.2 | 42.1 | 1.3 | 3.4 | 5 | 7 |
+| OK | 8 | 46.3 | 46 | 44.1 | 0.3 | 2.1 | 5 | 7 |
+## HUD REO loss
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Disposition month | Claim expenses (%) | Holding costs (%) | Loss on collateral (%) | Sales expenses (%) | Program discounts (%) | Net loss rate (%) | Average dollar loss ($) | Average unpaid balance ($) | Dispositions | Discounts | Delinquency stage (months) | Foreclosure stage (months) | Deed transfer stage (months) | REO stage (months) | All stages (months) | HUD source table | Report page |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-07 | 19.78 | 6.26 | 14.23 | 5.14 | 0.06 | 49.48 | 101498 | 205141 | 392 | 1 | 10.2 | 10.9 | 6.1 | 4.8 | 31.8 | 6 | 8 |
+| 2026-06 | 19.28 | 6.74 | 13.58 | 4.97 | 0.49 | 48.62 | 99442 | 204536 | 329 | 3 | 10 | 10.7 | 5.6 | 4.6 | 30.9 | 6 | 8 |
+| 2026-05 | 20.38 | 6.91 | 13.98 | 5.07 | 0 | 49.23 | 102104 | 207416 | 317 | 0 | 11.5 | 10.6 | 6 | 5 | 33.2 | 6 | 8 |
+| 2026-04 | 20.08 | 7.21 | 16.6 | 4.8 | 0 | 51.97 | 110959 | 213522 | 407 | 0 | 10.6 | 10.2 | 6.5 | 5.3 | 32.4 | 6 | 8 |
+| 2026-03 | 19.17 | 7.32 | 16.13 | 4.75 | 0.13 | 50.66 | 103787 | 204851 | 391 | 1 | 10.8 | 9.7 | 6.1 | 5.3 | 31.8 | 6 | 8 |
+| 2026-02 | 20.66 | 7.28 | 16.73 | 4.77 | 0.17 | 51.23 | 106472 | 207840 | 408 | 1 | 11.2 | 11.5 | 5.9 | 5.7 | 34.3 | 6 | 8 |
+| 2026-01 | 19.62 | 7.12 | 16.33 | 4.98 | 0.21 | 49.85 | 96438 | 193445 | 330 | 2 | 9.6 | 10.4 | 6.4 | 5.6 | 32 | 6 | 8 |
+| 2025-12 | 21.12 | 6.54 | 12.46 | 5.56 | 0.38 | 47.45 | 98439 | 207459 | 356 | 2 | 10.7 | 12.9 | 7.6 | 5.2 | 36.5 | 6 | 8 |
+| 2025-11 | 23.37 | 7.79 | 13.74 | 5.21 | 0.06 | 52.03 | 102709 | 197408 | 281 | 1 | 9.9 | 13.1 | 8.7 | 5.6 | 37.2 | 6 | 8 |
+| 2025-10 | 21.54 | 8.61 | 11.88 | 5.12 | 0.35 | 48.61 | 94556 | 194532 | 367 | 2 | 11.5 | 10.7 | 6.7 | 5.6 | 34.3 | 6 | 8 |
+| 2025-09 | 23.76 | 8.41 | 9.19 | 4.91 | 0 | 48.23 | 82615 | 171289 | 317 | 0 | 12.4 | 12.2 | 7.9 | 5.8 | 38.1 | 6 | 8 |
+| 2025-08 | 22.42 | 7.68 | 9.9 | 5.28 | 0 | 46.18 | 88696 | 192051 | 358 | 0 | 11 | 11.5 | 9 | 6.2 | 37.5 | 6 | 8 |
+| 2025-07 | 22.88 | 7.9 | 7.77 | 5.32 | 0 | 45.77 | 86086 | 188102 | 342 | 0 | 11.3 | 12.6 | 9.1 | 6.2 | 39.1 | 6 | 8 |
+## HUD transitions
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Reporting month | Performance year | Month name | Beginning serious-delinquency inventory | Entering serious delinquency | Cured / leaving serious delinquency | Claims | Prepayments from serious delinquency | Ending serious-delinquency inventory | Late-posting adjustment | HUD cure ratio (%) | HUD source table | Report page |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2025-08 | 2025 | Aug | 345248 | 80518 | 61498 | 1549 | 1997 | 360722 | -7388 | 76.4 | 2 | 3 |
+| 2025-09 | 2025 | Sep | 361697 | 79907 | 69013 | 1605 | 2088 | 368898 | 975 | 86.4 | 2 | 3 |
+| 2025-10 | 2025 | Oct | 369662 | 79241 | 72080 | 1448 | 2203 | 373172 | 764 | 91 | 2 | 3 |
+| 2025-11 | 2025 | Nov | 374049 | 93112 | 37147 | 1374 | 1741 | 426899 | 877 | 39.9 | 2 | 3 |
+| 2025-12 | 2025 | Dec | 427789 | 89253 | 35317 | 1617 | 2296 | 477812 | 890 | 39.6 | 2 | 3 |
+| 2026-01 | 2026 | Jan | 478768 | 83607 | 44506 | 1569 | 1846 | 514454 | 956 | 53.2 | 2 | 3 |
+| 2026-02 | 2026 | Feb | 516854 | 84540 | 41332 | 1394 | 1903 | 556765 | 2400 | 48.9 | 2 | 3 |
+| 2026-03 | 2026 | Mar | 557796 | 57788 | 62414 | 1727 | 2677 | 548766 | 1031 | 108 | 2 | 3 |
+| 2026-04 | 2026 | Apr | 549993 | 55860 | 59022 | 2029 | 2770 | 542032 | 1227 | 105.7 | 2 | 3 |
+| 2026-05 | 2026 | May | 543137 | 59763 | 55498 | 1880 | 2372 | 543150 | 1105 | 92.9 | 2 | 3 |
+| 2026-06 | 2026 | Jun | 544481 | 61143 | 59248 | 2137 | 2720 | 541519 | 1331 | 96.9 | 2 | 3 |
+| 2026-07 | 2026 | Jul | 542997 | 60705 | 63461 | 2217 | 2704 | 535320 | 1478 | 104.5 | 2 | 3 |
+| 2026-08 | 2026 | Aug | 537258 | 65811 | 57893 | 2288 | 2478 | 540410 | 1938 | 88 | 2 | 3 |
+## NMDB definitions
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Topic | Definition / use | Source note |
+|---|---|---|
+| P3089DL | Active loans in the combined 30–59 and 60–89 days-past-due categories divided by active loans at quarter end. | FHFA combines these categories in P3089DL; label as 30–89 DPD. |
+| P90DL | Active loans at least 90 days past due divided by active loans at quarter end. | Serious delinquency category, excluding foreclosure/bankruptcy series. |
+| PFORECL | Active loans in foreclosure, bankruptcy or deed-in-lieu divided by active loans at quarter end. | Separate published category. |
+| PFORB | Active loans reported in forbearance divided by active loans at quarter end. | Published from 2019Q4; earlier source cells are blank. |
+| Denominator | Active mortgages with performance data at quarter end. | Not a fixed-horizon cohort denominator. |
+| Preliminary periods | FHFA states the latest two quarters may be revised as reporting lags close. | Treat 2026Q1–2026Q2 as preliminary. |
+| History limitation | Seriously past-due loans may be undercounted between 2006 and 2012 due to credit-history purges. | Avoid attributing the period only to changing borrower risk. |
+| Scope | Aggregate 5% NMDB sample; no individual loan records or model-ready outcomes. | Do not pool with NSMO or HUD FHA. |
+| Source | FHFA NMDB Residential Mortgage Performance Statistics, 2002Q1–2026Q2. | https://www.fhfa.gov/data/nmdb |
+## HUD definitions
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Topic | Definition / use | Interpretation boundary |
+|---|---|---|
+| New 90+ reasons | Distribution of reported reasons among newly 90+ FHA loans; reason shares sum to 100%. | Descriptive reason coding, not a predictor contribution or causal explanation. Q4 July/August 2026 are partial periods. |
+| Foreclosure starts | New starts during the month; the 6-month moving average smooths monthly counts. | A flow measure, distinct from the stock in foreclosure or paid claims. |
+| In foreclosure | Count of active loans in the foreclosure process at the reporting date. | A stock measure, not the monthly foreclosure-start rate. |
+| Annualized foreclosure rate | HUD-reported monthly foreclosure claims divided by beginning insurance-in-force (IIF), annualized. | Not directly comparable with the in-foreclosure portfolio share. |
+| REO recovery | Proceeds/recovery as a percentage of unpaid principal balance at default, by state/territory. | May exceed 100%; small disposition counts can make geography rates volatile. Blank means publisher did not report a value. |
+| REO recovery change | Difference between reported recovery rates, in percentage points. | Negative values indicate a lower recovery rate than the comparison period. |
+| Loss components | HUD-reported loss/cost categories, average dollar amounts, counts and stage durations. | Categories are not exhaustive and do not sum to the net loss rate. |
+| Serious-delinquency inventory | HUD Production Report Table 2 includes 90+ day delinquency, in-foreclosure and in-bankruptcy loans; it excludes HECM. | Aggregate FHA program count; not NSMO or Freddie loan-level data. |
+| Cure ratio | HUD Table 2 cured count divided by serious-delinquency entries in the same month. | Not a matched-cohort cure probability; monthly cured counts can exceed entries, so the ratio may be above 100%. |
+| Inventory flow identity | Ending inventory = beginning inventory + entries − cures − claims − prepayments from serious delinquency inventory. | The source rows are checked against this count identity. |
+| Late-posting adjustment | HUD adjustment for activity posted late from the prior month; beginning inventory = prior ending inventory + current adjustment. | The first included month has no prior month in this file, so that link is unavailable. |
+| Separate reporting series | Production Report Table 2 and FHA Loan Performance Trends report different serious-delinquency inventory series. | HUD says the two may not reconcile fully because timing and data sources differ. |
+| Production report source | https://www.hud.gov/sites/default/files/Housing/documents/FHAProd_AUG2026.pdf | Table 2, report page 3. Direct PDF retrieval returned HTTP 403; no local raw PDF or hash is claimed. |
+| Production report coverage | 13 monthly observations from August 2025 through August 2026. | August 2026 is the latest month currently listed on the HUD Production Report index. |
+| Scope | HUD FHA Single-Family Loan Performance Trends, August 2026; aggregate portfolio evidence. | Keep separate from NSMO loan-level records, targets and model-training samples. |
+| Source | https://www.hud.gov/sites/default/files/Housing/documents/FHALPT_AUG2026.pdf | Tables 1–6; report pages 2–8. |
+## NMDB state definitions
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Topic | Definition / use | Interpretation boundary |
+|---|---|---|
+| Geography | 50 states plus District of Columbia; quarterly 2002Q1–2026Q2. | State aggregates are not borrower residence rows or a property-level lookup. |
+| P3089DL | Active mortgage share in the combined 30–59 and 60–89 days-past-due categories at quarter end. | FHFA combines these categories in P3089DL; label as 30–89 DPD, not fixed-horizon default probability. |
+| P90DL | Active mortgage share reported 90, 120, 150 or 180 days past due at quarter end. | Keep the publisher's denominator and status definition. |
+| PFORECL | Active mortgage share in foreclosure, bankruptcy or deed-in-lieu status. | A distinct performance category. |
+| PFORB | Active mortgage share reported in forbearance. | Published from 2019Q4; prior blank cells mean unavailable, not zero. |
+| Suppression | FHFA suppresses small state cells with fewer than three loan records. | 68 source flags remain separate from blank values; 17 PFORB flags overlap its pre-2019Q4 unavailable period. |
+| Preliminary periods | The latest two quarters are preliminary due to credit-bureau reporting lag. | 2026Q1 and 2026Q2 may be revised. |
+| History limitation | Seriously past-due status may be undercounted from 2006 to 2012 due to credit-history purging. | Do not attribute all period movement to borrower behavior. |
+| Use boundary | Aggregate 5% NMDB sample; use as state-level portfolio context and trend comparison. | Do not train D01, infer individual borrower PD, or join to Freddie/NSMO loans. |
+| Source | FHFA NMDB mortgage-performance statistics — States. | https://www.fhfa.gov/data/nmdb |
+## FHFA HPI definitions
+
+20 dòng đầu · tải tệp để xem toàn bộ
+
+| Topic | Definition / use | Source note |
+|---|---|---|
+| Index | FHFA All-Transactions House Price Index for states and DC; repeat-sales index using sales prices and appraisal data. | This is an index, not a median dollar house price or property-level valuation. |
+| Frequency | Quarterly; latest row in this snapshot is 2026Q2. | Current two-quarter file is a downloaded snapshot and may be revised in future releases. |
+| Seasonal adjustment | Not seasonally adjusted (NSA). | Compare consistent quarters or calculate year-over-year changes to reduce seasonal effects. |
+| Base | 1980Q1=100. | Index points are relative to the base period; do not read as dollars or percent change. |
+| Coverage | 50 states plus District of Columbia, 1975Q1–2026Q2. | One row per state/DC and quarter; no loan, borrower or property identifiers. |
+| Credit-risk use | Aggregate housing-market context for portfolio or cohort review when geography and denominator align. | Do not treat as an individual collateral value, LTV, borrower predictor or observed loan outcome. |
+| Point-in-time boundary | Current historical series does not preserve prior publication vintages. | Do not use as-of model feature until release availability, revisions and observation lag are handled. |
+| Source data | https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv | FHFA HPI datasets, dictionary and downloadable-file specification. |

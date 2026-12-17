@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-17",
+  "requirement": "P4.10",
+  "status": "PASS",
+  "scope": "Research software only",
+  "history": [
+    "draft",
+    "reviewed"
+  ],
+  "current_evidence": true,
+  "expired": false,
+  "study_types": [
+    "scenario",
+    "ecl",
+    "tail"
+  ],
+  "browser": [
+    "revision 2 JSON and Excel matched",
+    "reset cleared link",
+    "revision 1 HTTP 400"
+  ],
+  "excel_version": "16.0",
+  "excel_cases": [
+    "baseline-rebuild",
+    "note",
+    "scenario-1",
+    "scenario-2",
+    "scenario-3",
+    "scenario-4"
+  ],
+  "cells_checked": 174,
+  "failures": 0,
+  "read_only": true,
+  "database_unchanged": true,
+  "signatures": "Synthetic Ed25519 role keys, wrong reviewer rejected",
+  "human_approval": false
+}

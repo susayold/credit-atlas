@@ -14,7 +14,7 @@ def test_project_register_exposes_the_source_and_plan_inventory():
     assert len(result["datasets"]) == 30
     assert len(result["method_cards"]) == 15
     assert len(result["capabilities"]) == 50
-    assert result["progress"]["completed"] == 26
+    assert result["progress"]["completed"] == 27
     assert result["source_group_disposition_summary"] == {
         "groups": 5,
         "private_source_or_input_present": 1,

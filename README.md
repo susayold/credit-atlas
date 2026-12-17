@@ -2,11 +2,8 @@
 
 Current review (16 October 2026): [Vietnamese project assessment and next plan](docs/PROJECT_REVIEW_AND_NEXT_PLAN_2026-10-16_VI.md).
 Implementation progress (17 October): [N01–N03 register work](docs/IMPLEMENTATION_LOG_2026-10-17_VI.md); the local app adds a progress, data, and methods registry view.
-The five-workspace ledger has 26/50 requirements accepted within their recorded
-scope. D01 R2/R3 remain data-gated. The review verifies 138 completion-evidence
-hash references and distinguishes existing observations, benchmark models,
-imputation and declared scenarios. Current public app/vendor regression:
-1,670 passed and 196 explicitly skipped private-data/machine-local tests.
+The five-workspace ledger has 27/50 requirements accepted within their recorded
+scope. D01 R2/R3 remain data-gated. See the [finance review acceptance](docs/P4_FINANCE_REVIEW_ACCEPTANCE_VI.md) for the December update.
 
 SEC issuer workspaces now include a **Corporate memo** tab with structured
 analyst sections, immutable server-derived filing/trend evidence and private

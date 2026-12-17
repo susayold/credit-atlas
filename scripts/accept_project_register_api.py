@@ -121,16 +121,16 @@ def main() -> int:
             ]
             assert "World Omni" in method_by_id["structured-abs-surveillance"]["source_linkage_note"]
             progress = data["progress"]
-            assert (progress["completed"], progress["requirements"], progress["fraction"]) == (26, 50, 0.52)
+            assert (progress["completed"], progress["requirements"], progress["fraction"]) == (27, 50, 0.54)
             domain_counts = {row["id"]: f"{row['completed']}/{row['requirements']}" for row in progress["domains"]}
-            assert domain_counts == {"P1": "6/10", "P2": "9/10", "P3": "8/10", "P4": "3/10", "P5": "0/10"}
+            assert domain_counts == {"P1": "6/10", "P2": "9/10", "P3": "8/10", "P4": "4/10", "P5": "0/10"}
             gates = [[row["id"], row["status"]] for row in progress["d01_release_gates"]]
             assert gates == [["R0", "Partial"], ["R1", "Accepted with scope"], ["R2", "Open"], ["R3", "Open"], ["R4", "Partial"]]
             checks.extend((
                 "GET /api/project-register: 200; 30 dataset groups, 129 source records, 15 method cards, 50 capabilities; 10 FRED/ALFRED + direct BLS UNRATE, 2 FHFA HPI and 4 Treasury partitions bound to source groups",
                 "All 15 method cards have repository evidence paths; source-to-method lineage is reciprocal across 50 links and 33 source rows",
                 "LendingClub card exposes three existing evidence documents; structured ABS scope excludes World Omni from the 103-period finding",
-                "Progress reconciles to authoritative ledger: 26/50 (52%); P1 6/10, P2 9/10, P3 8/10, P4 3/10, P5 0/10",
+                "Progress reconciles to authoritative ledger: 27/50 (54%); P1 6/10, P2 9/10, P3 8/10, P4 4/10, P5 0/10",
                 "D01 R0-R4 statuses match the project register",
             ))
 
@@ -187,7 +187,7 @@ def main() -> int:
                 "scope": "Actual server handler, project-register API, reciprocal method/source lineage, evidence paths, and served static assets with an empty mortgage-run catalog. Browser visual/render acceptance is not claimed.",
                 "checks": len(checks),
                 "check_details": checks,
-                "api_summary": {"datasets": 30, "source_records": 129, "method_cards": 15, "method_cards_with_source_lineage": 15, "method_source_links": 50, "source_records_with_method_links": 33, "capabilities": 50, "completed": 26, "requirements": 50, "fraction": 0.52, "domain_counts": domain_counts, "d01_gates": gates},
+                "api_summary": {"datasets": 30, "source_records": 129, "method_cards": 15, "method_cards_with_source_lineage": 15, "method_source_links": 50, "source_records_with_method_links": 33, "capabilities": 50, "completed": 27, "requirements": 50, "fraction": 0.54, "domain_counts": domain_counts, "d01_gates": gates},
                 "empty_run_catalog": True,
                 "private_data_loaded": False,
                 "raw_rows_or_credentials_in_receipt": False,

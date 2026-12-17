@@ -2458,8 +2458,21 @@
       "required_outputs": "Review revisions, evidence freshness/expiry và finance workbook.",
       "acceptance": "Reviewed không là human-authenticated sign-off; Excel notes không ghi ngược app; source values không bị sửa bởi memo.",
       "next": "Thêm authenticated reviewer roles và formal review policy.",
-      "full_completion_proven": false,
-      "completion_evidence": [],
+      "full_completion_proven": true,
+      "completion_evidence": [
+        {
+          "checkpoint": "p4-finance-review-research-workflow",
+          "document": "docs/P4_FINANCE_REVIEW_ACCEPTANCE_VI.md",
+          "scope": "Versioned private research review, evidence freshness, JSON and native Excel reconciliation. Test keys only. No human approval.",
+          "plan_sha256": "200cde437db79b275336ecba4acbfe2e6e9cacfbca24e40e5f71c4842b06bb93",
+          "evidence_sha256": {
+            "docs/P4_FINANCE_REVIEW_ACCEPTANCE_VI.md": "5ac553cbcdbaab05410178f19b83297fc5d5953c74462c99316c6ec0714f9471",
+            "docs/data/p4-finance-qa-2026-12-17.json": "3363ab244fadadfde63d9609329b8efe6c873e42785605edf16bb640b1402851",
+            "docs/FINANCE_REVIEW_SIGNATURES.md": "357d44d8ad869fd0322bacae91d7cd26921757e2323fe0dbea29453f31ffab1c"
+          },
+          "full_completion_proven": true
+        }
+      ],
       "partial_delivery_evidence": [
         {
           "as_of": "2026-10-11",

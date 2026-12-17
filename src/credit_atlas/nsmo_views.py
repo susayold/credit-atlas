@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -327,11 +328,28 @@ class NsmoViews:
         for quarter in quarters:
             counts = quarter["status_counts_unweighted"]
             weights = quarter["status_weight_sums_descriptive_only"]
-            if set(counts) - allowed_codes or sum(int(value) for value in counts.values()) != rows:
+            if (not isinstance(counts, dict) or set(counts) - allowed_codes
+                    or any(type(v) is not int or v < 0 for v in counts.values())
+                    or sum(counts.values()) != rows):
                 raise ValueError("NSMO quarter status counts do not reconcile to the source sample")
+            # The audit rounds each status sum and the full sample independently to cents.
+            total_weight = audit["analysis_weight"]["sum"]
+            if (not isinstance(weights, dict) or set(weights) - set(counts)
+                    or any(type(v) not in (float, int) or not math.isfinite(v) or v < 0
+                           for v in [total_weight, *weights.values()])
+                    or any(weights[k] > 0 and not counts[k] for k in weights)
+                    or abs(math.fsum(weights.values()) - total_weight) >
+                    0.005 * (len(weights) + 1) + 1e-7):
+                raise ValueError("NSMO quarterly weights do not reconcile to the source sample")
+            observed = {"C", *"123456789"}
+            denominator = {
+                "rows": sum(counts.get(code, 0) for code in observed),
+                "available_weight": round(math.fsum(weights.get(code, 0) for code in observed), 2),
+            }
             public_quarters.append({
                 "quarter_end": quarter["quarter_end"],
-                "status_counts": {code: int(value) for code, value in counts.items()},
+                "status_counts": dict(counts),
+                "observed_denominator": denominator,
                 "status_weight_sums_descriptive_only": {
                     code: float(value) for code, value in weights.items()
                 },

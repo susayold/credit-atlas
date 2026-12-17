@@ -1,0 +1,30 @@
+name: Public research checks
+on:
+  push:
+    branches: [main, integration/atlas-verification-1217]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip check
+      - run: python -m playwright install --with-deps chromium
+      - name: Validate inventory against public checkout
+        run: |
+          python scripts/build_public_file_manifest.py
+          git diff --exit-code -- PUBLIC_FILE_MANIFEST.json
+      - name: Run application and vendored research tests
+        run: python -m pytest -q --tb=short tests vendor/credit_risk_strategy_lab/tests

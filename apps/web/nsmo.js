@@ -38,9 +38,15 @@ function render(profile){
     const weighted=selected.status_weight_sums_descriptive_only||{};
     const knownRows=perf.status_codes.reduce((sum,s)=>sum+(isObservedState(s.code)?Number(getCounts(selected)[s.code]||0):0),0);
     const knownWeight=perf.status_codes.reduce((sum,s)=>sum+(isObservedState(s.code)?Number(weighted[s.code]||0):0),0);
+    const verified=selected.observed_denominator;
+    if(!verified || verified.rows!==knownRows || Math.abs(verified.available_weight-knownWeight)>1e-6){
+      $('quarter-table').replaceChildren();
+      $('quarter-state-meta').textContent='Quarterly denominators could not be reconciled. Refresh the data service.';
+      return;
+    }
     const rows=perf.status_codes.map(s=>{
       const count=Number(getCounts(selected)[s.code]||0),weight=Number(weighted[s.code]||0),observed=isObservedState(s.code);
-      return [s.code,s.label,n(count),pct(count/sampleTotal),observed&&knownRows>0?pct(count/knownRows):'—',dec(weight),observed&&knownWeight>0?pct(weight/knownWeight):'—'];
+      return [s.code,s.label,n(count),pct(count/sampleTotal),observed&&knownRows>0?pct(count/knownRows):'—',Object.hasOwn(weighted,s.code)?dec(weight):'—',observed&&Object.hasOwn(weighted,s.code)&&knownWeight>0?pct(weight/knownWeight):'—'];
     });
     $('quarter-state-meta').textContent=`${selected.quarter_end} · Observed-state denominator C–9: ${n(knownRows)} of ${n(sampleTotal)} PUF rows. Available Analysis_Weight denominator on those states: ${dec(knownWeight)}. Weighted shares are descriptive only; non-observation codes remain outside both state-share denominators.`;
     const container=$('quarter-table');container.replaceChildren(table(['Code','Codebook category',{label:'Rows',number:true},{label:'Share of full PUF sample',number:true},{label:'Share of observed C–9 rows',number:true},{label:'Analysis-weight total · descriptive',number:true},{label:'Share of available weight in C–9 · descriptive',number:true}],rows,[2,3,4,5,6]));

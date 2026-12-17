@@ -53,3 +53,17 @@ def test_july_chargeoff_and_june_dpd_exceptions_remain_source_linked():
 def test_release_has_no_filter_contract_yet():
     with pytest.raises(ValueError, match="accepts no filters"):
         report(ROOT, {"deal_id": "NISSAN-2024-B"})
+
+
+def test_receipt_accepts_only_exact_or_git_normalized_release(tmp_path):
+    import hashlib
+    from credit_atlas.absee_surveillance import _matches_release_text
+    source = tmp_path / "ledger.csv"
+    raw = b"deal,amount\r\nA,15\r\n"
+    expected = hashlib.sha256(raw).hexdigest()
+    for content in (raw, raw.replace(b"\r\n", b"\n")):
+        source.write_bytes(content)
+        assert _matches_release_text(source, expected)
+    for content in (b"deal,amount\r\nA,15\n", b"deal,amount\nA,16\n", raw[:-2]):
+        source.write_bytes(content)
+        assert not _matches_release_text(source, expected)

@@ -25,7 +25,7 @@ def identifier(value):
 class CorporateMemos:
     def __init__(self,service):
         self.service=service
-        path=None if service.ephemeral_state else service.root/'artifacts/private/corporate-memos.sqlite3'
+        path=None if getattr(service, "ephemeral_state", False) else service.root/'artifacts/private/corporate-memos.sqlite3'
         self._db=SQLiteRuntimeState(path,"corporate-memos")
         self.path=self._db.path
         with self.connect() as db:

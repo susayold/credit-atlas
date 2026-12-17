@@ -19,9 +19,14 @@ def _read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _sha256(path: Path) -> str:
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+def _matches_release_text(path: Path, expected: str) -> bool:
+    """Verify exact bytes or recover a uniform CRLF original from a Git LF checkout."""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() == expected:
+        return True
+    if b"\r" in raw or b"\n" not in raw or b"\0" in raw:
+        return False
+    return hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest() == expected
 
 
 def _within(root: Path, relative: str) -> Path:
@@ -44,9 +49,9 @@ def report(root: Path, query: dict | None = None) -> dict:
     receipt = _read_json(receipt_path)
     if contracts_doc.get("release_id") != EXPECTED_RELEASE or receipt.get("release_id") != EXPECTED_RELEASE:
         raise ValueError("Unexpected ABS surveillance release identifier")
-    if receipt.get("status") != "PASS" or receipt.get("contracts_sha256") != _sha256(contracts_path):
+    if receipt.get("status") != "PASS" or not _matches_release_text(contracts_path, receipt.get("contracts_sha256")):
         raise ValueError("ABS surveillance contract receipt failed integrity check")
-    if receipt.get("csv_sha256") != _sha256(csv_path):
+    if not _matches_release_text(csv_path, receipt.get("csv_sha256")):
         raise ValueError("ABS surveillance ledger receipt failed integrity check")
     if receipt.get("loan_level_rows_published") is not False or receipt.get("forecast_or_imputation_used") is not False:
         raise ValueError("ABS surveillance release visibility/method controls changed")
@@ -54,9 +59,9 @@ def report(root: Path, query: dict | None = None) -> dict:
     for deal_id, source in receipt.get("source_receipts", {}).items():
         source_path = _within(root, "docs/data/" + source["source_csv"])
         source_receipt_path = _within(root, "docs/data/" + source["source_receipt"])
-        if _sha256(source_path) != source.get("source_csv_sha256"):
+        if not _matches_release_text(source_path, source.get("source_csv_sha256")):
             raise ValueError(f"ABS surveillance source CSV changed for {deal_id}")
-        if _sha256(source_receipt_path) != source.get("source_receipt_sha256"):
+        if not _matches_release_text(source_receipt_path, source.get("source_receipt_sha256")):
             raise ValueError(f"ABS surveillance source receipt changed for {deal_id}")
 
     with csv_path.open(encoding="utf-8-sig", newline="") as stream:

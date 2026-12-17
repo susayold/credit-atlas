@@ -801,3 +801,33 @@ def test_nsmo_profile_http_and_standalone_page(tmp_path):
         server.shutdown()
         server.server_close()
         worker.join(timeout=5)
+
+
+def test_nsmo_observed_denominator_excludes_pre_open_and_keeps_adverse(tmp_path):
+    _workspace(tmp_path)
+    audit = tmp_path / "artifacts/private/nsmo-puf-20261015/data-audit.json"
+    payload = json.loads(audit.read_text())
+    quarter = payload["performance"]["quarterly_counts"][1]
+    quarter["status_counts_unweighted"] = {"7": 1, "9": 1}
+    quarter["status_weight_sums_descriptive_only"] = {"7": 10, "9": 20}
+    audit.write_text(json.dumps(payload))
+    first, last = NsmoViews(tmp_path).report()["performance"]["quarterly_counts"]
+    assert first["observed_denominator"] == {"rows": 1, "available_weight": 20}
+    assert last["observed_denominator"] == {"rows": 2, "available_weight": 30}
+
+
+@pytest.mark.parametrize("counts,weights", [
+    ({"P": -1, "C": 3}, {"C": 30}), ({"P": 1.2, "C": 1}, {"C": 30}),
+    ({"P": 1, "C": 1}, {"C": -2, "P": 32}), ({"P": 1, "C": 1}, {"1": 30}),
+    ({"P": 1, "C": 1}, {"P": 10, "C": 10}),
+])
+def test_nsmo_rejects_inconsistent_quarterly_distribution(tmp_path, counts, weights):
+    _workspace(tmp_path)
+    audit = tmp_path / "artifacts/private/nsmo-puf-20261015/data-audit.json"
+    payload = json.loads(audit.read_text())
+    quarter = payload["performance"]["quarterly_counts"][0]
+    quarter["status_counts_unweighted"] = counts
+    quarter["status_weight_sums_descriptive_only"] = weights
+    audit.write_text(json.dumps(payload))
+    with pytest.raises(ValueError, match="do not reconcile"):
+        NsmoViews(tmp_path).report()

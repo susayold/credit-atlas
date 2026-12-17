@@ -17,7 +17,7 @@ def encoded(value):
 class MonitorReviews:
     def __init__(self, service):
         self.service = service
-        path = None if service.ephemeral_state else service.root / 'artifacts/private/monitor-reviews.sqlite3'
+        path = None if getattr(service, "ephemeral_state", False) else service.root / 'artifacts/private/monitor-reviews.sqlite3'
         self._db = SQLiteRuntimeState(path, "monitor-reviews")
         self.path = self._db.path
         with self.connect() as db:

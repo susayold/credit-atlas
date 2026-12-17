@@ -62,6 +62,8 @@ def run(case):
 
 def test_matching_is_private_and_does_not_approve(case):
     result = run(case)
+    assert not result["overlap_review_required"]
+    assert not result["obligation_uniqueness_verified"]
     assert result["matched_lines"] == dict.fromkeys(GROUPS, 1)
     assessment = result["assessment"]
     assert assessment["baseline"]["total_dti_fraction"]["decimal50"] == "0.26"
@@ -158,3 +160,47 @@ def test_pinned_digest_and_no_duplicate_review_keys(case):
     raw = b'{"context":1,"context":2}'
     with pytest.raises(ValueError, match="duplicate"):
         reconcile(p, raw, hashlib.sha256(raw).hexdigest(), d)
+
+
+@pytest.mark.parametrize(
+    ("amount", "period", "expected"),
+    [
+        ("6000", "annual", True),
+        ("1500", "quarterly", True),
+        ("500", "monthly", True),
+        ("6000.01", "annual", False),
+    ],
+)
+def test_different_ids_across_documents_keep_both_obligations(
+    case, amount, period, expected
+):
+    from credit_atlas.affordability import assess
+
+    payload, review, docs = case
+    docs["contract"] = b"second synthetic document"
+    review["documents"]["contract"] = {
+        **review["documents"]["statement"],
+        "sha256": hashlib.sha256(docs["contract"]).hexdigest(),
+    }
+    group = "proposed_payments"
+    for row in (payload[group][0], review["groups"][group]["lines"][group]):
+        row.update(evidence_ref="contract", amount=amount, period=period)
+    original = assess(payload)
+    result = run(case)
+    assert result["assessment"] == original
+    assert result["overlap_review_required"] is expected
+    assert not result["obligation_uniqueness_verified"]
+    assert result["cross_document_amount_matches"] == (
+        [
+            [
+                {
+                    "group": "debt_payments",
+                    "ref": "debt_payments",
+                    "document": "statement",
+                },
+                {"group": group, "ref": group, "document": "contract"},
+            ]
+        ]
+        if expected
+        else []
+    )

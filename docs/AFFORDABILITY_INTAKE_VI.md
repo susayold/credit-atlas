@@ -60,3 +60,17 @@ Hàm Python riêng tư `credit_atlas.affordability_review.reconcile(payload, reg
 Sổ phải khớp phạm vi hộ, ngày, tiền tệ và danh mục từng nhóm. Cả nhóm không có dòng vẫn cần chứng từ bao phủ. Hai mã người lập và rà soát phải khác nhau. Kiểm tra thời điểm có chứng từ, ngày rà soát, hiệu lực, số tiền gốc và chu kỳ trước khi trả kết quả. Mỗi locator trỏ đến một trường trên chứng từ. Việc đổi tên tệp không cho phép dùng lại cùng trường. Mã dòng tiền do người rà soát đối chiếu xuyên chứng từ. Một nguồn lương có thể có hai trường trước và sau khấu trừ. Chi phí và các khoản nợ hiện hữu hoặc đề xuất dùng chung danh mục mã nghĩa vụ.
 
 REGISTER_MATCHED chỉ ghi nhận sự nhất quán với sổ được cung cấp. Người rà soát vẫn phải đọc chứng từ, xác thực danh tính và đánh giá đủ nguồn. Nếu một nghĩa vụ được gán hai mã khác nhau trên hai chứng từ khác nhau, bước này có thể bỏ sót. Kết quả vẫn giữ income_verification_qualified bằng false và không phát sinh quyết định tín dụng.
+
+## Các dòng có số tiền tương đương trên chứng từ khác nhau
+
+Sau khi đối chiếu sổ, xem thêm trường `cross_document_amount_matches`.
+Các nghĩa vụ có số tiền dương bằng nhau sau quy đổi tháng theo phân số
+chính xác và xuất hiện trên ít nhất hai chứng từ có mã băm khác nhau
+được xếp chung để kiểm tra. Ví dụ 500 mỗi tháng và 6.000 mỗi năm.
+So khớp cả chi phí thường xuyên, nợ hiện tại và khoản trả đề xuất.
+
+Khi `overlap_review_required` là true, đối chiếu hợp đồng, chủ nợ, ngày
+đến hạn và mục đích trước khi sửa sổ. Hai hợp đồng khác nhau có thể có cùng
+số tiền. Cả hai dòng vẫn tham gia phép tính. Không có cảnh báo vẫn có thể
+bỏ sót khoản biến động, bị chia nhỏ hoặc có cùng chứng từ. Trường
+`obligation_uniqueness_verified` luôn là false.

@@ -4,7 +4,7 @@ import hashlib
 import json
 from datetime import date
 
-from .affordability import GROUPS, ID, assess
+from .affordability import FACTORS, GROUPS, ID, assess, number
 
 CONTEXT = ("case_ref", "scope", "scope_ref", "members", "as_of", "currency")
 COSTS = {"recurring_expenses", "debt_payments", "proposed_payments"}
@@ -99,6 +99,7 @@ def reconcile(payload, register_bytes, pinned_sha256, documents):
     )
     physical = set()
     economic = set()
+    obligation_groups = {}
     used = set()
     counts = {}
     for group in GROUPS:
@@ -158,10 +159,25 @@ def reconcile(payload, register_bytes, pinned_sha256, documents):
             _require(flow not in economic, "duplicate economic flow")
             physical.add(source_cell)
             economic.add(flow)
+            if group in COSTS:
+                monthly = number(item["amount"]) * FACTORS[item["period"]]
+                if monthly > 0:
+                    obligation_groups.setdefault(monthly, []).append(
+                        {"group": group, "ref": ref, "document": key}
+                    )
     _require(used == set(files), "unlinked document")
+    # Equal monthly amounts are a review cue only. Never deduct a line automatically.
+    candidates = [
+        lines
+        for lines in obligation_groups.values()
+        if len({hashes[line["document"]] for line in lines}) > 1
+    ]
     return {
         "visibility": "private",
         "status": "REGISTER_MATCHED",
+        "cross_document_amount_matches": candidates,
+        "overlap_review_required": bool(candidates),
+        "obligation_uniqueness_verified": False,
         "review_sha256": pinned_sha256,
         "matched_lines": counts,
         "unique_documents": len(set(hashes.values())),

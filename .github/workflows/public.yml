@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   public:
-    runs-on: ubuntu-24.04
+    runs-on: windows-2025
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -21,10 +21,14 @@ jobs:
           cache-dependency-path: requirements-lock.txt
       - run: python -m pip install -r requirements-lock.txt
       - run: python -m pip check
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install chromium
       - name: Validate inventory against public checkout
         run: |
           python scripts/build_public_file_manifest.py
           git diff --exit-code -- PUBLIC_FILE_MANIFEST.json
       - name: Run application and vendored research tests
-        run: python -m pytest -q --tb=short tests vendor/credit_risk_strategy_lab/tests
+        run: |
+          $env:PYTHONPATH = "$PWD\vendor\credit_risk_strategy_lab\src;$PWD\src"
+          $scratch = Join-Path $env:RUNNER_TEMP 'atlas-synthetic-tests'
+          if ([IO.Path]::GetPathRoot($scratch) -ne 'D:\') { throw 'Atlas requires D: test storage' }
+          python -m pytest -q --tb=short --basetemp "$scratch" tests vendor/credit_risk_strategy_lab/tests

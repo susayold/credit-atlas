@@ -1,18 +1,120 @@
 """Pinned BoC-BoE debt-in-default amounts and revision diagnostics."""
 
 import argparse
-from statistics import median
-from collections import defaultdict
-from decimal import Decimal
 import hashlib
 import json
-from pathlib import Path
 import re
+from collections import defaultdict
+from decimal import Decimal
+from pathlib import Path
+from statistics import median
 
 EDITIONS = {
     2025: "0d72824538b1e11a36ab4a768f9f07508a4d4d57abb0a7ac963d6b08f95cf8e8",
     2026: "a73b394ef40d19390cde5ba87dcf66c19741a71e51728dc5ae57dca098aca49d",
 }
+
+
+CREDITORS = (
+    "IMF",
+    "IBRD",
+    "IDA",
+    "IADB",
+    "PARIS_CLUB",
+    "CHINA",
+    "OTHER_OFFICIAL_CREDITORS",
+    "PRIVATE_CREDITORS",
+    "FC_BANK_LOANS",
+    "FC_BONDS",
+    "LC_DEBT",
+)
+
+
+def component_bridge(rows):
+    """Decompose the published WORLD gap without attributing a residual to any creditor."""
+    periods = defaultdict(list)
+    for row in rows.values():
+        if not row["world"]:
+            periods[row["year"]].append(row)
+    result = []
+    for coverage in annual(rows):
+        year = coverage["year"]
+        world = rows[f"WORLD_{year}"]
+        group = periods[year]
+        if coverage["unallocated_difference"] is None or not world["creditors"]:
+            result.append({"year": year, "status": "not_comparable"})
+            continue
+        world_sum = sum(map(Decimal, world["creditors"].values()))
+        country_sums = defaultdict(Decimal)
+        counts = defaultdict(int)
+        excluded = Decimal(0)
+        discrepancies = []
+        unmatched = []
+        aligned = Decimal(0)
+        for row in sorted(group, key=lambda r: r["code"]):
+            items = row["creditors"]
+            for key, value in items.items():
+                country_sums[key] += Decimal(value)
+                counts[key] += 1
+            subtotal = sum(map(Decimal, items.values()), Decimal(0))
+            if row["status"] != "reported":
+                excluded += subtotal
+                if items:
+                    unmatched.append(
+                        {
+                            "code": row["code"],
+                            "total_status": row["status"],
+                            "observed_components": items,
+                            "subtotal": str(subtotal),
+                        }
+                    )
+                continue
+            delta = subtotal - Decimal(row["raw"])
+            aligned += delta
+            if delta or not items:
+                discrepancies.append(
+                    {
+                        "code": row["code"],
+                        "total": row["raw"],
+                        "observed_components": items,
+                        "observed_subtotal": str(subtotal) if items else None,
+                        "contribution": str(delta),
+                    }
+                )
+        terms = {
+            "world_less_observed_components": Decimal(world["raw"]) - world_sum,
+            "world_components_less_all_country_components": world_sum
+            - sum(country_sums.values()),
+            "components_outside_country_total_scope": excluded,
+            "in_scope_components_less_country_totals": aligned,
+        }
+        gap = Decimal(coverage["unallocated_difference"])
+        if sum(terms.values()) != gap:
+            raise ValueError("Component bridge does not reconcile")
+        fields = {}
+        for key in CREDITORS:
+            global_value = world["creditors"].get(key)
+            value = country_sums.get(key)
+            fields[key] = {
+                "world": global_value,
+                "country_observations": counts[key],
+                "observed_subtotal": str(value) if value is not None else None,
+                "difference": str(Decimal(global_value) - value)
+                if global_value is not None and value is not None
+                else None,
+            }
+        result.append(
+            {
+                "year": year,
+                "status": "arithmetic_reconciled",
+                "world_gap": str(gap),
+                "terms": {k: str(v) for k, v in terms.items()},
+                "creditor_coverage": fields,
+                "country_exceptions": discrepancies,
+                "excluded_totals": unmatched,
+            }
+        )
+    return result
 
 
 def project(payload, edition):
@@ -39,7 +141,19 @@ def project(payload, edition):
                 or year >= edition
             ):
                 raise ValueError("Unexpected annual amount")
+        creditors = {}
+        for key in CREDITORS:
+            name = f"DEBT_{key}_{edition}"
+            if name in row:
+                value = row[name]["v"]
+                if (
+                    not re.fullmatch(r"-?[0-9]{1,12}(?:\.[0-9]{1,6})?", value)
+                    or year >= edition
+                ):
+                    raise ValueError("Unexpected creditor observation")
+                creditors[key] = value
         result[row["k"]] = {
+            "creditors": creditors,
             "code": m[1],
             "year": year,
             "name": row["DEBT_COUNTRY"]["v"],
@@ -232,6 +346,11 @@ def report(directory, code, gni_drop_bps):
             "scenario": "Hold external debt fixed, reduce GNI denominator only. No default response estimated.",
         },
         "annual_coverage": {str(y): annual(r) for y, r in vintages.items()},
+        "component_reconciliation": {
+            "scope": "Observed creditor entries only. Domestic fiscal arrears, aggregates and rates excluded.",
+            "interpretation": "Arithmetic decomposition only. Missing entries remain unknown. No correction or causal allocation.",
+            "editions": {str(y): component_bridge(r) for y, r in vintages.items()},
+        },
         "first_publication_verified": False,
         "borrower_default_label": None,
         "model_qualified": False,

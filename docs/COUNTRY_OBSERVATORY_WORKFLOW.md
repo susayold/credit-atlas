@@ -155,3 +155,34 @@ uses other reporting WDI economies, excluding the selected code. A 500 bp
 GNI drop holds external debt fixed. This is denominator sensitivity only.
 No default probability, historical classification, first-publication
 timestamp or macroeconomic response is estimated. P4.09 remains open.
+
+## Creditor component reconciliation
+
+The same CLI now returns component_reconciliation for both pinned editions.
+For each reference year, compare the global total with the sum of published
+nonnegative country totals. Keep four signed terms, in USD millions.
+
+1. World total less the sum of observed world creditor components.
+2. Observed world components less all observed country components.
+3. Components from countries with an absent or negative total, excluded from
+   the country-total comparison.
+4. Observed components less reported total for each remaining country.
+
+Their sum must equal the original difference. Each creditor keeps its observed
+count. A missing field is not a reported zero. A country with no components
+has a null observed subtotal. Its full reported amount enters the residual
+with a negative sign. The [BoC–BoE methodology](https://www.bankofcanada.ca/wp-content/uploads/2023/07/tr124.pdf)
+distinguishes domestic arrears from the total. Fiscal arrears, duplicated totals,
+ratios, counts and regional aggregates are excluded from the component sum.
+This decomposition does not assume the components are exhaustive or disjoint.
+
+In the [2026 release](https://www.bankofcanada.ca/valet/observations/group/DEBT_2026/json),
+the 2025 world row gives 437,196.80 versus 437,190.80 across country totals.
+The first two terms are +0.01 and −0.01, and the third is zero. Niger is
+the sole country exception. Its IDA, Paris Club, China and other official
+creditor entries are 6, 11, 11 and 22, together 50 against the published
+44. This isolates the arithmetic difference. It does not identify which
+figure should change. The 2024 reference year has a 241.99 difference,
+including 242 on Haiti and a net −0.01 on other country rows.
+Keep the source totals for both years. Publication timing and the response
+of default to a macroeconomic shock remain separate open questions.

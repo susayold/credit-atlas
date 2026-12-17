@@ -1,6 +1,6 @@
 {
-  "files": 1339,
-  "bytes": 35708770,
+  "files": 1342,
+  "bytes": 35716069,
   "hash_basis": "SHA-256 of Git-normalized LF text; binary files hashed as-is",
   "excluded_private_data": true,
   "sha256": {
@@ -206,6 +206,7 @@
     "docs/P4_ACCEPTANCE_AUDIT_VI.md": "6f14a8b4c886c998e6065130e693b79d28cc111242005046f40e7e4d44f5117c",
     "docs/P4_INTAKE_CONCENTRATION_ACCEPTANCE_VI.md": "63fb4c99b7655ed60b4ec1cb6ed8d1bcb8b16216e4541f98038bf35fcf3e9286",
     "docs/P4_MOVEMENT_BRIDGE_ACCEPTANCE_VI.md": "6e883b7e70ce53d7c7a9dce8cf98c54e7c7f0fda1672f13fc0d2116acb532339",
+    "docs/P5_DATED_BOND_VI.md": "c67c743d6b00b5e378c52e1ed2b9355a017f48aa8ae47093a0232d5e2ff5506a",
     "docs/PLAN_FIVE_WORKSPACES.md": "e3673bf69559fc1c90f78e2d98a5681009459957f8e7e1d62f67334b7f993c01",
     "docs/PLAN_KPI_ANALYTICS_NEXT_VI.md": "2abecf754adb91c17c388fd3eabfabd1f7f43b4ed39b92685b8879eff993b434",
     "docs/PLAN_MODULE_01.md": "17ef33b08f727140ee94f2767c38d50ce99a130543e8526ba03d321723d0a7cb",
@@ -858,6 +859,7 @@
     "src/credit_atlas/country_audit.py": "3b0d2d71b75e462439fb527dc569c84b791fad69a1206baab91ef4a01206917e",
     "src/credit_atlas/country_observatory.py": "8e406212c838ce29aeed68aeae8dd8d3a7db2233e88a032d386417eecb79828e",
     "src/credit_atlas/country_views.py": "b0ac4bc4d41e129fbf7b47e547508eda3537ce53d8e53766ec7fbebe1cbbb371",
+    "src/credit_atlas/dated_bond.py": "23f90a1c4907074849fda2f1d821e6f923ff64c90033cda40cd9d0c27e8b70c7",
     "src/credit_atlas/drive_storage.py": "060efbc46c7a840cd063717d2900c6569dc0dc23a7a3cb4752a5d7a40c60e2f1",
     "src/credit_atlas/dti_mask_audit.py": "9d17972031313a1f232069d94bd4c049389d679d940ba6d8b4667fa47b75571a",
     "src/credit_atlas/episode_followup.py": "f6d6ca92e7fcf9d627a9f920d35d9ca6f0cfa6c3fd14ec19594fbd043e73f1a6",
@@ -1022,6 +1024,7 @@
     "tests/test_country_observatory.py": "e8aefe2111f2c6939db755d39e15534d60c1c047588d41fc26de32317f05f632",
     "tests/test_country_views.py": "613a1d0209901e32233e929c266d6a40ad71e2a3f2299822875434007890b926",
     "tests/test_d02_data_reference_workbook.py": "c5d837a6274130775d52aa700a2c34d1b1987de0d8970199483db650a3f6ad00",
+    "tests/test_dated_bond.py": "06bf50378315cfa7986d6eeb3ef3c5711fae0c558cdbfe4a0e469c4030412d97",
     "tests/test_drive_storage.py": "095f5c028b9dbfe9237b145534f55a48d27c9e88d6ebb03b959e637a6fe06aec",
     "tests/test_dti_mask_audit.py": "b19cca96529138dedd8f39ba42694232685458aac8f72215c06b321c99111423",
     "tests/test_episode_followup.py": "f510bb5ebf05b2b53cbeb2d3032d6cddeaf0828342a96b7bac07356c0923744a",

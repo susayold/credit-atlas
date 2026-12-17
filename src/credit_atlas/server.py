@@ -1233,7 +1233,7 @@ def handler_for(service: ResearchService, web_root: Path | None = None, *, nsmo_
                 self.send(403, {"error": "Same-origin local research client required"})
                 return
             try:
-                if self.path not in {"/api/position-book", "/api/findings", "/api/corporate-memos", "/api/sec-workbook", "/api/sec-debt-workbook", "/api/monitor-reviews", "/api/kpi-workbook", "/api/portfolio-reviews", "/api/exposure-excel-import", "/api/retail-policies", "/api/retail-subgroups", "/api/affordability-assess", "/api/affordability-report", "/api/affordability-excel-import"}:
+                if self.path not in {"/api/collateral-projection", "/api/position-book", "/api/findings", "/api/corporate-memos", "/api/sec-workbook", "/api/sec-debt-workbook", "/api/monitor-reviews", "/api/kpi-workbook", "/api/portfolio-reviews", "/api/exposure-excel-import", "/api/retail-policies", "/api/retail-subgroups", "/api/affordability-assess", "/api/affordability-report", "/api/affordability-excel-import"}:
                     self.send(404, {"error": "Route not found"})
                     return
                 if self.headers.get("Content-Type", "").split(";", 1)[0] != "application/json":
@@ -1246,6 +1246,13 @@ def handler_for(service: ResearchService, web_root: Path | None = None, *, nsmo_
                     return
                 raw_body = self.rfile.read(length)
                 self._body_read = True
+                if self.path == "/api/collateral-projection":
+                    from .collateral_projection import project, unique
+                    projection = project(json.loads(raw_body, object_pairs_hook=unique))
+                    if max(projection["totals"].values()) + projection["opening_principal"] > 10**15:
+                        raise ValueError("Use CLI for exact large balances")
+                    self.send(200, projection)
+                    return
                 if self.path == "/api/position-book":
                     from .position_book import compare, parse_book
                     payload = parse_book(raw_body)
@@ -1326,7 +1333,9 @@ def handler_for(service: ResearchService, web_root: Path | None = None, *, nsmo_
             except EvidenceChanged:
                 self.send(503, {"error": "Frozen evidence changed; finding was not saved"})
             except (ValueError, TypeError) as error:
-                if self.path == "/api/position-book":
+                if self.path == "/api/collateral-projection":
+                    self.send(400, {"error": "Check USD cents, monthly schedule, rate resets, asset IDs and assumptions"})
+                elif self.path == "/api/position-book":
                     self.send(400, {"error": "Check unique holding IDs, statement, USD terms, settlement dates, shocks and market view"})
                 elif self.path in {'/api/affordability-assess','/api/affordability-report','/api/affordability-excel-import'}:
                     self.send(400,{'error':'Invalid affordability intake;use explicit amounts,periods,scope,coverage and policy references'})

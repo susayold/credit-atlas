@@ -7,7 +7,10 @@ from urllib.error import HTTPError
 import pytest
 from credit_atlas.position_book import compare, parse_book
 from credit_atlas.server import handler_for
-from tests.test_market_views import market_view, market_acquisition
+from tests.test_market_views import (
+    market_view as market_view,
+    market_acquisition as market_acquisition,
+)
 
 
 @pytest.fixture

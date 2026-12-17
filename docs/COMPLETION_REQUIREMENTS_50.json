@@ -2704,10 +2704,18 @@
       "required_inputs": "Asset schedules, rates/reset terms, default/prepay/recovery timing và servicing fees.",
       "required_outputs": "Forward pool cashflows và scenario assumptions.",
       "acceptance": "Reported history không được gọi là projection; chưa có complete collateral contracts.",
-      "next": "Thiết kế collateral schedule intake và calibrate suitable behavior models.",
+      "next": "Đối chiếu lịch với hợp đồng, hiệu chỉnh và kiểm định hành vi trả trước, vỡ nợ và thu hồi.",
       "full_completion_proven": false,
       "completion_evidence": [],
       "partial_delivery_evidence": [
+        {
+          "as_of": "2026-12-17",
+          "scope": "Declared USD monthly principal and rate paths, conditional defaults, prepayments, lagged recoveries, fee arrears and conservation. Synthetic cases only.",
+          "source": "src/credit_atlas/collateral_projection.py",
+          "backend": "tests/test_collateral_projection.py",
+          "browser": "tests/test_collateral_projection.py::test_browser_projection_without_reported_history",
+          "full_completion_proven": false
+        },
         {
           "as_of": "2026-10-11",
           "scope": "ABS-EE mirror checkpoint 11/10/2026: SEC metadata 22 filings, 11 monthly mirror Parquet files pinned at commit 071b897ec737ae05bd5e17be707f46e3d68b6a7c; 14 source files/28542411 bytes. Profile 488219 asset-period rows, 57–62 columns, 7 adjacent links and 3 gaps. Independent 651 missingness/99 money sums PASS, 5 tests PASS, browser 4 groups PASS. Original XML/source fidelity/units/labels/model readiness unqualified; statuses unchanged. See ABS_EE_MIRROR_COVERAGE_VI.md.",

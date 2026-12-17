@@ -807,7 +807,7 @@ Mở workspace → mở **Kế hoạch chi tiết 10 chức năng** → chọn c
 
 **Điều kiện nghiệm thu / cách đọc:** Reported history không được gọi là projection; chưa có complete collateral contracts.
 
-**Bước phát triển tiếp theo:** Thiết kế collateral schedule intake và calibrate suitable behavior models.
+**Bước phát triển tiếp theo:** Đã có [dự phóng theo lịch tháng](P5_POOL_PROJECTION_VI.md). Cần kiểm tra hợp đồng, hiệu chỉnh hành vi và đánh giá trên dữ liệu mới.
 
 ### P5.04 — Sequential waterfall
 

@@ -1336,7 +1336,7 @@ async function poolHistoryPanel(pane,current){let sequence=0;const controls=card
 function absUSD(value){const match=String(value).match(/^(\d+)(?:\.(\d{1,2}))?$/);return match?"$"+match[1].replace(/\B(?=(\d{3})+(?!\d))/g,",")+"."+(match[2]||"").padEnd(2,"0"):String(value);}
 async function absWorkspace(container,generation){
   const catalog=await api("/api/abs-views");if(generation!==renderGeneration)return;
-  const valid=catalog.views.filter(row=>row.status==="verified");if(!valid.length){container.append(empty("Chưa có ABS snapshot đã đối chiếu nguồn."));return;}
+  const valid=catalog.views.filter(row=>row.status==="verified");if(!valid.length){container.append(empty("Chưa có ABS snapshot đã đối chiếu nguồn."));section(container,collateralPanel());return;}
   if(!absState.view_id)absState.view_id=valid[0].view_id;
   const selector=el("select");selector.setAttribute("aria-label","ABS snapshot");valid.forEach(row=>{const o=el("option","",row.deal+" · "+row.view_id);o.value=row.view_id;selector.append(o);});selector.value=absState.view_id;
   selector.addEventListener("change",()=>{Object.assign(absState,{view_id:selector.value,period:""});updateAbsURL();render();});container.append(append(el("label","toolbar abs-snapshot-selector","Verified conditional ABS snapshot"),selector));
@@ -1375,6 +1375,7 @@ async function absWorkspace(container,generation){
       ["waterfall","Waterfall",pane=>{absStepExplorer(pane,report);const raw=el("details","atlas-evidence-details");raw.append(el("summary","","Toàn bộ ledger & allocations"),ledger,allocations);section(pane,raw);} ],
       ["tranches","Tranches",pane=>{absTrancheExplorer(pane,report);section(pane,tranches);}],
       ["checks","Đối chiếu",pane=>section(pane,checks)],
+      ["projection","Dự phóng",pane=>section(pane,collateralPanel())],
       ["pool-history","Static pool",(pane,current)=>poolHistoryPanel(pane,current)],
       ["managed-pool","Managed pool",(pane,current)=>managedPoolPanel(pane,current)],
       ["absee-profile","ABS-EE coverage",(pane,current)=>abseeProfilePanel(pane,current)],
@@ -2264,5 +2265,66 @@ function positionBookPanel(snapshot){
   },true);
   actions.append(run);
   panel.append(note("Sửa mẫu JSON bên dưới. Chỉ nhập các khoản trực tiếp, không nhập thêm số tổng hợp. Mọi lợi suất và phiếu lãi tính theo % năm."),editor,note("Sổ nguồn CSV tùy chọn. Nhập số âm cho vị thế bán."),statement,actions,output);
+  return panel;
+}
+
+function collateralPanel(){
+  const panel=card("Dự phóng dòng tiền tài sản","Kịch bản độc lập · USD · Lịch tháng khai báo");
+  const entry=el("textarea"),body=el("div"),actions=el("div","toolbar");
+  entry.setAttribute("aria-label","Lịch tài sản JSON");
+  entry.value=JSON.stringify({
+  "deal_id": "DEMO-1",
+  "as_of": "2024-01-31",
+  "currency": "USD",
+  "assets": [
+    {
+      "asset_id": "LOAN-A",
+      "opening_cents": 100000,
+      "rate_type": "fixed",
+      "schedule": [
+        {"date": "2024-02-29", "principal_cents": 50000, "annual_rate_bp": 1200},
+        {"date": "2024-03-31", "principal_cents": 50000, "annual_rate_bp": 1200}
+      ]
+    }
+  ],
+  "assumptions": {
+    "monthly_default_bp": 1000,
+    "monthly_prepay_bp": 2000,
+    "recovery_bp": 4000,
+    "recovery_lag_months": 2,
+    "annual_servicing_bp": 120
+  }
+}, null,2);
+  entry.rows=14;
+  entry.spellcheck=false;
+  entry.style.width="100%";
+  entry.style.boxSizing="border-box";
+  let version=0;
+  entry.addEventListener("input",()=>{version++;body.replaceChildren();});
+  const usd=c=>absUSD(Math.floor(c/100)+"."+String(c%100).padStart(2,"0"));
+  const run=button("Dự phóng theo tháng",async()=>{
+    const key=++version;
+    body.replaceChildren(para("Đang kiểm tra lịch…"));
+    try{
+      const result=await api("/api/collateral-projection",{},{
+        method:"POST",headers:{"Content-Type":"application/json","X-CreditAtlas-Client":"local"},body:entry.value
+      });
+      if(version!==key)return;
+      const m=grid("four");
+      append(m,metric("Dư nợ đầu kỳ",usd(result.opening_principal),result.as_of),
+        metric("Tổn thất",usd(result.totals.loss),"Sau thu hồi"),
+        metric("Phí còn thiếu",usd(result.terminal_unpaid_fee),"Cuối kỳ cuối cùng"),
+        metric("Tiền khả dụng",usd(result.totals.available),"Cộng tất cả các kỳ"));
+      body.replaceChildren(m,table(["Cuối tháng","Gốc theo lịch","Trả trước","Lãi","Vỡ nợ","Thu hồi","Phí đã trả","Khả dụng","Dư nợ cuối kỳ"],
+        result.periods.map(x=>[x.date,...[x.scheduled,x.prepayment,x.interest,x.default,x.recovery,x.fee_paid,x.available,x.closing].map(usd)])),
+        note("Các tỷ lệ do người dùng giả định. Kết quả tách riêng khỏi số liệu đã báo cáo và phân bổ thực tế."),
+        button("Xuất dự phóng riêng tư",()=>{
+          const link=el("a"),url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));
+          link.href=url;link.download="CreditAtlas-private-projection.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        }));
+    }catch(error){if(version===key)body.replaceChildren(callout(error.message));}
+  },true);
+  actions.append(run);
+  panel.append(note("Mẫu giả định. Nhập số tiền theo cent, tỷ lệ theo điểm cơ bản. Tỷ lệ vỡ nợ và trả trước tính theo tháng, lãi và phí theo năm."),entry,actions,body);
   return panel;
 }

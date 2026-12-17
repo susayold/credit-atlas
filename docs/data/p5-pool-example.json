@@ -1,0 +1,23 @@
+{
+  "deal_id": "DEMO-1",
+  "as_of": "2024-01-31",
+  "currency": "USD",
+  "assets": [
+    {
+      "asset_id": "LOAN-A",
+      "opening_cents": 100000,
+      "rate_type": "fixed",
+      "schedule": [
+        {"date": "2024-02-29", "principal_cents": 50000, "annual_rate_bp": 1200},
+        {"date": "2024-03-31", "principal_cents": 50000, "annual_rate_bp": 1200}
+      ]
+    }
+  ],
+  "assumptions": {
+    "monthly_default_bp": 1000,
+    "monthly_prepay_bp": 2000,
+    "recovery_bp": 4000,
+    "recovery_lag_months": 2,
+    "annual_servicing_bp": 120
+  }
+}

@@ -121,3 +121,37 @@ sources, release vintages, country methodology notes và economic stress
 response vẫn là dependencies riêng. P4 còn typed exposures, EL/ECL/staging,
 dependence/tail scenarios và finance/review package; full suite tiếp tục theo
 [PLAN_FIVE_WORKSPACES.md](PLAN_FIVE_WORKSPACES.md).
+
+## Sovereign default vintages and debt context, 17 December 2026
+
+Obtain these files directly in a private directory and retain their bytes.
+The adapter pins the reviewed SHA-256 digests. A changed response requires a
+new vintage review. The raw data are outside the public repository.
+
+- [2025 observations](https://www.bankofcanada.ca/valet/observations/group/DEBT_2025/json) as 2025.json.
+- [2026 observations](https://www.bankofcanada.ca/valet/observations/group/DEBT_2026/json) as 2026.json.
+- [WDI bulk export](https://api.worldbank.org/v2/en/indicator/DT.DOD.DECT.GN.ZS?downloadformat=csv) as debt.zip.
+
+    python -m credit_atlas.sovereign_vintages DIRECTORY VNM --gni-drop-bps 500
+
+Keep stdout private. Code selection uses exact source identifiers. WORLD
+stays separate from economies. DEBT_TOTAL is sovereign debt in default
+in USD millions. The [2025 report](https://www.bankofcanada.ca/2025/10/staff-analytical-note-2025-24/)
+and [2026 report](https://www.bankofcanada.ca/2026/10/staff-analytical-paper-2026-48/)
+show revisions. A stock does not identify a new event. Never sum across
+years or use missing cells as zero. One negative observation from the older
+release is retained for review and excluded from revision arithmetic.
+
+Each original JSON contained 11,022 keys. Among 5,260 paired nonnegative
+economy-year amounts, 218 changed. Latest global amounts are kept separate
+from the observed subtotal. The 2025 reference year in the 2026 release
+has a USD 6 million residual. No balancing allocation is made.
+
+The [WDI ratio](https://data.worldbank.org/indicator/DT.DOD.DECT.GN.ZS)
+uses external debt divided by GNI. The 16 December bulk file supplies
+217 economy codes after removing aggregates and unknown metadata.
+161 of the 166 source codes have an exact code match. Same-year median
+uses other reporting WDI economies, excluding the selected code. A 500 bp
+GNI drop holds external debt fixed. This is denominator sensitivity only.
+No default probability, historical classification, first-publication
+timestamp or macroeconomic response is estimated. P4.09 remains open.

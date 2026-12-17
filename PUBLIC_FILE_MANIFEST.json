@@ -1,6 +1,6 @@
 {
-  "files": 1356,
-  "bytes": 35774342,
+  "files": 1358,
+  "bytes": 35788473,
   "hash_basis": "SHA-256 of Git-normalized LF text; binary files hashed as-is",
   "excluded_private_data": true,
   "sha256": {
@@ -79,7 +79,7 @@
     "docs/CFPB_MORTGAGE_PERFORMANCE_TRENDS_REVIEW_VI.md": "943e70b2d1efc2b6e0e91691323c2022ac045221d8a7839b200d60de9f3a6b54",
     "docs/COMPLETION_REQUIREMENTS_50.json": "17f8e656b0a3e1b2dc19aa02d5d72763fbc9178fe5e49db2ad6f381f901ccea4",
     "docs/CORPORATE_FINANCIAL_MEMO_VI.md": "1bded93c191cbbd94044d65144f7cef445b8648bb3da1178df89db7ed03006d8",
-    "docs/COUNTRY_OBSERVATORY_WORKFLOW.md": "e637a93439c6cb0a5ad307196c3093018e806c3d481ea3b12462777cf6231653",
+    "docs/COUNTRY_OBSERVATORY_WORKFLOW.md": "95e39c2c9523d0ae0c2c3a6d1910d7c96fc2081e17c4d9fe0a2bbf2ae46026fb",
     "docs/D01_ANALYST_FINDINGS_VI.md": "41d940963f63ef4da94329100b5ecb45beb905bb7b6024bd17cf762374a8c504",
     "docs/D01_CANONICAL_SEMANTIC_AUDIT_VI.md": "398bf3b937e64160ce49f2a634df519989a938a8f975fdee1907b41ffdb2cbba",
     "docs/D01_CASE_STUDY_VI.md": "dbc82514f422acf7583ac4701a68984e32095a7122bc3ceac1d730eeb81a1f59",
@@ -986,6 +986,7 @@
     "src/credit_atlas/snapshot.py": "34046b1a64f0bebd07e822723ccfb3c31ebeaf290da65b89d103c7f88f3df92b",
     "src/credit_atlas/source_registry.py": "c5ef86cb23e372818998707f05e332ed69fbd32030b49a8dff1ddc3875e042d4",
     "src/credit_atlas/sovereign_defaults.py": "ff1f5e6faf1fb9e4c4953a708cd5f6ff030413dc6d471d4668504f1d3e836744",
+    "src/credit_atlas/sovereign_vintages.py": "4bedc67e6666dad6caf255c5f611cffb7384c7ccea4f8d3dce1a898572d5290b",
     "src/credit_atlas/study.py": "46cd45a4c285332541efbde9bda875d95a81fe4866f1ca66c6a96ce794b8c1a4",
     "src/credit_atlas/study_features.py": "fd9e6334c81f0cc1f9be850dfb14e27c76a601479c940fdbe0e0ec73190927de",
     "src/credit_atlas/study_registry.py": "fa34845c7e04e5054bf6f0b834907d888c1891e9ea642e25665d398c77c539bf",
@@ -1182,6 +1183,7 @@
     "tests/test_service_supplement_cache.py": "c5c2cf02181211b9923c993464b6d8cb9edc0b7908058644ccae8e264be73e72",
     "tests/test_source_registry.py": "d258e44963ae34f63bee3e17f60d39bd4f865964b492ea58c0e8ab5529a08e85",
     "tests/test_sovereign_defaults.py": "478c1127e8a8cee4ff97f97ee2165d82e7e6dd113cfd53406238ed861e21bca0",
+    "tests/test_sovereign_vintages.py": "6171fde904226e295973e8a1e05e9a6985afa236d1a73528974220138a9bad2c",
     "tests/test_study_features.py": "ac6c5ae6a8bdb4b092e158bf84c8e05e5fb5ccc5795bffa08a2080e0535d4c5e",
     "tests/test_study_preparation.py": "a285f6dfeedf639cd687635c4aeaa1fb55fbfb616d17d2274eab07f10285faab",
     "tests/test_suite_views.py": "1aaadfa7ed5b6403f1b408aae047705398642c9f3c15024b0e099f1e281349db",

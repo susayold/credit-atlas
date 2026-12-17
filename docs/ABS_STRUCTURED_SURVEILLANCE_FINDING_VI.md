@@ -50,3 +50,5 @@ Before changing a reconciliation rule or using a recovery value for loss/cashflo
 - Hash and control receipt: `docs/data/abs-surveillance-exceptions-103-periods-receipt.json`
 - Excel analyst workbook: `apps/excel/templates/CreditAtlas-ABS-Surveillance-Exceptions.xlsx`
 - Existing underlying audits: `docs/TOYOTA_RECOVERY_COMPONENT_EXCEPTION_LEDGER_VI.md` and `docs/NISSAN_2024B_EXCEPTION_LEDGER_VI.md`
+
+P5.10 tiếp theo: [hàng đợi điều tra có bộ lọc và xuất JSON](P5_SURVEILLANCE_INVESTIGATION_VI.md).

@@ -1100,6 +1100,12 @@ def handler_for(service: ResearchService, web_root: Path | None = None, *, nsmo_
                     if url.path.endswith('-report'):
                         self.send(200, result, filename='CreditAtlas-private-absee-mirror-profile.json', head=head)
                         return
+                elif url.path in {"/api/abs-investigation", "/api/abs-investigation-report"}:
+                    from .absee_surveillance import investigation_queue
+                    result = investigation_queue(Path(__file__).resolve().parents[2], query)
+                    if url.path.endswith("-report"):
+                        self.send(200, result, filename="CreditAtlas-ABS-Investigation.json", head=head)
+                        return
                 elif url.path in {"/api/absee-surveillance", "/api/absee-surveillance-report"}:
                     from .absee_surveillance import report as absee_surveillance_report
                     public_root = Path(__file__).resolve().parents[2]

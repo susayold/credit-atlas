@@ -1334,7 +1334,105 @@ async function poolHistoryPanel(pane,current){let sequence=0;const controls=card
  [metricSelect,dealSelect].forEach(control=>control.addEventListener("change",()=>{Object.assign(poolHistoryState,{metric:metricSelect.value,deal:dealSelect.value});updateAbsURL();draw();}));await draw();}
 
 function absUSD(value){const match=String(value).match(/^(\d+)(?:\.(\d{1,2}))?$/);return match?"$"+match[1].replace(/\B(?=(\d{3})+(?!\d))/g,",")+"."+(match[2]||"").padEnd(2,"0"):String(value);}
+function absInvestigationLink(){
+  const link=el("a","button secondary","Mở hàng đợi điều tra ABS");
+  const query=new URLSearchParams(location.search);
+  query.set("view","abs");
+  query.set("workspace_tab","surveillance");
+  link.href="/?"+query;
+  return link;
+}
+async function absInvestigationWorkspace(container,current){
+  const c=card("P5.10 · Điều tra ngoại lệ ABS","Đối chiếu lịch sử theo deal và tháng báo cáo; không phải giám sát trực tiếp");
+  c.id="abs-investigation";
+  const back=el("a","button secondary","Trở về ABS Waterfall");
+  const backQuery=new URLSearchParams(location.search);
+  backQuery.set("workspace_tab","overview");
+  for(const key of ["deal_id","category","from_month","to_month"])backQuery.delete("investigation_"+key);
+  back.href="/?"+backQuery;
+  const fullWorkbook=el("a","button secondary","Tải Excel gốc · toàn bộ 103 kỳ");
+  fullWorkbook.href="/downloads/abs-surveillance-exceptions.xlsx";
+  c.append(append(el("div","toolbar"),back,fullWorkbook));
+  section(container,c);
+  const setup=await api("/api/abs-investigation");
+  if(!current())return;
+  $("context-note").textContent=setup.release_id+" · bằng chứng tổng hợp công khai";
+  $("footer-run").textContent=setup.release_id+" · P5.10 còn mở";
+  const categories={
+    recovery_comparator_delta:"Chênh lệch recovery",
+    chargeoff_event_count:"Số sự kiện charge-off",
+    chargeoff_amount:"Số tiền charge-off",
+    first_code4_event_count:"Số lần đầu xuất hiện code 4",
+    first_code4_amount:"Số tiền lần đầu xuất hiện code 4",
+    literal_dpd_bucket:"Bucket DPD theo ngưỡng gốc"
+  };
+  const form=el("form","toolbar");
+  const fields={deal_id:el("select"),category:el("select"),from_month:el("input"),to_month:el("input")};
+  function options(input,values){for(const [value,label] of values){const o=el("option","",label);o.value=value;input.append(o);}}
+  options(fields.deal_id,[["all","Tất cả deal"],...setup.options.deals.map(d=>[d,d])]);
+  options(fields.category,[["all","Tất cả loại ngoại lệ"],...setup.options.categories.map(k=>[k,categories[k]])]);
+  fields.from_month.type=fields.to_month.type="month";
+  const names={deal_id:"Deal",category:"Loại ngoại lệ",from_month:"Từ tháng báo cáo",to_month:"Đến tháng báo cáo"};
+  const incoming=new URLSearchParams(location.search);
+  for(const [key,input] of Object.entries(fields)){
+    const value=incoming.get("investigation_"+key);
+    if(value!==null){const fallback=input.value;input.value=value;if(input.tagName==="SELECT"&&input.value==="")input.value=fallback;}
+    input.setAttribute("aria-label",names[key]);
+    form.append(append(el("label","",names[key]),input));
+  }
+  const apply=el("button","button secondary","Áp dụng bộ lọc");
+  apply.type="submit";form.append(apply);
+  const body=el("div");body.setAttribute("aria-live","polite");
+  c.append(form,note("Kỳ không có phép đối chiếu tương ứng được ghi là chưa kiểm tra, không phải bằng 0. Một kỳ có thể có nhiều loại ngoại lệ. Không cộng chênh lệch recovery giữa các deal."),body);
+  let sequence=0;
+  async function draw(initial){
+    const id=++sequence;
+    const filters=Object.fromEntries(Object.keys(fields).map(key=>[key,fields[key].value]));
+    body.replaceChildren(para("Đang xác minh phạm vi…"));
+    try{
+      const result=initial?setup:await api("/api/abs-investigation",filters);
+      if(!current()||id!==sequence)return;
+      const query=new URLSearchParams(location.search);
+      for(const [key,value] of Object.entries(result.filters)){
+        if(value&&value!=="all")query.set("investigation_"+key,value);else query.delete("investigation_"+key);
+      }
+      history.replaceState(null,"","?"+query);
+      const counts=result.counts;
+      const count=para(number(counts.unresolved_periods)+" ngoại lệ / "+number(counts.checked_periods)+" kỳ đã đối chiếu · "+number(counts.observed_periods)+" kỳ có trong ledger · "+number(counts.uncovered_periods)+" kỳ chưa kiểm tra");
+      count.id="abs-investigation-counts";
+      body.replaceChildren(count,table(
+        ["Deal","Certificate recovery comparator","Kỳ trong ledger","Kỳ đã đối chiếu","Kỳ chưa kiểm tra","Ngoại lệ"],
+        result.by_deal.map(r=>[r.deal_id,r.recovery_comparator_label,number(r.observed_periods),number(r.checked_periods),number(r.uncovered_periods),number(r.unresolved_periods)])
+      ));
+      if(!counts.observed_periods)body.append(empty("Không có kỳ báo cáo trong ledger cho phạm vi này."));
+      else if(!counts.checked_periods)body.append(empty("Không có kỳ nào được đối chiếu cho loại ngoại lệ này."));
+      else if(!result.rows.length)body.append(empty("Không có ngoại lệ trong các kỳ đã đối chiếu."));
+      else body.append(table(
+        ["Deal / kỳ báo cáo","Loại ngoại lệ","Bằng chứng và giới hạn","Chênh lệch recovery · USD","ABS-EE","10-D"],
+        result.rows.map(row=>[
+          row.deal_id+" · "+row.report_date,
+          row.exception_categories.split(";").map(k=>categories[k]||k).join("; "),
+          row.exception_note,
+          row.recovery_tie_status+" · "+row.recovery_delta_asset_minus_certificate_usd,
+          absSurveillanceSourceLink(row.abs_ee_accession,row.abs_ee_source_url),
+          absSurveillanceSourceLink(row.certificate_accession,row.certificate_source_url)
+        ])
+      ));
+      const download=el("a","button secondary","Tải JSON phạm vi đang hiển thị");
+      download.href="/api/abs-investigation-report?"+new URLSearchParams(result.filters);
+      body.append(download,note("JSON giữ số tiền gốc, ngày filing, accession và nguồn. Ngoại lệ chưa được xác định nguyên nhân; không phải phê duyệt, cập nhật filing mới hay kết luận tổn thất."));
+    }catch(error){if(current()&&id===sequence)body.replaceChildren(callout(error.message));}
+  }
+  form.addEventListener("submit",event=>{event.preventDefault();draw(false);});
+  await draw(!Object.keys(fields).some(key=>incoming.has("investigation_"+key)));
+}
+
 async function absWorkspace(container,generation){
+  if(workbenchTabs.abs==="surveillance"){
+    await absInvestigationWorkspace(container,()=>generation===renderGeneration);
+    return;
+  }
+  section(container,absInvestigationLink());
   const catalog=await api("/api/abs-views");if(generation!==renderGeneration)return;
   const valid=catalog.views.filter(row=>row.status==="verified");if(!valid.length){container.append(empty("Chưa có ABS snapshot đã đối chiếu nguồn."));section(container,collateralPanel());return;}
   if(!absState.view_id)absState.view_id=valid[0].view_id;

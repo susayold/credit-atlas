@@ -67,3 +67,74 @@ def test_receipt_accepts_only_exact_or_git_normalized_release(tmp_path):
     for content in (b"deal,amount\r\nA,15\n", b"deal,amount\nA,16\n", raw[:-2]):
         source.write_bytes(content)
         assert not _matches_release_text(source, expected)
+
+
+
+def test_investigation_counts_only_covered_periods_and_preserves_discrepancies():
+    from credit_atlas.absee_surveillance import investigation_queue
+
+    unfiltered = investigation_queue(ROOT)
+    assert unfiltered["counts"] == {
+        "observed_periods": 103, "checked_periods": 103,
+        "uncovered_periods": 0, "unresolved_periods": 86,
+    }
+    assert len(unfiltered["rows"]) == 86
+    assert unfiltered["release_id"] == report(ROOT)["release_id"]
+    assert unfiltered["cross_deal_recovery_residual_total"] is None
+    assert not unfiltered["live_monitoring_qualified"]
+    assert not unfiltered["amendment_detection_qualified"]
+    assert not unfiltered["review_ownership_qualified"]
+    assert all(row["root_cause_resolved"] == "No" for row in unfiltered["rows"])
+
+    literal = investigation_queue(ROOT, {"category": "literal_dpd_bucket"})
+    assert literal["counts"] == {
+        "observed_periods": 103, "checked_periods": 23,
+        "uncovered_periods": 80, "unresolved_periods": 1,
+    }
+    assert [
+        (r["deal_id"], r["checked_periods"], r["uncovered_periods"])
+        for r in literal["by_deal"]
+    ] == [("TOYOTA-2022-B", 0, 51), ("TOYOTA-2024-B", 0, 29), ("NISSAN-2024-B", 23, 0)]
+    assert literal["rows"][0]["report_date"] == "2025-06-30"
+    assert literal["rows"][0]["dpd_literal_exact_fields"] == "2"
+
+    july = investigation_queue(ROOT, {
+        "deal_id": "NISSAN-2024-B", "category": "chargeoff_amount",
+        "from_month": "2025-07", "to_month": "2025-07",
+    })
+    assert july["counts"]["checked_periods"] == july["counts"]["unresolved_periods"] == 1
+    row = july["rows"][0]
+    assert row["recovery_tie_status"] == "TIED"
+    assert row["asset_chargeoff_amount_source_signed_usd"] == "655185.56000000"
+    assert row["certificate_chargeoff_amount_source_signed_usd"] == "-59000.49"
+    assert row["abs_ee_source_url"].startswith("https://www.sec.gov/")
+    assert row["certificate_source_url"].startswith("https://www.sec.gov/")
+
+
+def test_investigation_distinguishes_no_match_no_coverage_and_no_period():
+    from credit_atlas.absee_surveillance import investigation_queue
+
+    base = {"category": "chargeoff_amount", "from_month": "2025-08", "to_month": "2025-08"}
+    for deal, covered, observed in (
+        ("NISSAN-2024-B", 1, 1), ("TOYOTA-2024-B", 0, 1),
+    ):
+        result = investigation_queue(ROOT, {**base, "deal_id": deal})
+        assert result["counts"] == {
+            "observed_periods": observed, "checked_periods": covered,
+            "uncovered_periods": observed - covered, "unresolved_periods": 0,
+        }
+        assert not result["rows"]
+    outside = investigation_queue(ROOT, {**base, "from_month": "2028-01", "to_month": ""})
+    assert outside["counts"]["observed_periods"] == 0
+
+
+@pytest.mark.parametrize("query", [
+    {"category": "missing"}, {"deal_id": "unknown"}, {"extra": "x"},
+    {"from_month": "2025-1"}, {"to_month": "2025-13"},
+    {"from_month": "2025-09", "to_month": "2025-08"},
+])
+def test_investigation_rejects_unrecognized_scopes(query):
+    from credit_atlas.absee_surveillance import investigation_queue
+
+    with pytest.raises(ValueError):
+        investigation_queue(ROOT, query)

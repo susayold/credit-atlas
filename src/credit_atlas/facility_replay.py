@@ -36,7 +36,7 @@ def _rows(items):
     return items
 
 
-def replay(case):
+def _single(case):
     _fields(
         case,
         "facility_ref currency as_of terms cash_flows adjustments schedule payments",
@@ -183,5 +183,230 @@ def replay(case):
     }
 
 
+def _versions(case):
+    """Prospective amendments replace only unpaid future schedule rows."""
+    if not isinstance(case, dict) or "amendments" not in case:
+        return _single(case)
+    case = dict(case)
+    changes = _rows(case.pop("amendments"))
+    _check(1 <= len(changes) <= 100, "Require one to 100 amendments")
+    _fields(
+        case,
+        "facility_ref currency as_of terms cash_flows adjustments schedule payments",
+    )
+    payments = _rows(case["payments"])
+    base = _single(dict(case, payments=[]))
+    terms = case["terms"]
+    last = terms["period_start"]
+    parent = terms["signed_ref"]
+    docs = {parent}
+    schedule = case["schedule"]
+    refs = {r["item_ref"] for r in schedule}
+    activated = {r["item_ref"]: last for r in schedule}
+    ledger = []
+    for change in changes:
+        _fields(
+            change,
+            "signed_ref parent_ref clause_ref signed_on known_on effective maturity schedule",
+        )
+        effective = _day(change["effective"])
+        _check(
+            parent == change["parent_ref"] and change["signed_ref"] not in docs,
+            "Broken amendment chain",
+        )
+        _check(
+            last < effective <= min(terms["maturity"], case["as_of"])
+            and last
+            <= _day(change["signed_on"])
+            <= _day(change["known_on"])
+            <= effective,
+            "Unsupported amendment dates",
+        )
+        _check(
+            all(r["known_on"] <= change["known_on"] for r in schedule),
+            "Prior schedule unavailable",
+        )
+        retained = [r for r in schedule if r["due_date"] < effective]
+        replaced = schedule[len(retained) :]
+        incoming = _rows(change["schedule"])
+        _check(incoming, "Missing replacement schedule")
+        for r in incoming:
+            _fields(r, "item_ref source_ref known_on due_date principal interest")
+            _check(
+                r["item_ref"] not in refs
+                and _day(r["due_date"]) >= effective
+                and _day(r["known_on"]) == change["known_on"],
+                "Conflicting replacement row",
+            )
+            refs.add(r["item_ref"])
+            activated[r["item_ref"]] = effective
+        schedule = retained + incoming
+        terms = dict(terms, maturity=change["maturity"])
+        revised = _single(dict(case, terms=terms, schedule=schedule, payments=[]))
+
+        def total(rows, component):
+            return sum((number(r[component]) for r in rows), Fraction(0))
+
+        _check(
+            total(replaced, "principal") == total(incoming, "principal"),
+            "Principal change",
+        )
+        ledger.append(
+            {
+                **{k: v for k, v in change.items() if k != "schedule"},
+                "replaced": replaced,
+                "replacement": incoming,
+                "rolled_principal": exact(total(replaced, "principal")),
+                "interest_delta": exact(
+                    total(incoming, "interest") - total(replaced, "interest")
+                ),
+                "scheduled_service": revised["scheduled_service"],
+                "dscr": revised["dscr"],
+            }
+        )
+        last = effective
+        parent = change["signed_ref"]
+        docs.add(parent)
+    result = _single(dict(case, terms=terms, schedule=schedule))
+    for payment in payments:
+        _check(
+            payment["item_ref"] not in refs
+            and payment["paid_on"] >= activated[payment["due_ref"]],
+            "Payment predates schedule version or reuses retired ID",
+        )
+    result.update(
+        original_terms=case["terms"],
+        original_service=base["scheduled_service"],
+        original_dscr=base["dscr"],
+        amendment_ledger=ledger,
+        active_schedule_ref=parent,
+    )
+    return result
+
+
+def replay(case):
+    if not isinstance(case, dict) or "relief" not in case:
+        return _versions(case)
+    case = dict(case)
+    relief = case.pop("relief")
+    result = _versions(case)
+    _fields(relief, "facility_ref covenant_ref test_date schedule_ref waiver cure")
+    terms = case["terms"]
+    test = terms["test_date"]
+    cutoff = case["as_of"]
+    _check(
+        relief["facility_ref"] == case["facility_ref"]
+        and relief["covenant_ref"] == terms["clause_ref"]
+        and relief["test_date"] == test
+        and relief["schedule_ref"]
+        == result.get("active_schedule_ref", terms["signed_ref"]),
+        "Relief scope mismatch",
+    )
+    _check(relief["waiver"] is not None or relief["cure"] is not None, "Empty relief")
+    documents = {
+        terms["signed_ref"],
+        *(item["signed_ref"] for item in case.get("amendments", [])),
+    }
+    status = {}
+    for name in ("waiver", "cure"):
+        entry = relief[name]
+        if entry is None:
+            continue
+        _fields(
+            entry,
+            "signed_ref clause_ref signed_on known_on effective through"
+            + (" definition cap receipts" if name == "cure" else ""),
+        )
+        _check(entry["signed_ref"] not in documents, "Duplicate relief evidence")
+        documents.add(entry["signed_ref"])
+        _check(
+            _day(entry["signed_on"]) <= _day(entry["known_on"]) <= cutoff
+            and entry["signed_on"] <= _day(entry["effective"]) <= _day(entry["through"])
+            and test <= entry["through"],
+            "Relief timing",
+        )
+        status[name] = (
+            "pending"
+            if cutoff < entry["effective"]
+            else "expired"
+            if cutoff > entry["through"]
+            else "in_window"
+        )
+    cure = relief["cure"]
+    if cure is not None:
+        _check(
+            cure["definition"] == "post_test_cash_addition_to_cfads"
+            and cure["effective"] > test,
+            "Unsupported cure",
+        )
+        cap = number(cure["cap"])
+        _check(cap > 0, "Positive cure cap required")
+        used = {
+            r["item_ref"]
+            for group in ("cash_flows", "adjustments", "payments", "schedule")
+            for r in case[group]
+        }
+        used.update(
+            r["item_ref"]
+            for change in case.get("amendments", [])
+            for r in change["schedule"]
+        )
+        source_refs = {
+            r["source_ref"]
+            for group in ("cash_flows", "adjustments", "payments")
+            for r in case[group]
+        }
+        added = Fraction(0)
+        for receipt in _rows(cure["receipts"]):
+            _fields(receipt, "item_ref source_ref received_on known_on amount")
+            _check(
+                receipt["item_ref"] not in used
+                and receipt["source_ref"] not in source_refs,
+                "Duplicate cure cash",
+            )
+            used.add(receipt["item_ref"])
+            source_refs.add(receipt["source_ref"])
+            _check(
+                cure["effective"] <= _day(receipt["received_on"]) <= cure["through"]
+                and receipt["received_on"] <= _day(receipt["known_on"]) <= cutoff,
+                "Ineligible receipt date",
+            )
+            amount = number(receipt["amount"])
+            _check(amount > 0 and added + amount <= cap, "Invalid or over-cap cure")
+            added += amount
+
+        def ratio(key):
+            x = result[key]
+            return Fraction(int(x["numerator"]), int(x["denominator"]))
+
+        service = ratio("scheduled_service")
+        hypothetical = (
+            (ratio("cash") + ratio("adjustments") + added) / service
+            if service
+            else None
+        )
+        status.update(
+            reported_cure_cash=exact(added),
+            illustrative_dscr=exact(hypothetical),
+            illustrative_headroom=exact(
+                hypothetical - number(terms["minimum"]) if service else None
+            ),
+        )
+    result.update(
+        declared_relief=relief, relief_review=status, legal_effect_verified=False
+    )
+    return result
+
+
+def _unique(pairs):
+    values = dict(pairs)
+    _check(len(values) == len(pairs), "Repeated JSON field")
+    return values
+
+
 if __name__ == "__main__":
-    json.dump(replay(json.load(sys.stdin)), sys.stdout, allow_nan=False)
+    json.dump(
+        replay(json.load(sys.stdin, object_pairs_hook=_unique)),
+        sys.stdout,
+        allow_nan=False,
+    )

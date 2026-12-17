@@ -1813,10 +1813,17 @@
       "required_inputs": "Signed facility/covenant terms, definitions, test dates và permitted adjustments.",
       "required_outputs": "Headroom, supported breach assessment và supporting calculations.",
       "acceptance": "Thiếu terms thì không gắn actual breach badge; SEC generic ratios không thay contract definitions.",
-      "next": "Tạo covenant-term intake và source-backed adjustment ledger.",
+      "next": "Đối chiếu chứng từ gốc, phụ lục, lịch thanh toán và hiệu lực pháp lý từng điều khoản.",
       "full_completion_proven": false,
       "completion_evidence": [],
       "partial_delivery_evidence": [
+        {
+          "as_of": "2026-12-17",
+          "scope": "Explicit post-test cash cure, waiver windows and separate original DSCR on synthetic inputs",
+          "source": "src/credit_atlas/facility_replay.py",
+          "backend": "tests/test_facility_replay.py",
+          "full_completion_proven": false
+        },
         {
           "artifact": "artifacts/private/ford-facilities-1ac0d5d77a40/catalog-complete.json",
           "scope": "10disclosed facility versions; minimum/definition clause evidence; not full debt-service/headroom"
@@ -1871,10 +1878,17 @@
       "required_inputs": "Verified SEC selected-filing instant facts theo explicit debt-only/debt-capital-lease family; facility dates/coupons/cashflows còn thiếu.",
       "required_outputs": "Debt maturities tab, exact buckets/candidates/definitions, subtotal/total/first-three-years share, private JSON/Excel Maturities/Facts với23formulas; new memo capture.",
       "acceptance": "Principal buckets không là exact payment dates, carrying debt, EAD hoặc DSCR; after-year-five open ended; debt/lease families không cộng overlap.",
-      "next": "Thu thập instrument/facility terms, actual payment dates và interest/cash-flow inputs; qualify full debt-service schedule và covenant definitions khi inputs available.",
+      "next": "Đối chiếu chứng từ gốc, phụ lục, lịch thanh toán và hiệu lực pháp lý từng điều khoản.",
       "full_completion_proven": false,
       "completion_evidence": [],
       "partial_delivery_evidence": [
+        {
+          "as_of": "2026-12-17",
+          "scope": "Prospective linked schedule versions, retired row checks and exact principal conservation on synthetic inputs",
+          "source": "src/credit_atlas/facility_replay.py",
+          "backend": "tests/test_facility_replay.py",
+          "full_completion_proven": false
+        },
         {
           "artifact": "artifacts/private/ford-facilities-1ac0d5d77a40/catalog-complete.json",
           "scope": "10disclosed facility versions; minimum/definition clause evidence; not full debt-service/headroom"

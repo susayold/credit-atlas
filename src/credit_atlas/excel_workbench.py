@@ -10,6 +10,19 @@ from .excel_workspace import decode_upload,import_workbook
 from .workspace import sha256,write_new,read_json,timestamp,contained
 
 
+def review_studies(review):
+    studies = {}
+    for ref in review.get("evidence_refs", []):
+        kind, key = ref["kind"], ref["id"]
+        if kind in studies:
+            raise ValueError("Workbook supports one reviewed study per kind")
+        value = review["snapshots"][kind + ":" + key]
+        if value[kind + "_id"] != key:
+            raise ValueError("Reviewed study ID differs from snapshot")
+        studies[kind] = value
+    return tuple(studies.get(k) for k in ("scenario", "ecl", "tail"))
+
+
 class ExcelWorkbench:
     def __init__(self,service):
         self.service=service; self.root=service.root; self.lock=threading.RLock(); self.cache={}
@@ -32,21 +45,39 @@ class ExcelWorkbench:
         self.guard(); result=import_workbook(self.root,decode_upload(payload)); self.guard(); return result
 
     def payload(self,query):
+        query=dict(query)
+        review_id=query.pop('review_id', None)
+        revision=query.pop('review_revision',None)
+        if revision is not None and not review_id:
+            raise ValueError('Review revision requires an ID')
         inventory=self.service.exposure_views.report(query)
         if len(inventory['currencies'])!=1: raise ValueError('Choose one native currency before exporting an Excel workbook')
         currency=inventory['currencies'][0]['currency']; source=inventory['import_id']; selected={'source_import_id':source,'currency':currency}
         source_provenance=self.source_provenance(source,inventory,query)
-        catalogs=[self.service.exposure_scenario_views.catalog(source)['scenario_sets'],self.service.exposure_ecl_views.catalog(source)['ecl_studies'],self.service.exposure_tail_views.catalog(source)['tail_studies']]
-        scenario=self.service.exposure_scenario_views.report({**selected,'scenario_id':catalogs[0][0]['scenario_id'],'dimension':'segment'}) if catalogs[0] else None
-        ecl=self.service.exposure_ecl_views.report({**selected,'ecl_id':catalogs[1][0]['ecl_id'],'dimension':'stage'}) if catalogs[1] else None
-        tail=self.service.exposure_tail_views.report({**selected,'tail_id':catalogs[2][0]['tail_id']}) if catalogs[2] else None
-        reviews=self.service.portfolio_reviews.list(source)['packages']
+        reviews=self.service.portfolio_reviews
         review=None
-        for record in sorted(reviews,key=lambda r:r['updated_at'],reverse=True):
-            if not record['evidence_current']: continue
-            candidate=self.service.portfolio_reviews.report(source,record['id'])
-            if candidate['currency']==currency:
-                review=candidate; break
+        if review_id is not None:
+            review=reviews.report(source,review_id)
+            if revision is not None and str(review["revision"])!=str(revision):
+                raise ValueError("Selected review revision changed. Reload before export.")
+            if review['currency']!=currency or review['expired'] or review['status']=='archived':
+                raise ValueError('Selected review must be active and in the export currency')
+        else:
+            packages=reviews.list(source)['packages']
+            for record in sorted(packages,key=lambda r:r['updated_at'],reverse=True):
+                if not record['evidence_current'] or record.get('expired') or record.get('status')=='archived':
+                    continue
+                candidate=reviews.report(source,record['id'])
+                if candidate['currency']==currency and not candidate.get('expired') and candidate.get('status')!='archived':
+                    review=candidate; break
+        if review is not None:
+            # A review applies only to the referenced studies, never to newer catalog entries.
+            scenario,ecl,tail=review_studies(review)
+        else:
+            catalogs=[self.service.exposure_scenario_views.catalog(source)['scenario_sets'],self.service.exposure_ecl_views.catalog(source)['ecl_studies'],self.service.exposure_tail_views.catalog(source)['tail_studies']]
+            scenario=self.service.exposure_scenario_views.report({**selected,'scenario_id':catalogs[0][0]['scenario_id'],'dimension':'segment'}) if catalogs[0] else None
+            ecl=self.service.exposure_ecl_views.report({**selected,'ecl_id':catalogs[1][0]['ecl_id'],'dimension':'stage'}) if catalogs[1] else None
+            tail=self.service.exposure_tail_views.report({**selected,'tail_id':catalogs[2][0]['tail_id']}) if catalogs[2] else None
         return {'inventory':inventory,'source_provenance':source_provenance,'scenario':scenario,'ecl':ecl,'tail':tail,'review':review}
 
     def source_provenance(self,source,inventory,query):
@@ -137,7 +168,9 @@ class ExcelWorkbench:
 
     def report(self,query):
         self.guard()
-        if set(query)-{'import_id','currency','dimension'} or 'import_id' not in query: raise ValueError('Excel report requires import_id and native scope')
+        if set(query)-{'import_id','currency','dimension','review_id','review_revision'} or 'import_id' not in query: raise ValueError('Excel report requires import_id and native scope')
+        if ('review_id' in query)!=('review_revision' in query):
+            raise ValueError('Select both review ID and revision')
         with self.lock:
             data=self.payload(query); key=json.dumps(data,sort_keys=True)
             if key in self.cache:

@@ -2096,8 +2096,40 @@ async function portfolioReviewPanel(body,snapshot,generation,current){
   const message=para("Evidence được pin theo phiên bản; annotation không thay source amounts hoặc model results.");panel.append(message);
   const save=el("button","button","Lưu portfolio review"),exportLink=el("a","button secondary","Xuất portfolio review");exportLink.hidden=true;panel.append(save,exportLink);
   const refresh=async()=>{const catalog=await api("/api/portfolio-reviews",{source_import_id:source});if(generation!==renderGeneration||!current())return;saved.replaceChildren();const fresh=el("option","","Tạo review mới");fresh.value="";saved.append(fresh);for(const record of catalog.packages){const option=el("option","",record.title+" · revision "+record.revision+" · "+record.status+(record.expired?" · EXPIRED":"")+(!record.evidence_current?" · STALE EVIDENCE":""));option.value=record.id;saved.append(option);}saved.value=editing?.id||"";};
-  saved.addEventListener("change",async()=>{try{if(!saved.value){editing=null;title.value=owner.value=rationale.value="";status.value="draft";ack.checked=false;exportLink.hidden=true;return;}const record=await api("/api/portfolio-review",{source_import_id:source,id:saved.value});if(generation!==renderGeneration||!current())return;editing=record;title.value=record.title;owner.value=record.owner;rationale.value=record.rationale;expiry.value=record.expires_on;status.value=record.status;ack.checked=record.assumptions_acknowledged;exportLink.href="/api/portfolio-review-report?"+new URLSearchParams({source_import_id:source,id:record.id,revision:record.revision});exportLink.hidden=false;}catch(error){message.textContent=error.message;}});
-  save.addEventListener("click",async()=>{if(generation!==renderGeneration||!current())return;save.disabled=true;try{const payload={source_import_id:source,currency:editing?.currency||currency,title:title.value,owner:owner.value,rationale:rationale.value,expires_on:expiry.value,status:status.value,assumptions_acknowledged:ack.checked,evidence_refs:editing?.evidence_refs||refs};if(editing){payload.id=editing.id;payload.revision=editing.revision;}const record=await api("/api/portfolio-reviews",{}, {method:"POST",headers:{"Content-Type":"application/json","X-CreditAtlas-Client":"local"},body:JSON.stringify(payload)});if(generation!==renderGeneration||!current())return;editing=record;message.textContent="Đã lưu revision "+record.revision+" · research annotation; qualification không đổi.";exportLink.href="/api/portfolio-review-report?"+new URLSearchParams({source_import_id:source,id:record.id,revision:record.revision});exportLink.hidden=false;await refresh();}catch(error){message.textContent=error.message;}finally{save.disabled=false;}});
+  const workbook=el("a","button secondary","Xuất Excel theo phiên bản");
+  workbook.hidden=true;
+  panel.append(workbook);
+  const bindWorkbook=record=>{
+    const date=new Date().toISOString().slice(0,10);
+    workbook.hidden=record.expires_on<date || record.status==="archived" || record.expired===true;
+    workbook.href="/api/exposure-excel-report?"+new URLSearchParams({
+      import_id:source,currency:record.currency,dimension:"region",
+      review_id:record.id,review_revision:record.revision
+    });
+    workbook.textContent="Xuất Excel · bản đã lưu "+record.revision;
+  };
+  let selection=0;
+  saved.addEventListener("change",async()=>{
+    const request=++selection;
+    editing=null;
+    workbook.hidden=exportLink.hidden=true;
+    title.value=owner.value=rationale.value="";
+    status.value="draft";ack.checked=false;
+    if(!saved.value){save.disabled=false;expiry.value=future.toISOString().slice(0,10);return;}
+    save.disabled=true;
+    try{
+      const record=await api("/api/portfolio-review",{source_import_id:source,id:saved.value});
+      if(request!==selection||generation!==renderGeneration||!current())return;
+      editing=record;
+      title.value=record.title;owner.value=record.owner;rationale.value=record.rationale;
+      expiry.value=record.expires_on;status.value=record.status;ack.checked=record.assumptions_acknowledged;
+      exportLink.href="/api/portfolio-review-report?"+new URLSearchParams({
+        source_import_id:source,id:record.id,revision:record.revision
+      });
+      exportLink.hidden=false;bindWorkbook(record);save.disabled=false;
+    }catch(error){if(request===selection)message.textContent=error.message;}
+  });
+  save.addEventListener("click",async()=>{if(generation!==renderGeneration||!current())return;saved.disabled=save.disabled=true;try{const payload={source_import_id:source,currency:editing?.currency||currency,title:title.value,owner:owner.value,rationale:rationale.value,expires_on:expiry.value,status:status.value,assumptions_acknowledged:ack.checked,evidence_refs:editing?.evidence_refs||refs};if(editing){payload.id=editing.id;payload.revision=editing.revision;}const record=await api("/api/portfolio-reviews",{}, {method:"POST",headers:{"Content-Type":"application/json","X-CreditAtlas-Client":"local"},body:JSON.stringify(payload)});if(generation!==renderGeneration||!current())return;editing=record;message.textContent="Đã lưu revision "+record.revision+" · research annotation; qualification không đổi.";exportLink.href="/api/portfolio-review-report?"+new URLSearchParams({source_import_id:source,id:record.id,revision:record.revision});exportLink.hidden=false;bindWorkbook(record);await refresh();}catch(error){message.textContent=error.message;}finally{saved.disabled=save.disabled=false;}});
   await refresh();
 }
 

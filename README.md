@@ -94,6 +94,10 @@ statements for AAPL/MSFT/F/GM, with units/period evidence and undefined/conflict
 ratios kept unavailable. Finding/review workflows, raw filing/custom-tag/debt
 parsing, issuer memos and production qualification remain in progress.
 
+P4 supports [independent portfolio review signatures](docs/FINANCE_REVIEW_SIGNATURES.md).
+The selected revision pins the exported workbook and its referenced studies.
+A saved annotation alone has no authenticated approval status.
+
 P4 also has a [typed exposure inventory](docs/EXPOSURE_IMPORT_WORKFLOW.md):
 9,698 actual March 2026 Freddie sample observations, 141 zero balances and
 USD 915,208,989.12 reported UPB. CLI import, currency-specific concentration,

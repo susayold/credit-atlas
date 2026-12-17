@@ -22,6 +22,10 @@ Internal markdown notes were retained as technical history, but links to omitted
 Users must obtain source data directly from the publisher, review current terms, keep credentials local, and register data through the documented workflow. Do not use this repository to bypass authentication or data-use restrictions.
 
 
+## Public inventory check
+
+From a clean checkout run `python scripts/build_public_file_manifest.py --check` to verify the checked-in inventory without modifying it. A missing or stale inventory exits nonzero. Running the script without `--check` rebuilds the inventory; review Git-visible files first. A matching hash inventory is a consistency check, not a privacy review.
+
 ## Public test scope
 
 The public test command runs source-level and synthetic integration tests. A small explicit set of tests whose fixture contracts require the omitted local borrower sources or private evidence receipts is skipped when those local inputs are absent; the node IDs and reason are recorded in `tests/public_private_data_skiplist.json`. The public test runner does not download or reconstruct those payloads.

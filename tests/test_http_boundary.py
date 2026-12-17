@@ -26,11 +26,19 @@ def http_app(tmp_path):
                         {"program": "7A", "bucket": "all", "records": 9}, {"program": "504", "bucket": "all", "records": 3}]},
                         "amount_scope": {"7A": "total loan", "504": "SBA/CDC component"}, "limitations": []}, "quality": {}, "contract": {}}}
 
+    class EmptyAbsViews:
+        def catalog(self):
+            return {"views": []}
+
     class SyntheticService:
         root = tmp_path
         reviews = Reviews(tmp_path / "private/reviews.sqlite3")
         suite_views = SyntheticSuiteViews()
         sec_views = object()  # Coverage HTTP test supplies the calculation separately.
+        abs_views = EmptyAbsViews()
+
+        def runs(self):
+            return {"runs": []}
 
         def case(self, identifier):
             if identifier == "changed":
@@ -380,3 +388,59 @@ def test_abs_surveillance_public_release_and_excel_routes(http_app):
     assert "CreditAtlas-ABS-Surveillance-Exceptions.xlsx" in headers["Content-Disposition"]
     assert body[:2] == b"PK"
     assert request("/downloads/abs-surveillance-exceptions.xlsx?deal_id=NISSAN-2024-B")[0] == 400
+
+
+
+def test_abs_investigation_http_scope_and_download_parity(http_app):
+    request, _ = http_app
+    query = "?deal_id=NISSAN-2024-B&category=chargeoff_amount&from_month=2025-07&to_month=2025-07"
+    status, headers, body = request("/api/abs-investigation" + query)
+    assert status == 200 and headers["Cache-Control"] == "no-store"
+    result = json.loads(body)
+    assert result["counts"]["unresolved_periods"] == 1
+    assert result["rows"][0]["chargeoff_amount_tie"] == "MISMATCH"
+    status, headers, body = request("/api/abs-investigation-report" + query)
+    assert status == 200 and "CreditAtlas-ABS-Investigation.json" in headers["Content-Disposition"]
+    assert json.loads(body) == result
+    assert request("/api/abs-investigation?deal_id=NISSAN-2024-B&deal_id=all")[0] == 400
+    assert request("/api/abs-investigation-report?category=unknown")[0] == 400
+
+
+def test_abs_investigation_in_browser_from_public_checkout(http_app):
+    import os
+    from pathlib import Path
+
+    playwright = pytest.importorskip("playwright.sync_api")
+    _, port = http_app
+    base = f"http://127.0.0.1:{port}"
+    with playwright.sync_playwright() as pw:
+        executable = os.environ.get("ATLAS_CHROMIUM")
+        if not executable and not Path(pw.chromium.executable_path).is_file():
+            pytest.skip("Playwright Chromium not installed")
+        browser = pw.chromium.launch(executable_path=executable)
+        page = browser.new_page(viewport={"width": 390, "height": 844}, accept_downloads=True)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(base + "/?view=abs")
+        page.get_by_role("link", name="Mở hàng đợi điều tra ABS").click()
+        counts = page.locator("#abs-investigation-counts")
+        playwright.expect(counts).to_contain_text("86 ngoại lệ / 103 kỳ đã đối chiếu")
+        page.get_by_label("Loại ngoại lệ").select_option("literal_dpd_bucket")
+        page.get_by_role("button", name="Áp dụng bộ lọc").click()
+        playwright.expect(counts).to_contain_text("1 ngoại lệ / 23 kỳ đã đối chiếu")
+        playwright.expect(counts).to_contain_text("80 kỳ chưa kiểm tra")
+        source_links = page.locator("#abs-investigation table").last.get_by_role("link")
+        assert source_links.count() == 2
+        assert source_links.first.get_attribute("href").startswith("https://www.sec.gov/")
+        with page.expect_download() as download:
+            page.get_by_role("link", name="Tải JSON phạm vi đang hiển thị").click()
+        result = json.loads(download.value.path().read_text(encoding="utf-8"))
+        assert result["rows"][0]["report_date"] == "2025-06-30"
+        page.reload()
+        playwright.expect(counts).to_contain_text("1 ngoại lệ / 23 kỳ đã đối chiếu")
+        page.get_by_label("Deal", exact=True).select_option("TOYOTA-2024-B")
+        page.get_by_role("button", name="Áp dụng bộ lọc").click()
+        playwright.expect(page.get_by_text("Không có kỳ nào được đối chiếu cho loại ngoại lệ này.")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        assert not errors, errors
+        browser.close()

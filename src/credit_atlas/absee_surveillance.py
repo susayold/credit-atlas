@@ -5,6 +5,7 @@ import csv
 from decimal import Decimal
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -41,6 +42,11 @@ def report(root: Path, query: dict | None = None) -> dict:
     """Read and integrity-check the public aggregate release; reject filters for now."""
     if query:
         raise ValueError("ABS surveillance release accepts no filters")
+    result, _ = _validated_release(root)
+    return result
+
+
+def _validated_release(root: Path) -> tuple[dict, list[dict[str, str]]]:
     root = Path(root).resolve()
     contracts_path = _within(root, CONTRACTS_FILE)
     csv_path = _within(root, CSV_FILE)
@@ -149,9 +155,99 @@ def report(root: Path, query: dict | None = None) -> dict:
         "visibility": receipt["visibility"],
         "loan_level_rows_published": False,
         "forecast_or_imputation_used": False,
-    }
+    }, rows
 
 
 def _category_counts(rows: list[dict[str, str]]) -> dict[str, int]:
     categories = sorted({category for row in rows for category in row["exception_categories"].split(";") if category})
     return {category: sum(category in row["exception_categories"].split(";") for row in rows) for category in categories}
+
+
+# Nonblank source fields indicate that a check was actually covered.
+# In particular, Toyota blank DPD/charge-off fields are not passing checks.
+CHECK_FIELDS = {
+    "recovery_comparator_delta": "recovery_tie_status",
+    "chargeoff_event_count": "chargeoff_count_tie",
+    "chargeoff_amount": "chargeoff_amount_tie",
+    "first_code4_event_count": "first_code4_count_tie",
+    "first_code4_amount": "first_code4_amount_tie",
+    "literal_dpd_bucket": "dpd_total_field_checks",
+}
+MONTH = re.compile(r"[0-9]{4}-(?:0[1-9]|1[0-2])")
+
+
+def investigation_queue(root: Path, query: dict[str, str] | None = None) -> dict:
+    """Draw a historical work queue from the unchanged, verified public release."""
+    query = query or {}
+    if set(query) - {"deal_id", "category", "from_month", "to_month"}:
+        raise ValueError("Unknown ABS investigation filter")
+    deal = query.get("deal_id", "all")
+    category = query.get("category", "all")
+    first = query.get("from_month", "")
+    last = query.get("to_month", "")
+    if category not in {"all", *CHECK_FIELDS}:
+        raise ValueError("Unknown ABS exception category")
+    if any(month and not MONTH.fullmatch(month) for month in (first, last)) or (
+        first and last and first > last
+    ):
+        raise ValueError("Invalid ABS report month range")
+
+    release, rows = _validated_release(root)
+    deals = [contract["deal_id"] for contract in release["deal_contracts"]]
+    if deal not in {"all", *deals}:
+        raise ValueError("Unknown ABS deal")
+    field = CHECK_FIELDS.get(category)
+
+    def summarize(scope):
+        observed = len(scope)
+        checked = [row for row in scope if field is None or row[field]]
+        matches = [
+            row for row in checked
+            if row["exception_status"] == "UNRESOLVED"
+            and (category == "all" or category in row["exception_categories"].split(";"))
+        ]
+        return {
+            "observed_periods": observed,
+            "checked_periods": len(checked),
+            "uncovered_periods": observed - len(checked),
+            "unresolved_periods": len(matches),
+        }, matches
+
+    scope = [
+        row for row in rows
+        if (deal == "all" or row["deal_id"] == deal)
+        and (not first or row["report_month"] >= first)
+        and (not last or row["report_month"] <= last)
+    ]
+    counts, matches = summarize(scope)
+    matches.sort(key=lambda row: row["deal_id"])
+    matches.sort(key=lambda row: row["report_date"], reverse=True)
+    by_deal = []
+    for contract in release["deal_contracts"]:
+        key = contract["deal_id"]
+        if deal not in {"all", key}:
+            continue
+        per_deal, _ = summarize([row for row in scope if row["deal_id"] == key])
+        by_deal.append({
+            "deal_id": key,
+            "recovery_comparator_id": contract["certificate_recovery_comparator_id"],
+            "recovery_comparator_label": contract["certificate_recovery_comparator_label"],
+            **per_deal,
+        })
+    return {
+        "requirement": "P5.10",
+        "scope": "historical_public_aggregate_investigation",
+        "release_id": release["release_id"],
+        "csv_sha256": release["csv_sha256"],
+        "row_grain": release["row_grain"],
+        "filters": {"deal_id": deal, "category": category, "from_month": first, "to_month": last},
+        "options": {"deals": deals, "categories": list(CHECK_FIELDS)},
+        "counts": counts,
+        "by_deal": by_deal,
+        "rows": matches,
+        "cross_deal_recovery_residual_total": None,
+        "live_monitoring_qualified": False,
+        "amendment_detection_qualified": False,
+        "review_ownership_qualified": False,
+        "loan_level_rows_published": False,
+    }

@@ -86,3 +86,41 @@ population, country observatory, typed loan-book exposures, EL/ECL/stress,
 movement/dependence scenarios và bank-specific findings/review.
 Latest-revised panel chưa có historical publication availability; negative
 book equity không tự thành bank-failure hoặc borrower-default label.
+
+## Quarter-specific parent reconciliation and sensitivity
+
+Run from the configured Python environment with private workspace, immutable
+acquisition ID and UTC cutoff. Direct the JSON output to private storage.
+
+    python -m credit_atlas.bank_overlap ROOT ACQUISITION --as-of CUTOFF --haircut-bps 100
+    python scripts/audit_bank_overlap.py ROOT ACQUISITION --as-of CUTOFF
+
+The [FDIC definition of CERTCONS](https://api.fdic.gov/banks/docs/risview_properties.yaml)
+identifies a parent bank whose financial statements consolidate this filer.
+Follow each chain in the same quarter. Keep only explicit zero-parent records
+in the root population. Report missing links separately and reject cycles.
+Between quarters, compare continuing certificates and parent links without
+interpreting exits as failures or changes of legal control. The existing
+reported-record views retain their original denominator.
+
+The cutoff must be at least the acquisition completion timestamp. Retrieval
+lags describe this local snapshot. Original public release dates remain
+unknown. A 100 basis point asset write-down is an illustrative assumption.
+Reduce book equity by the same dollar amount, keeping liabilities fixed,
+with no tax response. Reported units are USD thousands. Missing equity or
+missing/nonpositive assets are excluded explicitly. No borrower default,
+calibrated macro response or regulatory capital inference is supported.
+
+### 17 December 2026 replay
+
+The fresh 2016 Q1 through 2026 Q2 archive contained 214,810 certificate-quarter
+records. 720 linked subsidiaries and two unresolved chains left 214,088
+roots. Of these, 714 were excluded from the sensitivity and 213,374 matched.
+The adjacent-quarter bridge identified 15 changed parent links. No quarter
+had complete sensitivity coverage. The final quarter included 4,314 reports
+and 4,298 roots. Of the 4,281 matched roots, one additional institution
+crossed below zero book equity under the illustration. DuckDB independently
+read each raw JSON quarter and reconciled seven checks per quarter (294).
+Private outputs retain the identities, URLs through acquisition receipts,
+source hashes and unmatched reasons. P4.08 still needs true publication
+vintages and historical event evidence.

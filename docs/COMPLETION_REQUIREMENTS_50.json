@@ -2512,6 +2512,13 @@
       "completion_evidence": [],
       "partial_delivery_evidence": [
         {
+          "as_of": "2026-12-17",
+          "scope": "WOART 2025-A retrospective zero-balance timing diagnostics. Excludes future information from as-of counts. Does not infer legal closure or business cause.",
+          "source": "scripts/audit_woart_uncoded_zero.py",
+          "backend": "tests/test_woart_uncoded_zero.py",
+          "full_completion_proven": false
+        },
+        {
           "as_of": "2026-10-11",
           "scope": "Source-native21cohort static-pool curves; raw age/metric support, no asset-level/forecast/LGD qualification",
           "source": "data/private/structured/pool-history-source-757ce3631134/acquisition-complete.json",

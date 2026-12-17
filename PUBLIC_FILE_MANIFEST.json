@@ -1,6 +1,6 @@
 {
-  "files": 1342,
-  "bytes": 35716069,
+  "files": 1345,
+  "bytes": 35729997,
   "hash_basis": "SHA-256 of Git-normalized LF text; binary files hashed as-is",
   "excluded_private_data": true,
   "sha256": {
@@ -177,6 +177,7 @@
     "docs/NSMO_TARGET_FEASIBILITY_VI.md": "1cefa4b34c5a20a13a5a00f990a42a6b83b2478dbf22ee4f428f761275f29e59",
     "docs/NSMO_WAVE_COMPARABILITY_AUDIT_VI.md": "045a1a9788128d65ebdf162d9aa00af721d557c8981daa5cec5c8e78781b219b",
     "docs/NSMO_WAVE_ITEM_REVIEW_VI.md": "e88e28111198f6fd0f28ea6797822d002ac5284a8f1080d947a60e267a39c96e",
+    "docs/P1_APPLICATION_REPLAY.md": "a55415ce487ec8a1219cc14c2812e9b7bbdf1665e2eaae00f0b9860fb8b25a52",
     "docs/P1_BEHAVIORAL_VALIDATION_ACCEPTANCE_VI.md": "3be3c15a077dda4a01e75f286e3a23b632738453997c59879611976e94c59a57",
     "docs/P1_DATA_TARGET_ACCEPTANCE_VI.md": "7feeed0529a4d086821e58f960723a565e70571ec70779e0f0d4cf3ef843eb01",
     "docs/P1_EXPLANATIONS_SAVED_ACCEPTANCE_VI.md": "1cdc37aa44fae8bdf43dbfe7d17072ae8583d58286fb5d9fd87f4d82544cc448",
@@ -839,6 +840,7 @@
     "src/credit_atlas/affordability.py": "84b6a6b5ccc6169846fce6d713c83804444e7ad74cf03a72bfdccf796bb89230",
     "src/credit_atlas/affordability_excel.py": "9b1a407adcb62456271944111e6dafef64f79a0cef83a27d63f33d60ffa9c246",
     "src/credit_atlas/annual_debt_bridge.py": "974ed9ce09a72f0e351a1cac705b624d98655f3c8ea727d41b0838e0c1d00ba2",
+    "src/credit_atlas/application_replay.py": "26228d20d861d137888dc30b963fd2dffdb150b660df8d669cb7f81f6cf12cdf",
     "src/credit_atlas/assessment.py": "7b36e8d45dbdc1323381e0263bafaf6455e96fc8e7698762b2fd594af15139b5",
     "src/credit_atlas/bank_panel.py": "db5b970e52196d61b6ae25fb2e42a6b3e8dac9c29a3e721dcda51c1943e9ba30",
     "src/credit_atlas/bank_views.py": "fd1eaab190133dc2bc04fc9aebf2528304f2de06e8f46f74c0ace8832c6d6416",
@@ -1001,6 +1003,7 @@
     "tests/test_affordability.py": "7f0ac14d0faaacf2a7767bdbd21784eee2cccea4bdd06208c705db03ee4c23e8",
     "tests/test_affordability_excel.py": "f25d627b9e84b76c266414c4cc0fb3b0fae0fddd1b5412969d22478558255a98",
     "tests/test_annual_debt_bridge.py": "77aa7e3307a4b75f28a85535884e2de09909ebbff6b47079957ed30be179ba43",
+    "tests/test_application_replay.py": "c4b45b4ef621d89280c4526572b1bec6c278bf4ebe97c65440145322f924bb17",
     "tests/test_assessment_adapter.py": "ae6036c3167ca6ede66650ca4e93db8ea6fac4154225d3fab870978be3cd8128",
     "tests/test_bank_panel.py": "c35a2890d86a8236f3dee7bc7ba057e72845d0e2e13ce96dfbed4aaeab1cb84a",
     "tests/test_bank_views.py": "7a0229a3829fd3b93d2f4935af3b014a503612e7ebb5c31fa8d6817b0838fff9",

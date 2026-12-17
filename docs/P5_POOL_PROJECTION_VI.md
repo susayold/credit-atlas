@@ -42,3 +42,35 @@ quá lớn để hiển thị chính xác. Dòng lệnh xử lý tới 1.000 kho
 được hiệu chỉnh trên hồ sơ hợp đồng. Chưa xét nợ quá hạn quay về trạng thái
 tốt, sửa đổi khoản vay hoặc thay đổi chính sách thu phí. Không tự chuyển
 tiền dự phóng sang bảng phân bổ dòng tiền đã công bố.
+
+## Kiểm tra hồi cứu WOART 2025-A
+
+Chạy từ thư mục gốc trên bản lưu riêng của 20 hồ sơ ABS-EE đã kiểm tra.
+
+```powershell
+python -m scripts.backtest_woart_collections data/private/structured/woart-absee-history-948a4d8e4f18
+```
+
+Dùng ngày nộp trong biên nhận làm mốc quan sát. Chỉ dùng hồ sơ nộp trước
+ngày đầu tháng dự báo. Ví dụ, tại ngày 1/1/2026 có dữ liệu đến tháng 11/2025.
+Báo cáo tháng 12 được nộp ngày 29/1/2026. Thiếu một trong tám kỳ liên tiếp
+cần dùng hoặc thiếu số liệu đầu vào thì dừng.
+
+Với từng dòng tiền gốc hoặc lãi, lấy tổng thực thu của sáu tháng gần nhất
+đã nộp chia cho tổng số dư cuối kỳ tương ứng lùi hai tháng. Nhân tỷ lệ đó
+với số dư cuối kỳ mới nhất đã nộp. Làm tròn tới cent, trường hợp đúng nửa
+cent làm tròn về số chẵn. Mốc so sánh là số thu của kỳ mới nhất đã nộp.
+WAPE bằng tổng trị tuyệt đối sai số chia tổng trị tuyệt đối số thu thực tế.
+Mẫu số bằng 0 thì để trống.
+
+| Tháng 1–8/2026 | WAPE theo số dư | WAPE theo kỳ gần nhất |
+|---|---:|---:|
+| Gốc | 6,05% | 6,30% |
+| Lãi | 2,58% | 8,46% |
+
+Đã kiểm tra 880.773 dòng. Tiền gốc cộng lãi và khoản khác khớp tổng tiền
+trả trên từng dòng. Dự báo gốc thấp hơn thực tế ở cả tám kỳ. Chuỗi này đã
+được quan sát trong các nghiên cứu trước. Đây là mốc đối chiếu hồi cứu
+cho thực thu gộp của một giao dịch. Chưa hiệu chỉnh hành vi trả trước, vỡ nợ,
+thu hồi hay xác nhận lịch hợp đồng cho mô hình từng khoản. Không dùng kết quả
+làm dòng tiền phân bổ cho từng lớp trái phiếu. Giữ tệp kết quả ở phạm vi riêng.

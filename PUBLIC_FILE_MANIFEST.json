@@ -1,6 +1,6 @@
 {
-  "files": 1374,
-  "bytes": 35923944,
+  "files": 1376,
+  "bytes": 35934203,
   "hash_basis": "SHA-256 of Git-normalized LF text; binary files hashed as-is",
   "excluded_private_data": true,
   "sha256": {
@@ -212,7 +212,7 @@
     "docs/P4_INTAKE_CONCENTRATION_ACCEPTANCE_VI.md": "63fb4c99b7655ed60b4ec1cb6ed8d1bcb8b16216e4541f98038bf35fcf3e9286",
     "docs/P4_MOVEMENT_BRIDGE_ACCEPTANCE_VI.md": "6e883b7e70ce53d7c7a9dce8cf98c54e7c7f0fda1672f13fc0d2116acb532339",
     "docs/P5_DATED_BOND_VI.md": "c67c743d6b00b5e378c52e1ed2b9355a017f48aa8ae47093a0232d5e2ff5506a",
-    "docs/P5_POOL_PROJECTION_VI.md": "0c7ef0138c8a8d6a9010182687308e9a068b0c04d3fbb0985270fca9aa7ff912",
+    "docs/P5_POOL_PROJECTION_VI.md": "c776b193c23d638fe6a5f2fa80c21dd32d937af9728c106b9a0c5bc568c1f80b",
     "docs/PLAN_FIVE_WORKSPACES.md": "e3673bf69559fc1c90f78e2d98a5681009459957f8e7e1d62f67334b7f993c01",
     "docs/PLAN_KPI_ANALYTICS_NEXT_VI.md": "2abecf754adb91c17c388fd3eabfabd1f7f43b4ed39b92685b8879eff993b434",
     "docs/PLAN_MODULE_01.md": "17ef33b08f727140ee94f2767c38d50ce99a130543e8526ba03d321723d0a7cb",
@@ -531,6 +531,7 @@
     "scripts/audit_woart_absee_zero_balance.py": "c4f2a007bad9a658057dff061038f28312f4a961041d8299abd68d4fb92615cc",
     "scripts/audit_woart_contracts.py": "02bb0e2c34212f97d295b99ac3ba0c28a7c5c1e4d05b8cb1e4363fc08b02f0f9",
     "scripts/audit_woart_uncoded_zero.py": "1651206aed763fdb3be7343dedfc3e5b52fa86f1fa1583862be4954c6e03c981",
+    "scripts/backtest_woart_collections.py": "2d389abd50a67ca82c2e1450d6c49ef861a4202ffef5f39ff13e98dce6af71a9",
     "scripts/benchmark_api.py": "41f77caaf7128c7a3adb83a3a24a6b8dda94fd72ab462fe47bcb76bf3d77f9b5",
     "scripts/benchmark_d01_concurrent_api.py": "644d27fa37c52dc2c93ed576580dc8504a1284c37b464839ed586a13661d2b03",
     "scripts/bootstrap_foundation.py": "8725cace87e429ad23798ad140f42d9a97c61f5644b15b195c82dac45b991db6",
@@ -1210,6 +1211,7 @@
     "tests/test_treasury_par_yield_acquisition.py": "3c4101f002ebaf4f31c7836d9e274a3c13157bf932306085c4c1c8b12d3af3f9",
     "tests/test_utility_contracts.py": "ebf02533ca7fda143d1b57cf2de56cc578827a34c8df8d9fab57a429d6e51bc2",
     "tests/test_utility_debt_service.py": "2e00064991fc81a30b923356e44fcfc9fedd5eb9d3da13358abf20f150f76a7d",
+    "tests/test_woart_collections.py": "479422e44c26604834a7cdfc525552d3ea464a244a0dc110474d0ce357b3d2c2",
     "tests/test_woart_uncoded_zero.py": "2e89c9e791dfcbd9221dcadf2f24f6ecda7653b79675c3aea4236b87d9e12084",
     "tests/test_workspace_catalog_http.py": "458d5461febef141dc084dc3ad3980c6432b9f72c9fad041a083ac28a9310ca3",
     "vendor/credit_risk_strategy_lab/UPSTREAM.json": "f72310f2504d21f59fce7cb8dcc027e7eefca1fa398317ff98cfa19e906b3072",

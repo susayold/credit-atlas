@@ -520,7 +520,7 @@ async function marketWorkspace(container,generation){
   const price=async()=>{const request=++bondRequest;const query={view_id:marketState.view_id};Object.entries(fields).forEach(([key,input])=>{marketState[key]=input.value;query[key]=input.value;});updateMarketURL();resultBody.replaceChildren(para("Đang tính cash flows và sensitivity…"));try{const result=await api("/api/bond-scenario",query);if(generation!==renderGeneration||request!==bondRequest)return;const metrics=grid("four");append(metrics,metric("Price per 100 face",decimal(result.price_per_100_face,6),"Assumed flat yield"),metric("Modified duration",decimal(result.modified_duration_years,6),"years"),metric("Convexity",decimal(result.convexity_years_squared,6),"years²"),metric("DV01",decimal(result.dv01_usd,6),"USD per +1bp first-order decrease"));resultBody.replaceChildren(metrics,table(["Yield shock (bp)","Price USD","Exact change USD","Duration/convexity change USD"],result.yield_shocks.map(row=>[row.yield_shock_bps,decimal(row.price_usd,6),decimal(row.price_change_usd,6),decimal(row.duration_convexity_change_usd,6)])),note("Analytical sensitivities kiểm tra bằng ±1bp repricing. Đây là giả định coupon-date instrument, chưa là actual security valuation."));resultBody.append(button("Xuất bond scenario riêng tư",()=>downloadJSON("/api/bond-report?"+new URLSearchParams(query),"CreditAtlas-"+marketState.view_id+"-private-bond-scenario.json")));}catch(error){if(generation===renderGeneration&&request===bondRequest)resultBody.replaceChildren(callout(error.message));}};bondForm.addEventListener("submit",event=>{event.preventDefault();price();});await price();if(generation!==renderGeneration)return;
   const contract=card("Source & use limits","Private research; observed context và assumed bond terms giữ riêng");["availability","rights","dgs30_break","oas_coverage","mortgage_break","treasury","oas"].forEach(key=>contract.append(para(snapshot.contract[key])));section(container,contract);
   [controls,bond,contract].forEach(node=>node.remove());
-  taskWorkbench(container,"market",[["series","Market context",pane=>section(pane,controls)],["bond","Bond scenarios",pane=>section(pane,bond)],["evidence","Nguồn & limits",pane=>section(pane,contract)]],()=>generation===renderGeneration,updateMarketURL);
+  taskWorkbench(container,"market",[["series","Market context",pane=>section(pane,controls)],["bond","Bond scenarios",pane=>{section(pane,bond);section(pane,positionBookPanel(snapshot));}],["evidence","Nguồn & limits",pane=>section(pane,contract)]],()=>generation===renderGeneration,updateMarketURL);
 }
 function nmdbChart(report){
   const rows=report.rows,width=820,height=280,pad={left:66,right:22,top:18,bottom:42};
@@ -2208,4 +2208,61 @@ async function retailCohortExplanationWorkspace(container,freeze,parent,generati
   }catch(error){if(valid(request))list.replaceChildren(callout(error.message));}};
   form.addEventListener("submit",event=>{event.preventDefault();offset=0;q=search.value.trim();draw();});previous.addEventListener("click",()=>{offset=Math.max(0,offset-20);draw();});next.addEventListener("click",()=>{offset+=20;draw();});chooser.addEventListener("change",()=>{retailCohortID=chooser.value;retailClientToken="";search.value=q="";offset=0;updateURL();draw();});await draw();
   panel.append(note("Token là pseudonym trong study, không phải client ID gốc. Chỉ validation; không mở final holdout. Mean absolute Shapley là độ lớn đóng góp theo reference, khác permutation performance importance và không phải causal effects."));
+}
+
+function positionBookPanel(snapshot){
+  const panel=card("Danh mục trái phiếu USD","Kịch bản giả định · Từng mã khoản nắm giữ chỉ xuất hiện một lần");
+  const editor=el("textarea"),output=el("div"),actions=el("div","toolbar");
+  editor.rows=15;
+  editor.setAttribute("aria-label","Danh mục JSON");
+  editor.spellcheck=false;
+  editor.style.width="100%";
+  editor.style.boxSizing="border-box";
+  const sample={
+    as_of:"2026-01-04",settlement:"2026-01-05",currency:"USD",shocks_bps:[-100,100],
+    securities:[
+      {security_id:"A1",issuer_id:"A",kind:"fixed_bullet",coupon_percent:5,frequency:2,yield_percent:5,maturity:"2029-01-05"},
+      {security_id:"B1",issuer_id:"B",kind:"zero_coupon",coupon_percent:0,frequency:1,yield_percent:4,maturity:"2027-01-05"}
+    ],
+    holdings:[
+      {holding_id:"LOT-1",security_id:"A1",side:"long",face_usd:10000},
+      {holding_id:"LOT-2",security_id:"B1",side:"short",face_usd:2000}
+    ]
+  };
+  editor.value=JSON.stringify(sample,null,2);
+  let revision=0;
+  const statement=el("textarea");
+  statement.rows=4;
+  statement.setAttribute("aria-label","Sổ nguồn CSV");
+  statement.placeholder="as_of,settlement,currency,holding_id,security_id,signed_face_usd";
+  statement.style.width="100%";
+  statement.style.boxSizing="border-box";
+  for(const field of [statement,editor])field.addEventListener("input",()=>{revision++;output.replaceChildren();});
+  const run=button("So sánh danh mục",async()=>{
+    const key=++revision;
+    output.replaceChildren(para("Đang tính dòng tiền…"));
+    try{
+      const result=await api("/api/position-book",{},{
+        method:"POST",headers:{"Content-Type":"application/json","X-CreditAtlas-Client":"local"},
+        body:JSON.stringify({view_id:snapshot.view_id,book_json:editor.value,statement:statement.value||null})
+      });
+      if(key!==revision)return;
+      const p=result.portfolio,metrics=grid("four"),fmt=x=>decimal(x,2);
+      append(metrics,metric("Mệnh giá gộp",fmt(p.gross_face_usd),"USD"),metric("Giá trị ròng",fmt(p.dirty_usd),"USD gồm lãi tích lũy"),metric("Lãi tích lũy",fmt(p.accrued_usd),"USD"),metric("DV01",decimal(p.yield_dv01_usd,4),"USD / bp"));
+      const context=result.market_context.rows[0];
+      const contextNote=context?"DGS10 "+(context.dgs10_percent??"—")+"% · OAS "+(context.bamlc0a0cm_percent??"—")+"%":"Thiếu quan sát ngày này";
+      output.replaceChildren(metrics,note(result.statement.status==="matched_supplied_rows"?"Đã khớp từng dòng với sổ nguồn bạn nhập. Quyền sở hữu chưa được xác minh.":"Chưa đối chiếu sổ nguồn. Chỉ dùng cho kịch bản giả định."),note(result.as_of+" · "+contextNote+". Lợi suất định giá lấy từ giả định của bạn."),
+        table(["Dịch chuyển (bp)","Giá trị ròng USD","Thay đổi USD"],p.scenarios.map(s=>[s.shock_bps,fmt(s.dirty_usd),fmt(s.change_usd)])),
+        table(["Khoản","Mã","Tổ chức","Mệnh giá USD","Giá sạch USD","Giá gồm lãi USD"],result.positions.map(h=>[h.holding_id,h.security_id,h.issuer_id,fmt(h.face_usd),fmt(h.clean_usd),fmt(h.dirty_usd)])),
+        table(["Tổ chức","Mệnh giá gộp USD","Giá trị ròng USD","DV01"],Object.entries(result.issuers).map(([id,x])=>[id,fmt(x.gross_face_usd),fmt(x.dirty_usd),decimal(x.yield_dv01_usd,4)])),
+        note("Bảng tổ chức tổng hợp lại cùng các khoản ở trên. Không cộng hai bảng."),
+        button("Xuất danh mục riêng tư",()=>{
+          const link=el("a"),url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));
+          link.href=url;link.download="CreditAtlas-private-book.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        }));
+    }catch(error){if(key===revision)output.replaceChildren(callout(error.message));}
+  },true);
+  actions.append(run);
+  panel.append(note("Sửa mẫu JSON bên dưới. Chỉ nhập các khoản trực tiếp, không nhập thêm số tổng hợp. Mọi lợi suất và phiếu lãi tính theo % năm."),editor,note("Sổ nguồn CSV tùy chọn. Nhập số âm cho vị thế bán."),statement,actions,output);
+  return panel;
 }

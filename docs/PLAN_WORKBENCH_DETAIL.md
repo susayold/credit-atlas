@@ -907,11 +907,11 @@ Mở workspace → mở **Kế hoạch chi tiết 10 chức năng** → chọn c
 
 **Phương pháp / thao tác:** Filter native dates; giữ Sunday OAS observations và Treasury discontinuation quarantine; không interpolate tùy tiện.
 
-**Đầu ra:** Market context, scenario outputs và independent scoped exports; chưa combined security-position book.
+**Đầu ra:** Danh mục USD giả định, so sánh cú sốc, đối chiếu từng khoản và xuất riêng tư. Xem [hướng dẫn](MARKET_AND_BOND_WORKFLOW.md).
 
 **Điều kiện nghiệm thu / cách đọc:** Index không là executable price; actual exposure representations không double-count cùng underlying risk.
 
-**Bước phát triển tiếp theo:** Thêm typed security-position mapping và supported instrument cashflow engines.
+**Bước phát triển tiếp theo:** Xác minh tài liệu lưu ký, mã định danh và phạm vi nắm giữ bằng nguồn độc lập.
 
 [Mở workflow liên quan](http://127.0.0.1:8770/?view=market&workspace_tab=series)
 

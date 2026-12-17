@@ -3000,11 +3000,21 @@
       "title": "Position & scenario comparison",
       "checkpoint_status": "Một phần",
       "required_inputs": "Native Treasury/OAS series, declared bond scenarios và currency/date conventions.",
-      "required_outputs": "Market context, scenario outputs và independent scoped exports; chưa combined security-position book.",
+      "required_outputs": "Danh mục trái phiếu USD giả định, định giá theo ngày, tổng hợp theo tổ chức, đối chiếu sổ nguồn và xuất JSON riêng tư.",
       "acceptance": "Index không là executable price; actual exposure representations không double-count cùng underlying risk.",
-      "next": "Thêm typed security-position mapping và supported instrument cashflow engines.",
+      "next": "Xác thực chứng từ lưu ký, mã định danh và phạm vi tài sản trực tiếp trước khi dùng cho danh mục thực.",
       "full_completion_proven": false,
-      "completion_evidence": []
+      "completion_evidence": [],
+      "partial_delivery_evidence": [
+        {
+          "as_of": "2026-12-17",
+          "scope": "Assumed USD direct holdings and signed lot reconciliation only",
+          "source": "src/credit_atlas/position_book.py",
+          "backend": "tests/test_position_book.py",
+          "browser": "tests/test_position_book.py::test_position_workflow",
+          "full_completion_proven": false
+        }
+      ]
     },
     {
       "id": "P5.10",

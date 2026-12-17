@@ -217,5 +217,49 @@ $workspace = 'D:\path\to\private-credit-atlas-workspace'
 
 Full P5 còn actual ABS-EE/Ginnie data/terms adapters, collateral schedules,
 cash/loss projection, fee/interest/principal waterfall, triggers/tranche loss,
-position comparison, deal surveillance/findings và CDS quotes/reference-pricer
+verified custody positions, deal surveillance/findings và CDS quotes/reference-pricer
 calibration. Không thay các phần này bằng Treasury/OAS context hoặc assumed bond.
+
+## P5.09 · Danh mục trái phiếu USD
+
+Trong Market context, chọn Bond scenarios, kéo tới Danh mục trái phiếu USD.
+Mẫu gồm một vị thế mua trả lãi đều và một vị thế bán không trả lãi định kỳ.
+Thay dữ liệu trong ô JSON rồi chọn So sánh danh mục. Xuất JSON riêng tư chứa
+dòng tiền, giá sạch, giá gồm lãi, DV01 và thay đổi giá trị khi dịch chuyển
+lợi suất. Sửa một trong hai ô sẽ xóa kết quả cũ. Giao diện chỉ gửi đầu vào
+trong nội dung POST tới máy chủ cục bộ.
+
+Mỗi mã chứng khoán xác định một bộ điều khoản. Mỗi mã khoản nắm giữ của
+sổ nguồn chỉ xuất hiện một lần dù có nhiều cách biểu diễn khoản đó. Dùng
+mệnh giá dương đến hai chữ số thập phân và chiều long hoặc short. Tổng gộp
+cộng giá trị tuyệt đối. Tổng ròng trừ vị thế bán. Không cộng bảng tổ chức
+vào bảng danh mục. Chỉ nhận khoản trực tiếp. Không nhập vị thế tổng hợp,
+tài sản cơ sở của cùng một cấu trúc hay chỉ số vào danh sách chứng khoán.
+
+Có thể dán sổ nguồn CSV riêng để đối chiếu toàn bộ khóa, ngày, tiền tệ,
+mã chứng khoán và mệnh giá có dấu. Ví dụ khớp với mẫu giao diện.
+
+```csv
+as_of,settlement,currency,holding_id,security_id,signed_face_usd
+2026-01-04,2026-01-05,USD,LOT-1,A1,10000
+2026-01-04,2026-01-05,USD,LOT-2,B1,-2000
+```
+
+Lệnh tương đương khi lưu hai ô vào tệp riêng trong thư mục dữ liệu nội bộ.
+
+```powershell
+Get-Content -Raw book.json | python -m credit_atlas.position_book --statement lots.csv
+```
+
+Dòng lệnh chỉ tính kịch bản. Giao diện gắn thêm quan sát đúng ngày as_of
+của snapshot đã kiểm tra, giữ trống dữ liệu vắng mặt. OAS và Treasury chỉ
+dùng để tham khảo. Lợi suất nhập theo % năm. Mỗi cú sốc song song theo
+điểm cơ bản tính lại toàn bộ giá trị tại ngày settlement theo
+[quy ước định giá](P5_DATED_BOND_VI.md). Hạn mức 100 mã, 100 khoản, 15
+cú sốc và 64 KiB cho yêu cầu giao diện. Mã băm sổ nguồn dùng nội dung UTF-8
+nhận được, bao gồm ký tự xuống dòng.
+
+Với mẫu, giá trị ròng bằng 10000 − 2000 / 1,04, xấp xỉ 8076,92 USD.
+Các kiểm thử dùng dữ liệu giả lập. Chưa xác thực nguồn lưu ký, giá giao dịch
+hoặc phát hiện bí danh do người nhập gán cho cùng một tài sản ở cả hai sổ.
+Chưa hỗ trợ ABS, CDS, lãi suất thả nổi, quyền chọn hoặc nhiều loại tiền.

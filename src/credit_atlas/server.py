@@ -1233,7 +1233,7 @@ def handler_for(service: ResearchService, web_root: Path | None = None, *, nsmo_
                 self.send(403, {"error": "Same-origin local research client required"})
                 return
             try:
-                if self.path not in {"/api/findings", "/api/corporate-memos", "/api/sec-workbook", "/api/sec-debt-workbook", "/api/monitor-reviews", "/api/kpi-workbook", "/api/portfolio-reviews", "/api/exposure-excel-import", "/api/retail-policies", "/api/retail-subgroups", "/api/affordability-assess", "/api/affordability-report", "/api/affordability-excel-import"}:
+                if self.path not in {"/api/position-book", "/api/findings", "/api/corporate-memos", "/api/sec-workbook", "/api/sec-debt-workbook", "/api/monitor-reviews", "/api/kpi-workbook", "/api/portfolio-reviews", "/api/exposure-excel-import", "/api/retail-policies", "/api/retail-subgroups", "/api/affordability-assess", "/api/affordability-report", "/api/affordability-excel-import"}:
                     self.send(404, {"error": "Route not found"})
                     return
                 if self.headers.get("Content-Type", "").split(";", 1)[0] != "application/json":
@@ -1246,6 +1246,14 @@ def handler_for(service: ResearchService, web_root: Path | None = None, *, nsmo_
                     return
                 raw_body = self.rfile.read(length)
                 self._body_read = True
+                if self.path == "/api/position-book":
+                    from .position_book import compare, parse_book
+                    payload = parse_book(raw_body)
+                    if (not isinstance(payload, dict) or set(payload) not in ({"view_id", "book_json"}, {"view_id","book_json","statement"})
+                            or not isinstance(payload["book_json"], str) or not isinstance(payload["view_id"], str)):
+                        raise ValueError("Expected local book and view")
+                    self.send(200, compare(parse_book(payload["book_json"]), (service.market_views, payload["view_id"]), statement=payload.get("statement")))
+                    return
                 payload = json.loads(raw_body)
                 if not isinstance(payload, dict):
                     raise ValueError("Object required")
@@ -1318,7 +1326,9 @@ def handler_for(service: ResearchService, web_root: Path | None = None, *, nsmo_
             except EvidenceChanged:
                 self.send(503, {"error": "Frozen evidence changed; finding was not saved"})
             except (ValueError, TypeError) as error:
-                if self.path in {'/api/affordability-assess','/api/affordability-report','/api/affordability-excel-import'}:
+                if self.path == "/api/position-book":
+                    self.send(400, {"error": "Check unique holding IDs, statement, USD terms, settlement dates, shocks and market view"})
+                elif self.path in {'/api/affordability-assess','/api/affordability-report','/api/affordability-excel-import'}:
                     self.send(400,{'error':'Invalid affordability intake;use explicit amounts,periods,scope,coverage and policy references'})
                 elif self.path == '/api/exposure-excel-import':
                     # Expose only fixed validation messages, never arbitrary exception text.

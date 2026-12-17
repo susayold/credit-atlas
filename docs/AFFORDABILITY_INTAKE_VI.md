@@ -52,3 +52,11 @@ Giao diện intake không prefill số liệu giả đã bổ sung: form context
 Excel adapter/API/file picker và template có hướng dẫn/dropdowns đã bổ sung sau checkpoint engine; xem [Excel intake](AFFORDABILITY_EXCEL_INTAKE_VI.md). Còn source-document verification, verification ownership, completeness/overlap review và dữ liệu income/obligation thực. P1.05 chưa hoàn thành đầy đủ và 50 capability states chưa được nâng từ các sub-workflows này.
 
 Receipt cuối: `artifacts/private/affordability-http-tests-20261012-final.xml`, 34 tests PASS. Targeted engine/HTTP run có 17 tests PASS; engine riêng có 16 tests PASS. Failed test XML trước sửa vẫn được giữ. Đây là numerical/HTTP validation, không là verified-income hoặc production qualification.
+
+## Đối chiếu sổ rà soát độc lập
+
+Hàm Python riêng tư `credit_atlas.affordability_review.reconcile(payload, register_bytes, pinned_sha256, documents)` nhận đầu vào của `assess`, sổ rà soát JSON dạng byte, mã SHA-256 lấy độc lập từ người quản lý sổ và ánh xạ mã chứng từ sang nội dung byte. Mẫu cấu trúc và cách gọi có trong [bộ kiểm thử](../tests/test_affordability_review.py). Chỉ sử dụng chứng từ được phép xử lý. Giữ tệp nguồn và kết quả ngoài Git. Không lấy mã băm kỳ vọng từ chính tệp đang kiểm tra.
+
+Sổ phải khớp phạm vi hộ, ngày, tiền tệ và danh mục từng nhóm. Cả nhóm không có dòng vẫn cần chứng từ bao phủ. Hai mã người lập và rà soát phải khác nhau. Kiểm tra thời điểm có chứng từ, ngày rà soát, hiệu lực, số tiền gốc và chu kỳ trước khi trả kết quả. Mỗi locator trỏ đến một trường trên chứng từ. Việc đổi tên tệp không cho phép dùng lại cùng trường. Mã dòng tiền do người rà soát đối chiếu xuyên chứng từ. Một nguồn lương có thể có hai trường trước và sau khấu trừ. Chi phí và các khoản nợ hiện hữu hoặc đề xuất dùng chung danh mục mã nghĩa vụ.
+
+REGISTER_MATCHED chỉ ghi nhận sự nhất quán với sổ được cung cấp. Người rà soát vẫn phải đọc chứng từ, xác thực danh tính và đánh giá đủ nguồn. Nếu một nghĩa vụ được gán hai mã khác nhau trên hai chứng từ khác nhau, bước này có thể bỏ sót. Kết quả vẫn giữ income_verification_qualified bằng false và không phát sinh quyết định tín dụng.
